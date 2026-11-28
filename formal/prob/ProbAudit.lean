@@ -11,7 +11,8 @@ run_cmd do
     ``BML.Prob.prob_forall, ``BML.Prob.prob_true, ``BML.Prob.prob_mono,
     ``BML.Prob.prob_forall_column, ``BML.Prob.prob_plug_no_lone,
     ``BML.Prob.jamProb_lower_bound, ``BML.Prob.thin_lower_bound,
-    ``BML.Prob.prob_exists_fullNorthColumn, ``BML.Prob.jamProb_upper_bound]
+    ``BML.Prob.prob_exists_fullNorthColumn, ``BML.Prob.jamProb_upper_bound,
+    ``BML.Prob.jamProb_gap_upper_bound, ``BML.Prob.prob_gapCondition_le]
   let allowed : Array Name := #[``propext, ``Quot.sound, ``Classical.choice]
   for name in required do
     unless (env.find? name).any ConstantInfo.isTheorem do

@@ -10,7 +10,8 @@ and products over ℚ. The kernel package does not depend on it.
   events, total weight one, monotonicity, union bound, disjoint unions and differences.
 - `BMLProb/Thin.lean`: independence of columns, the weight of "a full north column and every
   north car in one", the lower bound `jamProb_lower_bound` (the thin-torus bound `L_W ≤ q_W`
-  is `thin_lower_bound`), and the coarse upper bound `jamProb_upper_bound`.
+  is `thin_lower_bound`), Theorem A's upper bound in event form
+  `jamProb_gap_upper_bound`, and the coarse closed-form upper bound `jamProb_upper_bound`.
 - `ProbAudit.lean`: checks that the listed theorems exist and use only `propext`,
   `Quot.sound` and `Classical.choice`.
 

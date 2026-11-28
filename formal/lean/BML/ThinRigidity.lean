@@ -463,6 +463,30 @@ theorem two_row_gap_condition {w : Nat} (hw : 0 < w) (G : Fin w → Prop) [Decid
   have hzero := (northColumnCount_eq_zero_iff s c).mpr (fun y hy => hno ⟨y, hy⟩)
   omega
 
+/-- The gap condition of B10.3 as a predicate on a state: some full north
+column exists, and every plug-bounded column set `G` holds at least `d` east
+cars whenever it contains a run `c, …, c+d-1` of columns that are not full
+north, with a north car in `c`. The smallest such `G` around a run is the
+gap between two consecutive plugs, and larger ones impose weaker bounds, so
+on two rows this is "a plug, and in every gap at least as many east cars as
+the distance of its farthest lone column". -/
+def GapCondition (s : Config (Position w h)) : Prop :=
+  (∃ x, FullNorthColumn s x) ∧
+    ∀ (G : Fin w → Bool) (c : Fin w) (d : Nat),
+      PlugBounded hw (fun x => G x = true) s → (∃ y, s (c,y) = .north) → d ≤ w →
+      (∀ i, i < d → G (iterate (cyclicNext w hw) i c) = true ∧
+        ¬ FullNorthColumn s (iterate (cyclicNext w hw) i c)) →
+      d ≤ eastCountIn (fun x => G x = true) s
+
+/-- B10.3 in full: an initial state with fewer than `w` east cars that ever
+jams satisfies the gap condition. -/
+theorem eventuallyJammed_gapCondition_of_few_east (s : Config (Position w h))
+    (hj : EventuallyJammed (eastDirection w h hw) (northDirection w h hh) s)
+    (hfew : speciesCount w h .east s < w) : GapCondition hw s :=
+  ⟨eventuallyJammed_fullNorthColumn_of_few_east hw hh s hj hfew,
+    fun G c d hb hn hd hrun =>
+      gap_east_count_lower_bound hw hh (fun x => G x = true) s hj hb c hn d hd hrun⟩
+
 end Gaps
 
 section TwoLanes

@@ -106,6 +106,7 @@ elab "audit_bml" : command => do
     ``BML.no_lone_column_iff, ``BML.no_lone_row_iff,
     ``BML.two_row_plug_no_lone_jams, ``BML.two_column_plug_no_lone_jams,
     ``BML.two_row_gap_condition,
+    ``BML.eventuallyJammed_gapCondition_of_few_east,
     ``BML.Gated.no_genuine_unjamming_of_check, ``BML.Gated.no_genuine_unjamming_small,
     ``BML.Gated.no_genuine_unjamming_singleton, ``BML.Gated.genuine_unjamming_iff,
     ``BML.Gated.exists_ordinary_unjamming,

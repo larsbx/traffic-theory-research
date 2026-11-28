@@ -278,3 +278,50 @@ def test_iid_bounds_any_height(shape):
         assert prob(plug & confined) == lower
         assert prob(plug) == 1 - (1 - a) ** W
         assert lower <= prob(j) <= prob(many_east) + 1 - (1 - a) ** W
+
+
+def lean_gap_condition(s):
+    """`BML.GapCondition` as defined in Lean: a full north column exists, and for every set G of
+    columns whose edges are at full north columns, every run c, …, c+d−1 (d ≤ W) of non-full
+    columns of G starting at a column with a north car has d ≤ #east cars in G."""
+    from bml.model import NORTH
+    H, W = s.shape
+    full = (s == NORTH).all(axis=0)
+    if not full.any():
+        return False
+    north = (s == NORTH).any(axis=0)
+    east = (s == EAST).sum(axis=0)
+    for mask in range(1 << W):
+        G = [bool(mask >> x & 1) for x in range(W)]
+        if any(G[x] != G[(x + 1) % W] and not (full[x] or full[(x + 1) % W]) for x in range(W)):
+            continue
+        count = sum(int(east[x]) for x in range(W) if G[x])
+        for c in range(W):
+            if not north[c]:
+                continue
+            for d in range(1, W + 1):
+                y = (c + d - 1) % W
+                if not G[y] or full[y]:
+                    break
+                if d > count:
+                    return False
+    return True
+
+
+@pytest.mark.parametrize("shape", [(2, 3), (2, 4), (2, 5)])
+def test_lean_gap_condition_is_the_gap_condition(shape):
+    """The quantified Lean predicate and the constructive `bml.thin.gap_condition` agree on
+    every state, so `prob p GapCondition` is the Γ_W computed by the renewal sum."""
+    states = all_states(*shape)
+    agree = [lean_gap_condition(s) == gap_condition(s) for s in states]
+    assert all(agree) and any(gap_condition(s) for s in states)
+
+
+@pytest.mark.parametrize("shape", [(2, 4), (3, 3), (3, 4)])
+def test_jam_with_few_east_cars_satisfies_lean_gap_condition(shape):
+    states = all_states(*shape)
+    W = shape[1]
+    j = np.asarray(jams(states), bool)
+    few = (states == EAST).sum(axis=(1, 2)) < W
+    assert (j & few).any()
+    assert all(lean_gap_condition(s) for s in states[j & few])

@@ -34,18 +34,21 @@ w ≥ 1, with a = (p/2)^h and c = (1 − p/2)^h:
 | `jamProb_lower_bound` | (a + c)^w − c^w ≤ q_{w,h}(p). |
 | `thin_lower_bound` | h = 2: (1 − p + p²/2)^w − (1 − p/2)^{2w} ≤ q_{w,2}(p), the bound L_W of Theorem A. |
 | `prob_exists_fullNorthColumn` | P(some full north column) = 1 − (1 − a)^w. |
+| `jamProb_gap_upper_bound` | q_{w,h}(p) ≤ P(#east ≥ w) + P(gap condition), Theorem A's upper bound with both terms as event weights (added 28 November). |
 | `jamProb_upper_bound` | q_{w,h}(p) ≤ P(#east ≥ w) + 1 − (1 − a)^w. |
 
 The lower bound is the lower half of Theorem A of the
 [thin-torus note](2026-11-21-thin-torus-nonmonotonicity.md), now at every height. The upper
-bound is coarser than Theorem A's: it uses only "a jam with fewer than w east cars needs a full
-north column", not the gap condition, and leaves the binomial tail P(#east ≥ w) as an event
-weight. Neither bound decays in w at fixed h and p, so they do not give Theorem P.
+closed-form upper bound is coarser than Theorem A's: it uses only "a jam with fewer than w east
+cars needs a full north column". `jamProb_gap_upper_bound` uses the full gap condition, but
+leaves both P(#east ≥ w) and the gap-condition weight Γ as event weights, not as the binomial
+tail and the renewal sum. So Theorem P does not follow yet: its decay comes from the renewal
+bound on Γ.
 `tests/test_thin.py::test_iid_bounds_any_height` checks the two identities and both bounds by
 exact enumeration on 2×3, 2×4, 3×2 and 3×3 at p = 1/5, 1/2, 9/10, 1.
 
-Still open for Theorem A: the weight Γ_W of the gap condition as a renewal sum (the rest of
-blueprint B10.5), which needs the gap event as a predicate on initial states.
+Still open for Theorem A: the two closed forms, P(#east ≥ w) as a binomial tail and Γ_W as
+the cyclic renewal sum (the rest of blueprint B10.5).
 
 ## 2. Gridlock obstructions as coverage of lane cycles
 
