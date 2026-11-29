@@ -50,29 +50,39 @@ export const cellGraph = (net) => {
   return Object.freeze({ succ, head: cells });
 };
 
-/** Shortest directed cycle length of a graph { succ } (Infinity if acyclic). BFS with pruning. */
-export const girthOf = ({ succ }) => {
+/** A shortest directed cycle of a graph { succ }, as its states in order ([] if acyclic).
+ * BFS from every state with parent links, pruned at the best length found so far. */
+export const shortestCycle = ({ succ }) => {
   const n = succ.length;
   const dist = new Int32Array(n).fill(-1);
+  const parent = new Int32Array(n);
   const queue = new Int32Array(n);
-  let best = Infinity;
+  let best = [];
   for (let s = 0; s < n; s++) {
     const seen = [s];
     dist[s] = 0;
     let [head, tail] = [0, 0];
     queue[tail++] = s;
-    while (head < tail) {
+    search: while (head < tail) {
       const u = queue[head++];
-      if (dist[u] + 1 >= best) break;
+      if (best.length && dist[u] + 1 >= best.length) break;
       for (const [v] of succ[u]) {
-        if (v === s) { best = Math.min(best, dist[u] + 1); break; }
-        if (dist[v] < 0) { dist[v] = dist[u] + 1; seen.push(v); queue[tail++] = v; }
+        if (v === s) {
+          const cyc = [];
+          for (let w = u; w !== s; w = parent[w]) cyc.push(w);
+          best = [s, ...cyc.reverse()];
+          break search;
+        }
+        if (dist[v] < 0) { dist[v] = dist[u] + 1; parent[v] = u; seen.push(v); queue[tail++] = v; }
       }
     }
     seen.forEach((v) => { dist[v] = -1; });
   }
   return best;
 };
+
+/** Shortest directed cycle length of a graph { succ } (Infinity if acyclic). */
+export const girthOf = (g) => shortestCycle(g).length || Infinity;
 
 /** Simple cycles of a graph { succ, head } (cells distinct), up to maxLen, each counted once (rooted at its least
  * state). Returns { byLength: Map(len → Σπ), count, shortest: [{ cells, pi }], complete }. */
