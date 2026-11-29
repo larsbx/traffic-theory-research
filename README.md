@@ -5,6 +5,12 @@ connections to tiling and dynamical-systems theory.
 
 ## Research notes
 
+- [Novelty audit and literature review](docs/research/2026-11-29-novelty-audit-and-literature-review.md)
+  (2026-11-29): every result graded against the literature (published, informal, routine,
+  candidate, formalization-only). Records uncited prior art (Shi 1995/1999, Kundu–Akyildiz
+  1989, Benjamini–Gurel-Gurevich–Izkovsky 2008), a conflict between Shi's ≈1/2 free-flow
+  bound and Theorem F, and a time-zero gap in the written proof of Austin–Benjamini
+  Proposition 8. Not-found is not proof of novelty.
 - [Protected queues delay global gridlock](docs/research/2026-11-18-protected-queue-gridlock-delay.md)
   (2026-11-18): a universal Lean proof shows that a short guarded east queue
   forces its original rear car to make its first move at a prescribed round,
