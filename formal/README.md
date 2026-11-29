@@ -97,8 +97,10 @@ route-closed nets. `BML/NetMixed.lean` proves MX-G exactly (`gridlock_count_iff`
 gridlock exists iff some street has at most n cells and the grid has at least n).
 `BML/NetPlacement.lean` proves MX-E, both extremes with their constructions, and
 `BML/NetRoundabout.lean` proves RB-C (the roundabout torus has free-flow capacity exactly
-w·h). The roundabout pair condition RB-R, the two-species frontier RB-F, the junction budget
-MX-F and the random-placement law MX-P remain prose. See the
+w·h). `BML/NetRBR.lean` proves the static criterion RB-R (`rbr`), `BML/NetPulse.lean` and
+`BML/NetRBF.lean` prove RB-P (`pulse`, `unison`), the coprime case of RB-F and its attainment
+at every point of the frontier (`frontier_attained`). The two-species upper bound of RB-F, the
+junction budget MX-F and the random-placement law MX-P remain prose. See the
 [traffic-net note](../docs/research/2026-11-24-traffic-nets.md).
 
 ```sh

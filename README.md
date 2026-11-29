@@ -122,8 +122,9 @@ connections to tiling and dynamical-systems theory.
   the cheapest street to all (1+2ℓ)WH + 2|R| cells. Free flow is formalized for every net: a
   free state runs on solo timetables, freeness is hereditary and pairwise, and a finite
   recurrence certifies it, which is what the Python checks now test. Also in Lean: car
-  conservation, both placement extremes of MX-E with their constructions, and the roundabout
-  capacity RB-C (exactly WH).
+  conservation, both placement extremes of MX-E with their constructions, the roundabout
+  capacity RB-C (exactly WH), its static free-flow criterion RB-R, the pulse RB-P, and the
+  attainment half of the species frontier RB-F.
 - [A grid with a variable share of roundabouts](docs/research/2026-11-24-mixed-roundabout-grid.md)
   (2026-11-24): any set R of intersections are roundabouts and the rest keep the BML signal.
   An n-car gridlock exists iff min(W + min_y r_y, H + min_x c_x) ≤ n ≤ WH + 2|R|, with r_y and

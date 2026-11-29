@@ -7,7 +7,7 @@ of which they are parameter choices, proves the gridlock argument once, and ties
 kernel to the Lean definition by replay.
 
 **Status.** Everything in §§1–8 is checked by Lean with no `sorry` and only the standard axioms
-(`NetAudit.lean`, 638 declarations). §9 is a finite replay. §10 lists what is still prose.
+(`NetAudit.lean`, 880 declarations). §9 is a finite replay. §10 lists what is still prose.
 
 Lean: [`BML/Net.lean`](../../formal/lean/BML/Net.lean),
 [`BML/NetInstances.lean`](../../formal/lean/BML/NetInstances.lean),
@@ -17,6 +17,10 @@ Lean: [`BML/Net.lean`](../../formal/lean/BML/Net.lean),
 [`BML/NetMixed.lean`](../../formal/lean/BML/NetMixed.lean),
 [`BML/NetPlacement.lean`](../../formal/lean/BML/NetPlacement.lean),
 [`BML/NetRoundabout.lean`](../../formal/lean/BML/NetRoundabout.lean),
+[`BML/NetRingCoords.lean`](../../formal/lean/BML/NetRingCoords.lean),
+[`BML/NetRBR.lean`](../../formal/lean/BML/NetRBR.lean),
+[`BML/NetPulse.lean`](../../formal/lean/BML/NetPulse.lean),
+[`BML/NetRBF.lean`](../../formal/lean/BML/NetRBF.lean),
 [`NetExport.lean`](../../formal/lean/NetExport.lean). Replay:
 [`scripts/check_net.py`](../../scripts/check_net.py).
 
@@ -144,7 +148,7 @@ The balanced placement gives row y ⌊k/h⌋ roundabouts, one more for the first
 laid on consecutive columns of a cyclic order that continues from the previous row; every
 column then holds at least ⌊k/w⌋.
 
-## 8. Capacity of the roundabout torus (Corollary RB-C)
+## 8. The roundabout torus: capacity, criterion, frontier, pulse
 
 All intersections are roundabouts and there are no links.
 
@@ -157,6 +161,32 @@ All intersections are roundabouts and there are no links.
 The upper bound needs only one tick: a junction cell occupied now is empty next tick, and every
 car in a quadrant now is in a junction next tick, so the junctions occupied now and next are
 disjoint and together hold every car.
+
+**Lemma RB-R.** Give an east car at ring position p of row y the class κ_E = p + 2y and a north
+car at ring position r of column x the class κ_N = r + 2x, with g = gcd(w, h).
+
+| Lean name | statement |
+|---|---|
+| `solo_eCell`, `solo_nCell` | a lone car advances one ring position per tick |
+| `crt_nat` | the Chinese remainder theorem with a natural solution, from the repository's Bézout lemma |
+| `rbr` | a valid state is free iff no car has a car of its own species in its next cell and no east/north pair has κ_N − κ_E ≡ 0, −1 or −2 (mod 2g) |
+
+Necessity finds, for a bad pair, the tick at which they meet in a junction, collide at a merge,
+or block each other, by `crt_nat`. Sufficiency takes the first delayed tick: every car is then
+on its solo position, so the cause of the delay is already visible at tick 0 as tailgating or a
+bad class.
+
+**Theorem RB-F**, attainment and the coprime case; **Corollary RB-P**.
+
+| Lean name | statement |
+|---|---|
+| `no_mixed_free_of_coprime` | if gcd(w, h) = 1, no free state has both species |
+| `diagonals_free` | east cars on the diagonals (x+y) mod g < i and north cars on the next j diagonals flow freely when i + j ≤ g |
+| `diagSize_eq`, `diag_below` | every diagonal class mod g has w·h/g intersections |
+| `trim` | surplus cars of one species can be removed, keeping the rest |
+| `frontier_attained` | if ⌈n_E/m⌉ + ⌈n_N/m⌉ ≤ g, with m = w·h/g, a valid free state has exactly n_E east and n_N north cars |
+| `pulse` | in a valid free state with w·h cars, every junction is occupied at exactly one of any two consecutive ticks |
+| `unison` | if both species are present, all junctions are occupied at the same ticks |
 
 ## 9. Replay against the Python kernel
 
@@ -171,10 +201,9 @@ definition, not a refinement proof.
 
 | result | status |
 |---|---|
-| which pairs of cars are compatible on the roundabout grid (RB-R), the species frontier with both species (RB-F) and the pulsing corollary (RB-P) | prose, with exhaustive finite checks; §5 reduces RB-R to a statement about pairs |
+| RB-F necessity with both species: a free state has ⌈n_E/m⌉ + ⌈n_N/m⌉ ≤ g | prose, with exhaustive finite checks. With one species it follows from RB-C (n ≤ w·h = g·m); with both, from RB-R by a counting argument on the classes mod 2g (Lemmas A and B of the roundabout note) |
 | the junction time budget on mixed grids (MX-F) | prose |
 | the law of the least gridlock under random placement (MX-P) | prose |
-| that the Python horizons are long enough for every free state to recur | not needed for soundness: a free verdict is certified by §6, so a horizon too short could only misreport a free state as not free, and the census tests would detect that |
 | capacity census for mixed grids, jamming sweep | finite data and simulation |
 
 Limits of the object itself: routes of one class may not merge, a car advances at most one cell

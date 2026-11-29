@@ -59,22 +59,37 @@ theorem private_next {c : Grid w h} {k : Species} (hx : Valid (mixed (rtorus hw 
   have hv := hx c k hk
   cases c <;> cases k <;> simp_all [isJunction, mixed, Layout.next, rtorus, torus, Layout.outN]
 
-/-- **RB-C, upper bound.** A valid state that is undelayed for one tick has at
-most one car per roundabout. -/
-theorem undelayed_carCount_le (hu : Undelayed (mixed (rtorus hw hh)) 0 s)
-    (hx : Valid (mixed (rtorus hw hh)) s) : carCount s ≤ w * h := by
+/-- The occupied junctions of a state. -/
+def occJ (u : Config (Grid w h) Species) : List (Grid w h) :=
+  (allSites w h).filter fun c => (u c).isSome && isJunction c
+
+/-- The junction cells, one per intersection. -/
+def junctionCells (w h : Nat) : List (Grid w h) := (positions w h).map Site.junction
+
+theorem junctionCells_length : (junctionCells w h).length = w * h := by simp [junctionCells]
+
+theorem occJ_sub {u : Config (Grid w h) Species} {c : Grid w h} (hc : c ∈ occJ u) :
+    c ∈ junctionCells w h := by
+  have := (List.mem_filter.mp hc).2
+  simp only [Bool.and_eq_true] at this
+  cases c with
+  | junction p => exact List.mem_map.mpr ⟨p, mem_positions w h p, rfl⟩
+  | _ => simp [isJunction] at this
+
+/-- In an undelayed tick, the cars now are at most the junctions occupied now
+plus those occupied next tick: every car in a quadrant enters a junction. -/
+theorem undelayed_cover (hu : Undelayed (mixed (rtorus hw hh)) 0 s)
+    (hx : Valid (mixed (rtorus hw hh)) s) :
+    carCount s ≤ (occJ s).length + (occJ (step (mixed (rtorus hw hh)) 0 s)).length := by
   let occ := fun (u : Config (Grid w h) Species) (c : Grid w h) => (u c).isSome
-  let J := (allSites w h).filter fun c => occ s c && isJunction c
   let P := (allSites w h).filter fun c => occ s c && !isJunction c
-  let J' := (allSites w h).filter fun c => occ (step (mixed (rtorus hw hh)) 0 s) c && isJunction c
-  have hsplit : carCount s = J.length + P.length := length_filter_split _ _ _
-  -- every car in a quadrant enters a junction
-  have hPJ : P.length ≤ J'.length := by
+  have hsplit : carCount s = (occJ s).length + P.length := length_filter_split _ _ _
+  have hPJ : P.length ≤ (occJ (step (mixed (rtorus hw hh)) 0 s)).length := by
     let target : Grid w h → Grid w h := fun c =>
       match s c with
       | some k => (((mixed (rtorus hw hh)).next k c).getD c)
       | none => c
-    refine length_le_of_injOn P J' ((allSites_nodup w h).sublist List.filter_sublist) target ?_ ?_
+    refine length_le_of_injOn P _ ((allSites_nodup w h).sublist List.filter_sublist) target ?_ ?_
     · intro a ha b hb hab
       obtain ⟨_, hpa⟩ := List.mem_filter.mp ha
       obtain ⟨_, hpb⟩ := List.mem_filter.mp hb
@@ -100,29 +115,33 @@ theorem undelayed_carCount_le (hu : Undelayed (mixed (rtorus hw hh)) 0 s)
       obtain ⟨q, hq⟩ := private_next hx hk hpa.2
       have hwin := hu a k _ hk hq (rtorus_gate 0 k _)
       refine List.mem_filter.mpr ⟨mem_allSites _, ?_⟩
-      simp [target, hk, hq, occ, step, hwin, isJunction]
-  -- a junction occupied now is empty next tick
-  have hJJ : J.length + J'.length ≤ w * h := by
-    have hdisj : (J ++ J').Nodup := by
-      refine List.nodup_append.mpr ⟨(allSites_nodup w h).sublist List.filter_sublist,
-        (allSites_nodup w h).sublist List.filter_sublist, ?_⟩
-      intro a ha b hb hab
-      subst hab
-      have h1 := (List.mem_filter.mp ha).2
-      have h2 := (List.mem_filter.mp hb).2
-      simp only [Bool.and_eq_true, occ] at h1 h2
-      rw [undelayed_vacates hu hx h1.1] at h2
-      simp at h2
-    have := length_le_of_injOn (J ++ J') ((positions w h).map Site.junction) hdisj id
-      (fun _ _ _ _ h => h) (fun c hc => by
-        rcases List.mem_append.mp hc with hc | hc <;>
-        · have := (List.mem_filter.mp hc).2
-          simp only [Bool.and_eq_true] at this
-          cases c with
-          | junction p => exact List.mem_map.mpr ⟨p, mem_positions w h p, rfl⟩
-          | _ => simp [isJunction] at this)
-    simpa using this
+      simp [target, hk, hq, step, hwin, isJunction]
   omega
+
+/-- A junction occupied now is empty next tick. -/
+theorem undelayed_disjoint (hu : Undelayed (mixed (rtorus hw hh)) 0 s)
+    (hx : Valid (mixed (rtorus hw hh)) s) :
+    (occJ s ++ occJ (step (mixed (rtorus hw hh)) 0 s)).Nodup := by
+  refine List.nodup_append.mpr ⟨(allSites_nodup w h).sublist List.filter_sublist,
+    (allSites_nodup w h).sublist List.filter_sublist, ?_⟩
+  intro a ha b hb hab
+  subst hab
+  have h1 := (List.mem_filter.mp ha).2
+  have h2 := (List.mem_filter.mp hb).2
+  simp only [Bool.and_eq_true] at h1 h2
+  rw [undelayed_vacates hu hx h1.1] at h2
+  simp at h2
+
+/-- **RB-C, upper bound.** A valid state that is undelayed for one tick has at
+most one car per roundabout. -/
+theorem undelayed_carCount_le (hu : Undelayed (mixed (rtorus hw hh)) 0 s)
+    (hx : Valid (mixed (rtorus hw hh)) s) : carCount s ≤ w * h := by
+  have hcov := undelayed_cover hu hx
+  have := length_le_of_injOn _ (junctionCells w h) (undelayed_disjoint hu hx) id
+    (fun _ _ _ _ h => h) (fun c hc => by
+      rcases List.mem_append.mp hc with hc | hc <;> exact occJ_sub hc)
+  rw [List.length_append, junctionCells_length] at this
+  exact Nat.le_trans hcov this
 
 /-- **RB-C, upper bound for free flow.** -/
 theorem free_carCount_le (hf : Free (mixed (rtorus hw hh)) s) (hx : Valid (mixed (rtorus hw hh)) s) :

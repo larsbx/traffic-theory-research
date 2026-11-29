@@ -47,3 +47,5 @@ import BML.NetPlacement
 import BML.NetRoundabout
 import BML.NetRingCoords
 import BML.NetRBR
+import BML.NetPulse
+import BML.NetRBF
