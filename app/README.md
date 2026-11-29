@@ -18,8 +18,15 @@ PYTHONPATH=. python app/scripts/bml_fixture.py   # (from the repo root) regenera
 
 Modes:
 - **City:** six real places, or any place you type (through the OSM API below). Exposes the named
-  traffic laws, the update rule, signal green time, density, dawdling and breakdowns, plus a
-  measured fundamental diagram J(ρ).
+  traffic laws, the update rule, signal green time, density, dawdling, breakdowns and
+  re-routing drivers, plus a measured fundamental diagram J(ρ). A **real-traffic theorems** panel
+  shows R1–R5 for the map and law: the shortest jam loop in metres and the cars a gridlock on it
+  needs (R1, and R1′ with kept-clear boxes under the box rule), safe cells with their re-checked
+  rank certificate (R2), the loop's earliest closure time (R3), and the max-flow exit cap against
+  the measured exit rate (R4). With re-routing ticked, FROZEN is the R2 trap
+  (`analysis.frozenCars`), not the commitment certificate, which would overstate it. The footer
+  windows *Real traffic: R1–R5* and *Tested in SUMO* explain the results and their
+  [SUMO test](../sumo/README.md).
 - **BML lab:** the plain torus, with live readouts of the theorems in
   [`docs/theorems.md`](../docs/theorems.md).
 
@@ -73,7 +80,7 @@ way, its LOAD box goes through the API, so any place works.
 | `GET /api/geocode` | `q` (a name, or `lat,lon`) | `{lat, lon, name, drive}`; drive side `R`/`L` |
 | `GET /api/roads` | `lat`,`lon` or `q` | OSM drivable centre-lines in local metres, plus `source` (`overpass` / `osm-api`) |
 | `GET /api/network` | `lat`,`lon` or `q`; `drive`; `edges=1` | lane graph: cells, edges, junctions, entries, exits, **girth**; with `edges=1`, the edge list |
-| `GET /api/analyze` | `lat`,`lon` or `q`; `law`; `rho` (0.3); `maxLen` (girth + 8, at most 512) | **no simulation**: cell and jam-graph girth, short-cycle census with hotspot cells, risk index R(ρ), spectral radius, throughput bounds (CLASSIC / TRAIN), Sturmian free speeds of the streets ([note](../docs/research/2026-11-23-dynamics-free-map-mathematics.md)) |
+| `GET /api/analyze` | `lat`,`lon` or `q`; `law`; `rho` (0.3); `maxLen` (girth + 8, at most 512) | **no simulation**: cell and jam-graph girth, short-cycle census with hotspot cells, risk index R(ρ), spectral radius, throughput bounds (CLASSIC / TRAIN), Sturmian free speeds of the streets ([note](../docs/research/2026-11-23-dynamics-free-map-mathematics.md)); `real`: R1 (shortest jam loop, its cells, metres, box metres, vehicles, kept-clear vehicles R1′), R2 safe cells (no box rule), R3 closure time, R4 exit cap ([note](../docs/research/2026-11-24-real-traffic-theorems.md)) |
 | `GET /api/simulate` | `lat`,`lon` or `q`; `rho` (0.3), `law` (`CITY CODE`…`BML LIGHTS`), `rule` (`classic`/`train`), `slow` (0.1), `steps` ≤ 6000 (1200), `samples` ≤ 500 (60), `seed` (1) | a time series of ρ, v̄, J, queue, frozen and jam loops; the final certificate with each core's cells |
 
 ```sh

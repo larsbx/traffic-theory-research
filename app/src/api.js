@@ -11,13 +11,15 @@
 //   GET /api/analyze?lat=&lon= (or q=)&law=&rho=&maxLen=
 //                                                     → dynamics-free structure: girths, short-cycle
 //                                                       census and hotspots, risk index, λ, throughput
-//                                                       bounds, Sturmian street speeds (no simulation)
+//                                                       bounds, Sturmian street speeds, and the real-traffic
+//                                                       bounds R1–R4 (R1′ kept-clear, R2 safe cells; no simulation)
 import { fetchRoads, locate, driveSide } from './fetch.js';
 import { rasterize, girth } from './raster.js';
 import { init, halfStep, LAWS, CLASSIC, TRAIN, DEFAULTS } from './sim.js';
 import { snapshot } from './analysis.js';
 import { jamGraph, cellGraph, girthOf, cycleCensus, cycleRisk, spectralRadius, throughputBound, freeSpeed } from './structure.js';
 import { WINDOW } from './presets.js';
+import { realBounds } from './realflow.js';
 
 export const LIMITS = Object.freeze({ steps: 6000, samples: 500, cache: 64, nominatimMs: 1000 });
 
@@ -165,6 +167,8 @@ export const makeApi = ({ fetch, userAgent, now = Date.now, sleep = (ms) => new 
       });
       const total = streets.reduce((a, x) => a + x.length, 0) || 1;
       const fin = (x) => (Number.isFinite(x) ? x : null);
+      const xy = (c) => ({ x: c % net.W, y: Math.floor(c / net.W) });
+      const real = realBounds(net, opts);
       return {
         network: summary(built, centre, drive),
         law: law.name,
@@ -180,6 +184,13 @@ export const makeApi = ({ fetch, userAgent, now = Date.now, sleep = (ms) => new 
           meanFreeSpeedCells: streets.reduce((a, x) => a + x.length * x.speed.cells, 0) / total,
           meanFreeSpeedEuclid: streets.reduce((a, x) => a + x.length * x.speed.euclid, 0) / total,
           diagonalShare: streets.filter((x) => x.speed.switchRate > 0.2).reduce((a, x) => a + x.length, 0) / total,
+        },
+        real: {
+          assumptions: { sJamMetres: 7.5, saturationVehPerHour: 1800, greenSeconds: 45, cycleSeconds: 90 },
+          R1: real.R1 && { ...real.R1, loop: real.loop.map(xy) },
+          R2: real.R2,
+          R3: real.R3 && { entries: real.R3.entries, seconds: fin(real.R3.seconds) },
+          R4: { ...real.R4, unit: 'cars per full step' },
         },
       };
     },
