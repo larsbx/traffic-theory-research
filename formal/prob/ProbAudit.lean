@@ -12,6 +12,8 @@ run_cmd do
     ``BML.Prob.prob_forall_column, ``BML.Prob.prob_plug_no_lone,
     ``BML.Prob.jamProb_lower_bound, ``BML.Prob.thin_lower_bound,
     ``BML.Prob.prob_exists_fullNorthColumn, ``BML.Prob.jamProb_upper_bound,
+    ``BML.Prob.prob_forall_dep, ``BML.Prob.prob_eq_sum_fibers, ``BML.Prob.prob_east_card_eq,
+    ``BML.Prob.prob_east_count_ge, ``BML.Prob.jamProb_binomial_gap_upper_bound,
     ``BML.Prob.jamProb_gap_upper_bound, ``BML.Prob.prob_gapCondition_le]
   let allowed : Array Name := #[``propext, ``Quot.sound, ``Classical.choice]
   for name in required do

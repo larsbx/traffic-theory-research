@@ -258,8 +258,8 @@ def test_gap_east_count_any_height(shape):
 @pytest.mark.parametrize("shape", [(2, 3), (2, 4), (3, 2), (3, 3)])
 def test_iid_bounds_any_height(shape):
     """`formal/prob/BMLProb/Thin.lean`, by exact enumeration at rational densities:
-    `prob_plug_no_lone`, `jamProb_lower_bound`, `prob_exists_fullNorthColumn` and
-    `jamProb_upper_bound`."""
+    `prob_plug_no_lone`, `jamProb_lower_bound`, `prob_exists_fullNorthColumn`,
+    `jamProb_upper_bound` and `prob_east_count_ge`."""
     from bml.model import NORTH
     states = all_states(*shape)
     H, W = shape
@@ -278,6 +278,9 @@ def test_iid_bounds_any_height(shape):
         assert prob(plug & confined) == lower
         assert prob(plug) == 1 - (1 - a) ** W
         assert lower <= prob(j) <= prob(many_east) + 1 - (1 - a) ** W
+        n = H * W
+        tail = sum(comb(n, k) * (p / 2) ** k * (1 - p / 2) ** (n - k) for k in range(W, n + 1))
+        assert prob(many_east) == tail           # prob_east_count_ge
 
 
 def lean_gap_condition(s):
