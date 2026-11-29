@@ -239,8 +239,6 @@ const toCanvas = (e) => { const r = canvas.getBoundingClientRect(); return [((e.
 $('tilt').addEventListener('input', (e) => setCam({ pitch: +e.target.value * DEG }));
 $('turn').addEventListener('input', (e) => setCam({ yaw: +e.target.value * DEG }));
 $('zoom').addEventListener('input', (e) => setCam({ zoom: +e.target.value }));
-$('view-top').addEventListener('click', () => setCam({ pitch: 89.9 * DEG, yaw: 0, zoom: 1 }));
-$('view-3d').addEventListener('click', () => setCam({ pitch: 47 * DEG, yaw: 0, zoom: 1.6, target: null }));
 let drag = null;
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 canvas.addEventListener('pointerdown', (e) => {

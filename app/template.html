@@ -41,7 +41,7 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 .bar-ctl input { accent-color: var(--pac); width: 110px; }
 canvas#screen { cursor: grab; } canvas#screen:active { cursor: grabbing; }
 .bar-ctl output { color: var(--cool); min-width: 4em; }
-.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 620px)); gap: 14px; }
 .panel { background: var(--panel); border-left: 3px solid var(--maze); padding: 14px 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
 .panel h2 { font: 11px/1.4 var(--arcade); color: var(--pac); margin: 0; letter-spacing: 1px; }
 .panel p { margin: 0; color: var(--dim); }
@@ -78,6 +78,9 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
 .window p, .window ol { margin: 0; max-width: 72ch; }
 .window code, .math { font-family: var(--mono); color: var(--peach); }
 .window a { color: var(--cool); }
+.window .stats { margin-bottom: 12px; }
+.window .legend { margin-bottom: 8px; }
+.window dl.readout { max-width: 72ch; }
 .sources { font-size: 13px; color: var(--dim); padding-left: 1.2em; }
 .credit { font-size: 12px; color: var(--dim); margin: 0; }
 .credit a { color: var(--dim); }
@@ -97,10 +100,7 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
   </div>
 
   <div class="bar">
-    <p id="place"></p>
     <div class="bar-ctl">
-      <button type="button" id="view-3d">3D</button>
-      <button type="button" id="view-top">TOP</button>
       <label for="tilt">TILT</label><input id="tilt" type="range" min="18" max="90" step="1">
       <label for="turn">TURN</label><input id="turn" type="range" min="-180" max="180" step="1">
       <label for="zoom">ZOOM</label><input id="zoom" type="range" min="1" max="8" step="0.05">
@@ -108,30 +108,7 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
       <label for="speed">SPEED</label><input id="speed" type="range" min="1" max="60" step="1"><output id="speed-v"></output>
     </div>
   </div>
-  <div class="stats">
-    <div><span>DENSITY ρ</span><b id="s-rho">0</b></div>
-    <div><span>MEAN SPEED</span><b id="s-v">0</b></div>
-    <div><span>FLOW J</span><b id="s-j">0</b></div>
-    <div id="s-frozen-cell"><span>FROZEN</span><b id="s-frozen">0%</b></div>
-    <div><span>JAM LOOPS</span><b id="s-loops">0</b></div>
-    <div><span>GIRTH</span><b id="s-girth">0</b></div>
-    <div><span>QUEUE</span><b id="s-queue">0</b></div>
-    <div><span>GREEN</span><b id="s-signal">E–W</b></div>
-  </div>
-
   <div class="panels">
-    <section class="panel" data-show="city">
-      <h2>LEGEND</h2>
-      <ul class="legend">
-        <li><i style="background:var(--hot)"></i>Moving car (colour by id; dim while waiting)</li>
-        <li><i style="background:#2a2aff"></i>Frozen: proved never to move again</li>
-        <li><i style="background:#f4f2ff;outline:3px solid #2a2aff;outline-offset:-3px"></i>Jam loop core (flashing): a β-cycle</li>
-        <li><i style="background:var(--hazard)"></i>Broken-down car</li>
-        <li><i style="background:var(--peach)"></i><i style="background:var(--cool)"></i>Junction lamps: green for E–W or N–S</li>
-      </ul>
-      <p>Cars face along their street, with a headlight on the front. Drag the map to turn and tilt it, shift-drag (or right-drag) to pan, scroll to zoom. <kbd>SPACE</kbd> pauses.</p>
-    </section>
-
     <section class="panel" data-show="city">
       <h2>CITY CONTROLS</h2>
       <div class="row"><label for="c-place">Place</label><select id="c-place"></select><span></span></div>
@@ -157,16 +134,6 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
       <p id="find-msg"></p>
     </section>
 
-    <section class="panel" data-show="city">
-      <h2>FUNDAMENTAL DIAGRAM</h2>
-      <canvas id="diagram" width="240" height="120" aria-label="Flow against density"></canvas>
-    </section>
-
-    <section class="panel" data-show="city">
-      <h2>REAL-TRAFFIC THEOREMS</h2>
-      <dl id="real-readout" class="readout"></dl>
-    </section>
-
     <section class="panel" data-show="lab">
       <h2>BML LAB</h2>
       <div class="row"><label for="l-w">Width W</label><input id="l-w" type="number" min="1" max="96"><span></span></div>
@@ -175,14 +142,51 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
       <div class="row"><label for="l-rule">Rule</label><select id="l-rule"><option value="classic">CLASSIC</option><option value="train">TRAIN</option></select><span></span></div>
       <div class="btns"><button type="button" id="l-reset">NEW SEED</button></div>
     </section>
-    <section class="panel" data-show="lab">
-      <h2>WHAT IS PROVED HERE</h2>
-      <dl id="lab-readout" class="readout"></dl>
-    </section>
   </div>
 
   <footer>
     <nav class="links" aria-label="How it works">
+    <details name="info">
+      <summary>Live data</summary>
+      <div class="window">
+        <h3>LIVE DATA</h3>
+        <p id="place"></p>
+  <div class="stats">
+    <div><span>DENSITY ρ</span><b id="s-rho">0</b></div>
+    <div><span>MEAN SPEED</span><b id="s-v">0</b></div>
+    <div><span>FLOW J</span><b id="s-j">0</b></div>
+    <div id="s-frozen-cell"><span>FROZEN</span><b id="s-frozen">0%</b></div>
+    <div><span>JAM LOOPS</span><b id="s-loops">0</b></div>
+    <div><span>GIRTH</span><b id="s-girth">0</b></div>
+    <div><span>QUEUE</span><b id="s-queue">0</b></div>
+    <div><span>GREEN</span><b id="s-signal">E–W</b></div>
+  </div>
+        <div data-show="city"><h3>FUNDAMENTAL DIAGRAM</h3>
+        <canvas id="diagram" width="240" height="120" aria-label="Flow against density"></canvas></div>
+      </div>
+    </details>
+    <details name="info">
+      <summary>What is proved here</summary>
+      <div class="window">
+        <h3>WHAT IS PROVED HERE</h3>
+        <dl id="real-readout" class="readout" data-show="city"></dl>
+        <dl id="lab-readout" class="readout" data-show="lab"></dl>
+      </div>
+    </details>
+    <details name="info">
+      <summary>Legend</summary>
+      <div class="window">
+        <h3>LEGEND</h3>
+        <ul class="legend">
+        <li><i style="background:var(--hot)"></i>Moving car (colour by id; dim while waiting)</li>
+        <li><i style="background:#2a2aff"></i>Frozen: proved never to move again</li>
+        <li><i style="background:#f4f2ff;outline:3px solid #2a2aff;outline-offset:-3px"></i>Jam loop core (flashing): a β-cycle</li>
+        <li><i style="background:var(--hazard)"></i>Broken-down car</li>
+        <li><i style="background:var(--peach)"></i><i style="background:var(--cool)"></i>Junction lamps: green for E–W or N–S</li>
+      </ul>
+      <p>Cars face along their street, with a headlight on the front. Drag the map to turn and tilt it, shift-drag (or right-drag) to pan, scroll to zoom. <kbd>SPACE</kbd> pauses.</p>
+      </div>
+    </details>
     <details name="info">
       <summary>Streets to lanes</summary>
       <div class="window">

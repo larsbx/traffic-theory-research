@@ -19,7 +19,9 @@ PYTHONPATH=. python app/scripts/bml_fixture.py   # (from the repo root) regenera
 Modes:
 - **City:** six real places, or any place you type (through the OSM API below). Exposes the named
   traffic laws, the update rule, signal green time, density, dawdling, breakdowns and
-  re-routing drivers, plus a measured fundamental diagram J(ρ). A **real-traffic theorems** panel
+  re-routing drivers, plus a measured fundamental diagram J(ρ). The screen shows only the map,
+  the sliders and the buttons; live data (readouts, fundamental diagram) and the legend open
+  from footer links. The footer link **What is proved here**
   shows R1–R5 for the map and law: the shortest jam loop in metres and the cars a gridlock on it
   needs (R1, and R1′ with kept-clear boxes under the box rule), safe cells with their re-checked
   rank certificate (R2), the loop's earliest closure time (R3), and the max-flow exit cap against
