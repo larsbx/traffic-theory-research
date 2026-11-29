@@ -34,7 +34,7 @@ const netFor = (id) => {
 const app = {
   mode: 'city', placeId: 'midtown', paused: false, fx: [], acc: 0, last: performance.now(),
   hist: [], exits: [], sweep: [], sweeping: null, bounds: new Map(),
-  opts: { ...DEFAULTS, green: 6, box: true, crossTurns: false, slow: 0.1 }, rho: 0.3, speed: HZ,
+  opts: { ...DEFAULTS, green: 6, box: true, crossTurns: false, slow: 0.1 }, rho: 0.3, speed: HZ, showLoop: true,
   cam: { pitch: 0.82, yaw: 0, zoom: 1, target: null }, ground: null, groundKey: '',
   lab: { W: 48, H: 32, p: 0.32, rule: CLASSIC, seed: 1, status: '' },
 };
@@ -124,7 +124,7 @@ const realReadout = (m) => {
   const metres = (x) => `${Math.round(x)} m`;
   const rows = [
     ['R1', R1
-      ? `The shortest loop a jam can form on is ${metres(R1.loopMetres)} (${R1.cells} cells). Gridlock there needs at least <b>${R1.vehicles}</b> cars.` +
+      ? `The shortest loop a jam can form on is ${metres(R1.loopMetres)} (${R1.cells} cells, dashed yellow on the map). Gridlock there needs at least <b>${R1.vehicles}</b> cars.` +
         (R1.keptClear === null ? '' : ` With boxes kept clear (${metres(R1.boxMetres)} of it is junction box), held cars wait outside them, so the sharper count is <b>${R1.keptClear}</b>${R1.keptClear === 0 ? ': the loop lies inside a box this law keeps clear' : ''} (R1′).`)
       : 'This map has no loop of committed moves under this law, so it can never gridlock.'],
     ['R2', R2
@@ -203,7 +203,8 @@ const frame = (now) => {
     const cam = camera({ W: v.net.W, H: v.net.H, width: CW, height: CH, ...app.cam });
     const key = `${app.cam.pitch}|${app.cam.yaw}|${app.cam.zoom}|${app.cam.target}`;
     if (app.ground?.tex !== v.tex || app.groundKey !== key) { app.ground = { tex: v.tex, img: drawGround(cam, v.tex, v.net) }; app.groundKey = key; }
-    drawFrame(g, { ...v, cam, ground: app.ground.img, frozen: m.cert.frozen, fx: app.fx, now });
+    const loop = !v.lab && app.showLoop ? boundsFor().loop : null;
+    drawFrame(g, { ...v, cam, ground: app.ground.img, frozen: m.cert.frozen, fx: app.fx, now, loop });
     app.fx = app.fx.filter((e) => now - e.at < 900);
     hud(m);
     $('pause').textContent = app.paused ? 'RUN' : 'PAUSE';
@@ -274,7 +275,7 @@ fillPlaces();
 const syncControls = () => {
   placeSel.value = app.placeId;
   $('c-rule').value = app.opts.rule; $('c-green').value = app.opts.green; $('c-box').checked = app.opts.box;
-  $('c-cross').checked = app.opts.crossTurns; $('c-reroute').checked = app.opts.reroute; $('c-rho').value = app.rho; $('c-slow').value = app.opts.slow;
+  $('c-cross').checked = app.opts.crossTurns; $('c-reroute').checked = app.opts.reroute; $('c-loop').checked = app.showLoop; $('c-rho').value = app.rho; $('c-slow').value = app.opts.slow;
   $('c-green-v').textContent = app.opts.green === 1 ? 'BML' : String(app.opts.green);
   $('c-rho-v').textContent = app.rho.toFixed(2); $('c-slow-v').textContent = app.opts.slow.toFixed(2);
   $('l-w').value = app.lab.W; $('l-h').value = app.lab.H; $('l-p').value = app.lab.p; $('l-rule').value = app.lab.rule;
@@ -287,6 +288,7 @@ $('c-rule').addEventListener('change', onSandbox((t) => { app.opts = { ...app.op
 $('c-green').addEventListener('input', onSandbox((t) => { app.opts = { ...app.opts, green: +t.value }; }, false));
 $('c-box').addEventListener('change', onSandbox((t) => { app.opts = { ...app.opts, box: t.checked }; }, false));
 $('c-cross').addEventListener('change', onSandbox((t) => { app.opts = { ...app.opts, crossTurns: t.checked }; }, false));
+$('c-loop').addEventListener('change', (e) => { app.showLoop = e.target.checked; });
 $('c-reroute').addEventListener('change', onSandbox((t) => { app.opts = { ...app.opts, reroute: t.checked }; }, false));
 $('c-slow').addEventListener('input', onSandbox((t) => { app.opts = { ...app.opts, slow: +t.value }; }, false));
 $('c-rho').addEventListener('change', onSandbox((t) => { app.rho = +t.value; }));

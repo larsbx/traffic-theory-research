@@ -146,6 +146,7 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
         <label><input id="c-box" type="checkbox"> Don’t block the box</label>
         <label><input id="c-cross" type="checkbox"> Turns across traffic</label>
         <label><input id="c-reroute" type="checkbox"> Drivers re-route when blocked</label>
+        <label><input id="c-loop" type="checkbox"> Show shortest jam loop</label>
       </div>
       <div class="btns">
         <button type="button" id="reset">NEW CARS</button>
@@ -207,6 +208,7 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
         <li><i style="background:#2a2aff"></i>Frozen: proved never to move again</li>
         <li><i style="background:#f4f2ff;outline:3px solid #2a2aff;outline-offset:-3px"></i>Jam loop core (flashing): a β-cycle</li>
         <li><i style="background:var(--hazard)"></i>Broken-down car</li>
+        <li><i style="background:repeating-linear-gradient(90deg,var(--pac) 0 4px,transparent 4px 7px);height:3px;vertical-align:3px"></i>Shortest jam loop: a gridlock needs at least one car per cell of it (R1). Peach squares: its junction cells, kept clear under the box rule (R1′)</li>
         <li><i style="background:var(--peach)"></i><i style="background:var(--cool)"></i>Junction lamps: green for E–W or N–S</li>
       </ul>
       <p>Cars face along their street, with a headlight on the front. Drag the map to turn and tilt it, shift-drag (or right-drag) to pan, scroll to zoom. <kbd>SPACE</kbd> pauses.</p>

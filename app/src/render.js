@@ -144,9 +144,31 @@ const headingOf = (net, sim, k) => {
   return Number.isFinite(h) ? [Math.cos(h), Math.sin(h)] : [1, 0];
 };
 
-/** One frame. view = { net, ground (ImageData), cam, sim, frozen, opts, fx, now, lab? } */
+/** The shortest jam loop as a closed, marching-dashed yellow outline on the ground. Under the box
+ * rule its junction cells (the kept-clear length B of R1′) are marked peach. */
+const drawLoop = (g, cam, points, kept, now) => {
+  const pts = points.map((p) => project(cam, p));
+  g.save();
+  g.lineJoin = 'round';
+  g.beginPath();
+  pts.forEach(([x, y, d], i) => {
+    const [, , d0] = pts[(i + pts.length - 1) % pts.length];
+    if (d > 0 && d0 > 0) g.lineTo(x, y); else g.moveTo(x, y);
+  });
+  if (pts[0][2] > 0 && pts.at(-1)[2] > 0) g.closePath();
+  g.lineWidth = 4; g.strokeStyle = 'rgba(255, 210, 63, 0.25)'; g.stroke(); // glow
+  g.lineWidth = 2; g.strokeStyle = COLORS.pac;
+  g.setLineDash([4, 3]); g.lineDashOffset = -Math.floor(now / 90) % 7; // marching ants
+  g.stroke();
+  g.restore();
+  g.fillStyle = COLORS.pellet;
+  pts.forEach(([x, y, d], i) => { if (kept[i] && d > 0) g.fillRect(Math.round(x) - 2, Math.round(y) - 2, 4, 4); });
+};
+
+/** One frame. view = { net, ground (ImageData), cam, sim, frozen, opts, fx, now, lab?, loop? }
+ * loop: cells of the shortest jam loop (realflow.realBounds, R1), outlined under the cars. */
 export const drawFrame = (g, view) => {
-  const { net, ground, cam, sim, frozen, opts, fx, now, lab } = view;
+  const { net, ground, cam, sim, frozen, opts, fx, now, lab, loop } = view;
   g.putImageData(ground, 0, 0);
   const W = net.W;
   const blink = Math.floor(now / 160) % 2 === 0;
@@ -160,6 +182,8 @@ export const drawFrame = (g, view) => {
         if (d > 0) g.fillRect(Math.round(sx) - 1, Math.round(sy) - 1, 2, 2);
       }
   }
+
+  if (loop?.length) drawLoop(g, cam, loop.map((c) => centre(c)), loop.map((c) => opts.box && net.junction[c]), now);
 
   const cars = [];
   for (let k = 0; k < sim.pos.length; k++) if (sim.pos[k] >= 0) cars.push([k, project(cam, centre(sim.pos[k]))[2]]);
