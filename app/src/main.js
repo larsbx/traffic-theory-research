@@ -350,9 +350,10 @@ $('find').addEventListener('submit', async (e) => {
 });
 
 // ---------- layout: integer pixel scaling ----------
+// Fill the stage's width, but never taller than ~72% of the viewport (wide, short screens).
 const fit = () => {
-  const box = $('stage').clientWidth;
-  const k = box / CW;
+  const box = $('stage').clientWidth - 18; // padding + border
+  const k = Math.max(0.5, Math.min(box / CW, (innerHeight * 0.72) / CH));
   canvas.style.width = `${CW * k}px`; canvas.style.height = `${CH * k}px`;
 };
 addEventListener('resize', fit);
@@ -365,3 +366,9 @@ requestAnimationFrame(frame);
 const closeWindows = () => document.querySelectorAll('.links details[open]').forEach((d) => { d.open = false; });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeWindows(); });
 addEventListener('click', (e) => { if (!e.target.closest('.links')) closeWindows(); });
+// Each window gets its own close button: on phones it is a bottom sheet that covers its link.
+document.querySelectorAll('.links .window').forEach((w) => {
+  const b = Object.assign(document.createElement('button'), { type: 'button', className: 'close', textContent: '×', ariaLabel: 'Close' });
+  b.addEventListener('click', () => { w.closest('details').open = false; });
+  w.prepend(b);
+});

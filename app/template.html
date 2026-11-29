@@ -17,7 +17,15 @@
 html, body { background: var(--void); color: var(--ink); }
 body { margin: 0; font: 15px/1.6 var(--mono); padding-block: 20px 48px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.cab { max-width: 1160px; margin: 0 auto; display: grid; gap: 14px; }
+.cab { max-width: 1160px; margin: 0 auto; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+/* Wide screens: controls in a column beside the map, so everything fits without scrolling. */
+@media (min-width: 1080px) {
+  .cab { max-width: 1480px; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 20px;
+    grid-template-areas: "head head" "stage side" "bar side" "foot foot"; align-items: start; }
+  .cab > header { grid-area: head; } #stage { grid-area: stage; } .bar { grid-area: bar; }
+  .panels { grid-area: side; grid-template-columns: minmax(0, 1fr); }
+  .cab > footer { grid-area: foot; }
+}
 header { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
 h1 { font: 22px/1.2 var(--arcade); margin: 0; color: var(--pac); letter-spacing: 1px; text-shadow: 3px 3px 0 var(--maze); text-wrap: balance; }
 h1 small { display: block; font: 9px/1.6 var(--arcade); color: var(--dim); text-shadow: none; margin-top: 6px; letter-spacing: 1.5px; }
@@ -37,10 +45,13 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 .stats div[data-alert="true"] b { color: var(--hot); }
 #place { font: 10px/1.6 var(--arcade); color: var(--peach); margin: 0; }
 .bar { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; }
-.bar-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font: 9px var(--arcade); color: var(--dim); }
-.bar-ctl input { accent-color: var(--pac); width: 110px; }
+.bar-ctl { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; font: 9px var(--arcade); color: var(--dim); flex: 1; }
+/* Each slider keeps its label: pairs wrap as units and share the line on narrow screens. */
+.ctl { display: flex; align-items: center; gap: 10px; flex: 1 1 150px; max-width: 260px; }
+.ctl input { accent-color: var(--pac); flex: 1; min-width: 0; }
 canvas#screen { cursor: grab; } canvas#screen:active { cursor: grabbing; }
 .bar-ctl output { color: var(--cool); min-width: 4em; }
+.bar-ctl #pause { flex: 0 0 auto; }
 .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 620px)); gap: 14px; }
 .panel { background: var(--panel); border-left: 3px solid var(--maze); padding: 14px 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
 .panel h2 { font: 11px/1.4 var(--arcade); color: var(--pac); margin: 0; letter-spacing: 1px; }
@@ -48,6 +59,8 @@ canvas#screen { cursor: grab; } canvas#screen:active { cursor: grabbing; }
 .row { display: grid; grid-template-columns: 9.5em 1fr 4.2em; gap: 10px; align-items: center; font-size: 13px; }
 .row output { font: 9px var(--arcade); color: var(--cool); text-align: right; }
 .row input[type="range"] { width: 100%; accent-color: var(--pac); }
+.row > span:empty { display: none; }
+.row select, .row input[type="number"] { grid-column: 2 / -1; min-width: 0; }
 .row select, .row input[type="number"] { background: var(--void); color: var(--ink); border: 1px solid var(--maze); padding: 6px; width: 100%; }
 .checks { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
 .checks input { accent-color: var(--pac); }
@@ -74,6 +87,7 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
 /* An open link becomes a window spanning the footer, above the credit line. */
 .window { position: absolute; left: 0; right: 0; bottom: calc(100% + 10px); background: var(--panel); border: 3px double var(--maze);
   box-shadow: 6px 6px 0 #000; padding: 14px 18px; max-height: min(60vh, 520px); overflow: auto; z-index: 5; }
+.window .close { float: right; position: sticky; top: 0; margin: -6px -8px 4px 12px; padding: 6px 10px; font-size: 12px; }
 .window h3 { font: 10px/1.6 var(--arcade); color: var(--pac); margin: 0 0 8px; letter-spacing: 1px; }
 .window p, .window ol { margin: 0; max-width: 72ch; }
 .window code, .math { font-family: var(--mono); color: var(--peach); }
@@ -84,6 +98,17 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
 .sources { font-size: 13px; color: var(--dim); padding-left: 1.2em; }
 .credit { font-size: 12px; color: var(--dim); margin: 0; }
 .credit a { color: var(--dim); }
+@media (max-width: 640px) {
+  body { font-size: 14px; padding-block: 12px 32px; }
+  h1 { font-size: 18px; }
+  .row { grid-template-columns: 7em 1fr 3.4em; gap: 8px; }
+  .panel { padding: 12px; }
+  .ctl { max-width: none; }
+  .links { gap: 4px 14px; }
+  .window { position: fixed; left: 0; right: 0; bottom: 0; top: auto; max-height: 72vh; border-width: 3px 0 0;
+    box-shadow: 0 -6px 0 #000; padding: 14px max(16px, env(safe-area-inset-left, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .window .stats { grid-template-columns: repeat(2, 1fr); }
+}
 </style>
 
 <div class="cab">
@@ -101,11 +126,11 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
 
   <div class="bar">
     <div class="bar-ctl">
-      <label for="tilt">TILT</label><input id="tilt" type="range" min="18" max="90" step="1">
-      <label for="turn">TURN</label><input id="turn" type="range" min="-180" max="180" step="1">
-      <label for="zoom">ZOOM</label><input id="zoom" type="range" min="1" max="8" step="0.05">
+      <label class="ctl">TILT<input id="tilt" type="range" min="18" max="90" step="1"></label>
+      <label class="ctl">TURN<input id="turn" type="range" min="-180" max="180" step="1"></label>
+      <label class="ctl">ZOOM<input id="zoom" type="range" min="1" max="8" step="0.05"></label>
+      <label class="ctl">SPEED<input id="speed" type="range" min="1" max="60" step="1"><output id="speed-v"></output></label>
       <button type="button" id="pause">PAUSE</button>
-      <label for="speed">SPEED</label><input id="speed" type="range" min="1" max="60" step="1"><output id="speed-v"></output>
     </div>
   </div>
   <div class="panels">
