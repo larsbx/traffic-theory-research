@@ -1,4 +1,5 @@
 import BMLProb.Weight
+import BMLProb.Binomial
 import BML.ThinRigidity
 
 /-!
@@ -127,5 +128,35 @@ theorem jamProb_upper_bound (hw : 0 < w) (hh : 0 < h) {p : ℚ} (h0 : 0 ≤ p) (
   by_cases hfew : speciesCount w h .east s < w
   · exact Or.inr (eventuallyJammed_fullNorthColumn_of_few_east hw hh s hj hfew)
   · exact Or.inl (not_lt.mp hfew)
+
+/-- Theorem A's upper bound at every height, in event form: gridlock needs
+`w` east cars or the gap condition. On two rows the second term is `Γ_W`. -/
+theorem jamProb_gap_upper_bound (hw : 0 < w) (hh : 0 < h) {p : ℚ} (h0 : 0 ≤ p) (h1 : p ≤ 1) :
+    jamProb hw hh p ≤
+      prob p (fun s : Config (Position w h) => w ≤ speciesCount w h .east s) +
+        prob p (fun s : Config (Position w h) => GapCondition hw s) := by
+  refine le_trans (prob_mono h0 h1 fun s hj => ?_) (prob_or_le h0 h1 _ _)
+  by_cases hfew : speciesCount w h .east s < w
+  · exact Or.inr (eventuallyJammed_gapCondition_of_few_east hw hh s hj hfew)
+  · exact Or.inl (not_lt.mp hfew)
+
+/-- Theorem A's upper bound with the east-car term in closed form: the
+binomial tail on `w h` cells plus the weight of the gap condition. -/
+theorem jamProb_binomial_gap_upper_bound (hw : 0 < w) (hh : 0 < h) {p : ℚ}
+    (h0 : 0 ≤ p) (h1 : p ≤ 1) :
+    jamProb hw hh p ≤
+      (∑ k ∈ Finset.Icc w (w * h),
+        ((w * h).choose k * (p / 2) ^ k * (1 - p / 2) ^ (w * h - k) : ℚ)) +
+        prob p (fun s : Config (Position w h) => GapCondition hw s) := by
+  rw [← prob_east_count_ge]
+  exact jamProb_gap_upper_bound hw hh h0 h1
+
+/-- The gap condition refines "some full north column", so this bound is at
+least as strong as `jamProb_upper_bound`. -/
+theorem prob_gapCondition_le (hw : 0 < w) {p : ℚ} (h0 : 0 ≤ p) (h1 : p ≤ 1) :
+    prob p (fun s : Config (Position w h) => GapCondition hw s) ≤
+      1 - (1 - (p / 2) ^ h) ^ w := by
+  rw [← prob_exists_fullNorthColumn]
+  exact prob_mono h0 h1 fun s hg => hg.1
 
 end BML.Prob
