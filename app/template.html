@@ -235,9 +235,9 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
       <div class="window">
         <h3>TESTED IN SUMO</h3>
         <p>The theorems were run against the SUMO microscopic simulator (Krauß car following, real lanes, kept-clear junctions, signals) on these six maps. Each map had one hour of random trips at 900, 1800 and 3600 veh/h, with three seeds, run once with fixed routes and once with SUMO's rerouting: 108 runs.
-        <b>R5</b> held in all 108. The two sides were nearly equal (ratio 0.94) when no car was stuck and far apart (0.36) when some were.
-        <b>R1</b> in its plain form failed on all 21 gridlock loops found (80–95% of jam density), because a car at a stop line waits a whole box back from its leader. <b>R1′</b> held on 12 of 21 and fell short by at most 2.4 cars on the rest, which is why the app shows it under the box rule.
-        <b>R2</b> was not borne out. SUMO recomputes routes every 30 s instead of switching at once, and 96% of long-stuck cars were queued behind a stopped car. R2 is a theorem about drivers who revise instantly.
+        <b>R5</b> held in all 108. The two sides were nearly equal (ratio 0.94) when no car was stuck and far apart (0.40) when some were.
+        <b>R1</b> in its plain form failed on all 20 gridlock loops found (77–95% of jam density), because a car at a stop line waits a whole box back from its leader. <b>R1′</b> held on 16 of 20 and fell short by at most 2.5 cars on the rest, which is why the app shows it under the box rule.
+        <b>R2</b> was not borne out. SUMO recomputes routes every 30 s instead of switching at once, and 97% of long-stuck cars were queued behind a stopped car. Rerouting cut stuck cars by under 5%, and at Étoile it even created a gridlock that fixed routes never formed. R2 is a theorem about drivers who revise instantly.
         R3 and R4 were not tested.</p>
       </div>
     </details>

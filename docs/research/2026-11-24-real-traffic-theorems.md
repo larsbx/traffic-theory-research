@@ -233,34 +233,37 @@ R5 is measured on the window [600, 3600) s.
 
 | claim | result |
 |---|---|
-| R5(a): λ_T·ℓ̄_T ≤ v̄_T·N̄_T | **holds**: 0 violations in 108 runs, max ratio 0.966 |
-| R5(c): equality needs stability | **as predicted**: mean ratio 0.937 in the 60 runs with no stuck vehicle, 0.363 in the 48 with stuck vehicles |
-| R1, plain: n ≥ L/7.5 m | **fails on 21/21** gridlock loops (354–749 m, 38–95 vehicles). Density is 0.106–0.127 veh/m, 80–95 % of k_jam. |
-| R1′: n ≥ (L − B)/7.5 m | **holds on 12/21**, with a deficit of at most 2.4 vehicles (≤ 6 %). Mean off-box density is 0.138 veh/m against k_jam = 0.133. |
-| R2: re-routing removes permanent gridlock | **not borne out** by SUMO's rerouting device. Stuck vehicles went from 19,621 to 19,251. Of the 54 pairs, 12 had fewer, 12 had more and 30 were equal (all zero). |
+| R5(a): λ_T·ℓ̄_T ≤ v̄_T·N̄_T | **holds**: 0 violations in 108 runs, max ratio 0.968 |
+| R5(c): equality needs stability | **as predicted**: mean ratio 0.938 in the 59 runs with no stuck vehicle, 0.403 in the 49 with stuck vehicles |
+| R1, plain: n ≥ L/7.5 m | **fails on 20/20** gridlock loops (354–860 m, 39–101 vehicles). Density is 0.103–0.127 veh/m, 77–95 % of k_jam. |
+| R1′: n ≥ (L − B)/7.5 m | **holds on 16/20**, with a deficit of at most 2.5 vehicles (≤ 5 %). Mean off-box density is 0.140 veh/m against k_jam = 0.133. |
+| R2: re-routing removes permanent gridlock | **not borne out** by SUMO's rerouting device. Stuck vehicles went from 19,346 to 18,456 (−4.6 %). Of the 54 pairs, 14 had fewer, 11 had more and 29 were equal (all zero). |
 | R3, R4 | not tested |
 
 **Reading.**
 - *R5* behaves exactly as stated.
 - *R1* fails in its plain form, and the failure is in a hypothesis, not in the proof. SUMO keeps
-  boxes clear, so a vehicle at a stop line is held at headway ≈ box + 11–21 m, not at
-  ≤ s_jam. Boxes average 16 % of loop length. With them subtracted, queues sit at jam density
-  on average. The remaining deficits come from vehicles that also wait for a full slot beyond
+  boxes clear, so a vehicle at a stop line is held at headway ≈ box + 9–21 m, not at
+  ≤ s_jam. Boxes average 16 % of loop length. With them subtracted, queues sit at or slightly above jam density
+  on average (0.140 against 0.133 veh/m), so the box measurement overcounts on some loops. The remaining deficits come from vehicles that also wait for a full slot beyond
   the box (e_i > b_i). Some also come from the box measurement, which follows only the first
   internal-lane chain of the follower's next link.
   - Practical rule: a real gridlock is lighter than k_jam·L by about the kept-clear share of the loop.
 - *R2*'s hypothesis (O) is that a blocked driver switches at once to any free legal move.
   SUMO's device does something else: it recomputes routes from travel times every 30 s and
   leaves lane choice to the lane-change model. Of the vehicles stuck ≥ 10 min:
-  - 96 % were behind a stopped leader (spillback);
-  - 2.5 % needed a lane change they could not make;
+  - 97 % were behind a stopped leader (spillback);
+  - 2.1 % needed a lane change they could not make;
   - 0.3 % were at a red light.
+
+  (Fixed routes; with rerouting the shares are 96 %, 2.7 % and 0.3 %.)
 
   Both spillback and lane commitment are commitments that the model's drivers cannot revise. The
   effect of rerouting depends on the place and demand, for example:
-  - fewer stuck vehicles at eixample@3600 veh/h (1096 → 932) and shibuya@1800 (783 → 669);
-  - more trips at midtown@3600 (191 → 294);
-  - slightly more stuck vehicles at bank and midtown.
+  - fewer stuck vehicles at eixample@3600 veh/h (1093 → 903), midtown@3600 (986 → 840) and
+    shibuya@1800 (716 → 538), with more trips completed at midtown@3600 (215 → 312);
+  - more stuck vehicles at bank, and at étoile@3600 (0 → 124), where rerouting created a
+    gridlock that fixed routes never formed.
 
   R2 stands as a theorem about instantly revising drivers. Whether real drivers are closer to (O)
   or to SUMO's device is an empirical question.
@@ -269,7 +272,7 @@ R5 is measured on the window [600, 3600) s.
 
 | result | proved | tested in the simulator | tested on real data |
 |---|---|---|---|
-| R1 jam-spacing bound | yes | lattice case (paper, Theorem 3(a)). SUMO: plain form fails (kept-clear boxes); R1′ holds on 12/21 loops, within 2.4 vehicles | no |
+| R1 jam-spacing bound | yes | lattice case (paper, Theorem 3(a)). SUMO: plain form fails (kept-clear boxes); R1′ holds on 16/20 loops, within 2.5 vehicles | no |
 | R2 traps, safe cells | yes | soundness, equality with the certificate, safe-cell claim, 360-run experiment. SUMO: not borne out by its periodic rerouting device | no |
 | R3 closure time | yes (corrected: phase-aware inflow) | closed form only | no |
 | R4 signal cut bound | yes | lattice case (paper, Theorem 5) | no |

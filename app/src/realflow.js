@@ -124,7 +124,7 @@ export const minGridlockVehicles = (loopMetres, sJam = 7.5) => Math.max(0, Math.
 
 /** R1′. Where junction boxes are kept clear, a car at a stop line is held across the box, so a
  * loop of length L containing boxes of total length B needs at least ⌈(L − B) / sJam⌉ vehicles.
- * SUMO: the plain bound failed on 21/21 gridlock loops, this one held on 12/21 (short by ≤ 2.4). */
+ * SUMO: the plain bound failed on 20/20 gridlock loops, this one held on 16/20 (short by ≤ 2.5). */
 export const keptClearVehicles = (loopMetres, boxMetres, sJam = 7.5) => {
   if (!(loopMetres >= 0 && boxMetres >= 0)) throw new RangeError('keptClearVehicles: lengths must be non-negative');
   return minGridlockVehicles(Math.max(0, loopMetres - boxMetres), sJam);
