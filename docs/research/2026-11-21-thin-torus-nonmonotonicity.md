@@ -260,7 +260,14 @@ cars it has only when p = 1. On a square, a winding cycle needs about L cars out
 is cheap. So the thin-torus "critical density" is p_c = 1. That answers "when does gridlock switch
 on?" for this geometry, and only for it.
 
+**Nearest rigorous relative.** Benjamini, Gurel-Gurevich and Izkovsky study BML confined to one
+row and one column of the torus, a single junction ([BGI]). They prove speed at most
+min(1, 1/(2p)) and that optimal speed is reached for every p. Their geometry has one crossing,
+whereas on 2×W every cell is a crossing, so neither result implies the other. Both
+show that thin geometries remove the high-density jammed phase that [AHM] proves for squares.
+
 [AHM]: https://arxiv.org/pdf/math/0504001
+[BGI]: https://arxiv.org/abs/math/0703201
 
 ## 6. What this does and does not show
 

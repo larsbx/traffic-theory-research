@@ -377,6 +377,23 @@ stronger shrinking-density nonjamming result, with no implication of a
 nonjamming phase at any fixed positive density or of eventual perfect free
 flow.
 
+### Comparison with Austin–Benjamini Proposition 8
+
+Reference 3 states, for its TRAIN rule on \(N\times N\), that \(n\log n\) cars of each colour
+placed uniformly at random never become stuck asymptotically almost surely. Taken at
+\(n=N\), this would be a window at the scale \(p_LL\asymp\log L\), wider than Theorem 6a's.
+Its written proof is one sentence. A stuck configuration needs an east car in every column
+and a north car in every row, and a random placement a.a.s. violates that. The condition is
+tested at time 0 only, and neither count is conserved: east cars change column and north
+cars change row. The conserved profiles are the transposes (east cars per row, north cars
+per column), and the strip argument above uses exactly those.
+[`tests/test_literature_checks.py`](../../tests/test_literature_checks.py) gives
+\(3\times3\) configurations, one under each rule, that violate the condition at time 0 and
+are stuck within two rounds. These are not counterexamples to the asymptotic statement. They
+show only that the written argument does not reach later times. Theorems 6 and 6a are
+complete proofs for CLASSIC. Extending a vanishing window to the \(\log L\) scale, under
+either rule, remains open.
+
 ## 4. Conserved lane profiles can contain both outcomes
 
 Let \(r_y\) be the number of E-cars in row \(y\), and \(c_x\) the
@@ -720,6 +737,12 @@ leave convergence with size, positivity, and sharpness to establish.
    Section VI studies decay by numerical fits; Appendix B proves persistence
    of the zero-distance free-flowing set. Those are distinct from an iid
    fixed-density basin-probability theorem.
+
+3. Tim D. Austin and Itai Benjamini, **For what number of cars must self
+   organization occur in the Biham–Middleton–Levine traffic model from any
+   possible starting configuration?**, arXiv:math/0607759v3 (2006).
+   [arXiv](https://arxiv.org/abs/math/0607759).
+   Propositions 6 and 8 and the latter's proof. Read (arXiv HTML) 2026-11-29.
 
 The constructions and probability bounds in this note are proved above.
 The explicit orbit table is a finite reproducible certificate. The
