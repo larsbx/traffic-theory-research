@@ -328,3 +328,16 @@ def test_jam_with_few_east_cars_satisfies_lean_gap_condition(shape):
     few = (states == EAST).sum(axis=(1, 2)) < W
     assert (j & few).any()
     assert all(lean_gap_condition(s) for s in states[j & few])
+
+
+@pytest.mark.parametrize("shape", [(1, 3), (2, 2), (2, 3)])
+def test_jam_is_decided_at_the_state_count_horizon(shape):
+    """`eventuallyJammed_iff_jam_at_horizon`: a state jams iff it is a nonempty fixed point
+    after 3^(WH) rounds."""
+    from bml.model import step
+    states = all_states(*shape)
+    x = states.copy()
+    for _ in range(3 ** (shape[0] * shape[1])):
+        x = step(x)[0]
+    fixed = (step(x)[0] == x).all(axis=(1, 2)) & (x != 0).any(axis=(1, 2))
+    assert (fixed == np.asarray(jams(states), bool)).all()

@@ -816,8 +816,10 @@ weight `prob p A` and proves, for every positive `w × h` torus and `0 ≤ p ≤
 Rational weights are used directly; denominators are not cleared. The kernel package does not
 depend on Mathlib.
 
-Still open: the two closed forms of Theorem A's upper bound, namely `P(#east ≥ w)` as the
-binomial tail and `P(GapCondition)` as the cyclic renewal sum (the second identity of B10.5),
+`prob_east_count_ge` identifies `P(#east ≥ w)` with the binomial tail on `w h` cells, and
+`jamProb_binomial_gap_upper_bound` states the bound with that term in closed form.
+
+Still open: `P(GapCondition)` as the cyclic renewal sum (the second identity of B10.5),
 and the Lean equivalence of `GapCondition` with the gap-by-gap statement. B10.6 and B10.7 are
 as in the table above.
 

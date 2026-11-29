@@ -47,8 +47,8 @@ bound on Γ.
 `tests/test_thin.py::test_iid_bounds_any_height` checks the two identities and both bounds by
 exact enumeration on 2×3, 2×4, 3×2 and 3×3 at p = 1/5, 1/2, 9/10, 1.
 
-Still open for Theorem A: the two closed forms, P(#east ≥ w) as a binomial tail and Γ_W as
-the cyclic renewal sum (the rest of blueprint B10.5).
+`prob_east_count_ge` (added 29 November) gives P(#east ≥ w) as the binomial tail on w·h cells.
+Still open for Theorem A: Γ_W as the cyclic renewal sum (the rest of blueprint B10.5).
 
 ## 2. Gridlock obstructions as coverage of lane cycles
 
