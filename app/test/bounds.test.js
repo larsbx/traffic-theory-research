@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { rasterize, torus } from '../src/raster.js';
 import { PLACES, WINDOW } from '../src/presets.js';
-import { init, halfStep, LAWS, DEFAULTS, CLASSIC } from '../src/sim.js';
-import { snapshot } from '../src/analysis.js';
+import { init, halfStep, fromGrid, LAWS, DEFAULTS, CLASSIC, TRAIN } from '../src/sim.js';
+import { snapshot, frozenCars } from '../src/analysis.js';
 import { jamGraph, girthOf, shortestCycle, throughputBound } from '../src/structure.js';
 import { realBounds, keptClearVehicles, minGridlockVehicles, closureTimeBound, trapSet, safeCells } from '../src/realflow.js';
 
@@ -62,4 +62,17 @@ test('FROZEN with re-routing drivers is the R2 trap, not the commitment certific
   m.cert.frozen.forEach((f, k) => assert.equal(f > 0, trap[k] === 1, `car ${k}`));
   m.cert.cores.flat().forEach((k) => assert.equal(trap[k], 1));
   assert.ok(m.cert.count < m.onStreet, 're-routing leaves some cars free');
+});
+
+test('TRAIN with re-routing: no trap theorem applies, so nothing is claimed frozen (a full ring rotates)', () => {
+  const net = torus(4, 3);
+  const grid = [[1, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0]]; // one full eastbound row
+  const o = { ...DEFAULTS, rule: TRAIN, reroute: true };
+  const s = fromGrid(net, grid);
+  const f = frozenCars(net, s, o);
+  assert.equal(f.count, 0);
+  assert.equal(f.proved, false);
+  const next = halfStep(net, halfStep(net, s, o), o);
+  assert.equal(next.moved + halfStep(net, s, o).moved > 0, true, 'the ring moves');
+  assert.equal(frozenCars(net, s, { ...o, rule: CLASSIC }).proved, true);
 });

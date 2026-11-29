@@ -53,11 +53,11 @@ def netconvert(place: dict, osm: pathlib.Path) -> pathlib.Path:
 
 
 def trips(place: dict, net: pathlib.Path, period: float, seed: int) -> pathlib.Path:
-    stem = OUT / f"{place['id']}.p{period}.s{seed}"
-    routes = stem.with_suffix(".rou.xml")
+    stem = f"{place['id']}.p{period}.s{seed}"  # not Path.with_suffix: it would drop ".s{seed}"
+    routes = OUT / f"{stem}.rou.xml"
     if not routes.exists():
         subprocess.run([sys.executable, str(SUMO_HOME / "tools" / "randomTrips.py"), "-n", str(net),
-                        "-o", str(stem.with_suffix(".trips.xml")), "-r", str(routes), "--period", str(period),
+                        "-o", str(OUT / f"{stem}.trips.xml"), "-r", str(routes), "--period", str(period),
                         "--fringe-factor", "10", "--min-distance", "200", "--validate", "--seed", str(seed),
                         "-e", "3600"], check=True, stdout=subprocess.DEVNULL)
     return routes

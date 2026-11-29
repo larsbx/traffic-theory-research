@@ -100,7 +100,7 @@ const hud = (m) => {
   const v = view();
   const stat = (id, val) => { const el = $(id); if (el.textContent !== val) el.textContent = val; };
   stat('s-rho', m.rho.toFixed(2)); stat('s-v', m.vbar.toFixed(2)); stat('s-j', m.j.toFixed(3));
-  stat('s-frozen', v.lab ? '—' : pct(m.cert.count / Math.max(1, m.on))); stat('s-loops', String(m.cert.cores.length));
+  stat('s-frozen', v.lab || !m.cert.proved ? '—' : pct(m.cert.count / Math.max(1, m.on))); stat('s-loops', String(m.cert.cores.length));
   stat('s-girth', Number.isFinite(v.girth) ? String(v.girth) : '∞'); stat('s-queue', String(m.queue));
   stat('s-signal', v.lab || v.opts.green === 1 ? 'BML' : greenAxis(v.sim.t, v.opts.green) ? 'N–S' : 'E–W');
   $('s-frozen-cell').dataset.alert = String(!v.lab && m.cert.count / Math.max(1, m.on) > 0.3);
@@ -118,6 +118,8 @@ const boundsFor = () => {
 const realReadout = (m) => {
   const { opts } = view();
   const { R1, R2, R3, R4 } = boundsFor();
+  const trappedNow = !opts.reroute ? null : m.cert.proved ? `${m.cert.count} cars are trapped now.` : 'Under TRAIN no trap theorem applies, so FROZEN shows —.';
+  const sentences = (...xs) => xs.filter(Boolean).join(' ');
   const exitRate = app.exits.length > 1 ? (2 * (app.exits.at(-1) - app.exits[0])) / (app.exits.length - 1) : 0; // per full step
   const metres = (x) => `${Math.round(x)} m`;
   const rows = [
@@ -126,10 +128,10 @@ const realReadout = (m) => {
         (R1.keptClear === null ? '' : ` With boxes kept clear (${metres(R1.boxMetres)} of it is junction box), held cars wait outside them, so the sharper count is <b>${R1.keptClear}</b>${R1.keptClear === 0 ? ': the loop lies inside a box this law keeps clear' : ''} (R1′).`)
       : 'This map has no loop of committed moves under this law, so it can never gridlock.'],
     ['R2', R2
-      ? `${R2.safe} of ${R2.roadCells} road cells are safe (rank certificate ${R2.verified ? 'checked' : 'FAILED'}). ` +
-        (R2.safe === R2.roadCells ? 'Drivers who re-route at once can never be trapped here' : 'Re-routing drivers on safe cells are never trapped') +
-        `${opts.reroute ? `; ${m.cert.count} cars are trapped now.` : '. Tick re-routing to see it.'}`
-      : `Safe cells need CLASSIC and no box rule. Under the box rule a car inside a box cannot re-route, so traps can persist${opts.reroute ? `; ${m.cert.count} cars are trapped now.` : '.'}`],
+      ? sentences(`${R2.safe} of ${R2.roadCells} road cells are safe (rank certificate ${R2.verified ? 'checked' : 'FAILED'}).`,
+        R2.safe === R2.roadCells ? 'Drivers who re-route at once can never be trapped here.' : 'Re-routing drivers on safe cells are never trapped.',
+        trappedNow ?? 'Tick re-routing to see it.')
+      : sentences('Safe cells need CLASSIC and no box rule.', opts.box && 'Under the box rule a car inside a box cannot re-route, so traps can persist.', trappedNow)],
     ['R3', R3 ? `With ${R3.entries} entr${R3.entries === 1 ? 'y' : 'ies'} at 1800 veh/h and 45 s greens of a 90 s cycle, that loop cannot lock in under <b>${Number.isFinite(R3.seconds) ? `${Math.round(R3.seconds)} s` : 'any time'}</b> from empty.` : '—'],
     ['R4', `Exits are capped at <b>${R4.carsPerStep}</b> cars per step by the cheapest cut; measured now: ${exitRate.toFixed(1)}.`],
     ['R5', 'Completed trips × trip length ≤ cars × mean speed ≤ cars × free speed, on every window. Equality needs every car to finish its trip.'],
