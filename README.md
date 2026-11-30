@@ -5,6 +5,11 @@ connections to tiling and dynamical-systems theory.
 
 ## Research notes
 
+- [Proposal: verified bounded waiting for grid robot fleets](docs/research/2026-11-30-proposal-verified-bounded-wait-fleets.md)
+  (2026-11-30): scopes the direction the novelty audit ranks highest for practical impact.
+  Target Theorem W bounds every robot's wait under cycle-capacity admission and protected
+  oldest-first service on cyclic grids. Milestones M1–M6 run from a counterexample search to
+  a Lean proof, a log certifier, and an RHCR benchmark. No result is claimed.
 - [Cross-repository bridges](docs/research/2026-11-30-cross-repository-bridges.md)
   (2026-11-30): links to the arborescent-tangle and isnad-graph repositories. Rule 184 is the
   parallel form of their ring slides (ASEP blocking measure, prior art, Lean-checked there).
