@@ -1,0 +1,8 @@
+07d9d9432ba5654e4b241f3bf2b79184eb4eaeb093c8d5911a59a9a237416771  ./RESEARCH.md
+2aa2247308f673cf2a9eb1b0bf90d34a238a26dee13c0ff9ccc63dcbd4d95859  ./formal/lean/BML/ProfileObstruction.lean
+3a7c37f11a3ecfc738887a1b06cfde9e0287ae651cf3084494a8fd370d63ef44  ./formal/lean/BML/Prop8Witnesses.lean
+dd05d089138f9c476895764714c0a5aa17a721da823745c8fc41c9774154ac2a  ./formal/lean/BML/SparseStrip.lean
+35d3c058faf68b64b4d9ac555c6858db763be1c05e19b31a2fbd217796255888  ./formal/lean/Train/LaneConservation.lean
+775dd8efd367514364600d1a3ed4316e17b52dec87928df4d71366cc7121c64f  ./scripts/controls.py
+9c06f075faca76af4aa7524e98f80ad3841b9cc4017f0864fe44cd370e6cbf76  ./scripts/model_ref.py
+2c721a9866d5ed7f2102bd2a5632f6e89d4acaee6eb15faf578a4d5cc6d83fea  ./verification.txt
