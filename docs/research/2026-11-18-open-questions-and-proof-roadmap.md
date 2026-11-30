@@ -614,6 +614,7 @@ and #14 and still leaves the positive-density target open.
 | 4 | Attack the probabilistic formation problem. | A dynamical formation/avoidance estimate valid over the relevant time scale; a fixed-positive-density result would go beyond the merged shrinking-density window. Formalize existing probability reductions separately. |
 | 5 | Complete the Fibonacci construction and projection bridge. | A two-sided hull word, the finite box bound, frequency/discrepancy results and a real projected tiling; only then connect an explicitly defined observable to known diffraction results. |
 | 6 | Extend software assurance. | General source refinement and classifier correctness, keeping those theorems distinct from finite cross-language replay. |
+| 7 | Cross-repository items (added 2026-11-30). | Tracked with status and completion criteria in the [bridges note](2026-11-30-cross-repository-bridges.md#status-and-open-items-updated-30-november-2026). Open: the minimal-jam uniqueness observation of the [orbit counts](2026-11-30-translation-orbit-counts.md); thin-torus generating functions for B10; a closed-ends rule-184 sorting-time bound. |
 
 The first, second and much of the fifth and sixth items are repository proof
 obligations for statements with existing arguments. The optimal TRAIN
