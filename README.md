@@ -5,6 +5,11 @@ connections to tiling and dynamical-systems theory.
 
 ## Research notes
 
+- [Configurations modulo torus translation](docs/research/2026-11-30-translation-orbit-counts.md)
+  (2026-11-30): exact orbit counts per class and species count under ℤ_W×ℤ_H, computed
+  directly and by Burnside's lemma, with agreement checked under both rules for W·H ≤ 12.
+  Observed: the minimal jam is unique up to translation for W ≠ H (two orbits on squares),
+  and transposition with species swap is not a symmetry (3×4 vs 4×3 jam counts differ).
 - [Cross-repository bridges](docs/research/2026-11-30-cross-repository-bridges.md)
   (2026-11-30): links to the arborescent-tangle and isnad-graph repositories. Rule 184 is the
   parallel form of their ring slides (ASEP blocking measure, prior art, Lean-checked there).

@@ -30,7 +30,9 @@ parallel update is elementary CA rule 184, i.e. one CLASSIC lane.
 sequential distance `I(w)`. The lanes here are cycles, so the boundary condition differs, and
 no statement is claimed.
 
-## 2. Counting modulo torus symmetry (candidate)
+## 2. Counting modulo torus symmetry (candidate; finite counts done)
+
+Done for W·H ≤ 12: [translation orbit counts](2026-11-30-translation-orbit-counts.md).
 
 This repository counts configurations without quotienting by symmetry. There is no Burnside,
 necklace or Pólya computation under `bml/`, `formal/` or `docs/`.
