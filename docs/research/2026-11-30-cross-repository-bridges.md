@@ -24,6 +24,8 @@ Sandow–Schütz 1994), and should be cited if this repository ever uses the q-w
 Firing every RO pair at once is well defined, because two such pairs never overlap. That
 parallel update is elementary CA rule 184, i.e. one CLASSIC lane.
 
+**Update (A4.10.5).** The closed-ends sorting time is now proved in ART: `T(w) = max_{d_k>0}(d_k + r − k)`.
+
 **Candidate transfer.** The protected-queue release time ([note](2026-11-18-protected-queue-gridlock-delay.md),
 `Delay.lean`) bounds when a guarded rear car first moves. A closed-ends version would bound the
 **parallel** sorting time of ART's slide words, which ART does not have; it has only the
@@ -98,7 +100,7 @@ file, and ART now copies that layout. Adopting it here would make the three inst
 
 | # | item | status | next step / completion criterion |
 |---|---|---|---|
-| 1 | Rule 184 = parallel ring slides | identification recorded (ART A4.10.4); transfer **open** | A closed-ends version of the protected-queue release bound for one lane. **Done when** a parallel sorting-time bound for ART's slide words is stated and checked against exhaustive rule-184 runs |
+| 1 | Rule 184 = parallel ring slides | **done** for the closed segment (ART A4.10.5): the sorting time is `T(w) = max_{d_k>0}(d_k + r − k)`, i.e. each car leaves one round after the car in front. Proved in prose, checked on all words with n ≤ 16, Lean-checked for n ≤ 8 | Open in this repository: compare with the protected-queue release time on cycles, where the lane has no wall |
 | 2 | Counting modulo ℤ_W × ℤ_H | finite counts **done** for W·H ≤ 12 ([note](2026-11-30-translation-orbit-counts.md), PR #61) | Prove observation 1 there: every jam with min(W, H) cars is a single full lane. This sharpens G1 at its lower boundary. **Done when** proved in prose and checked in Lean against `Gridlock.lean` |
 | 3 | Thin-torus generating functions | **open** | Write the B10 weight as a finite automaton, then derive the rational generating function and a certified dominant-root bracket in exact rationals (ART A3.3 method). **Done when** the bracket reproduces the per-W B10 certificates |
 | 4 | Shared certificate kernel | **blocked**: `larsbx/finite-math-kernels` was not attachable from the authoring session | Move `Arborescent/Certificate.lean` there and vendor it here. **Done when** `Absorption.lean`'s hit/safe soundness is restated as its instance |
