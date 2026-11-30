@@ -17,7 +17,15 @@
 html, body { background: var(--void); color: var(--ink); }
 body { margin: 0; font: 15px/1.6 var(--mono); padding-block: 20px 48px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.cab { max-width: 1160px; margin: 0 auto; display: grid; gap: 14px; }
+.cab { max-width: 1160px; margin: 0 auto; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+/* Wide screens: controls in a column beside the map, so everything fits without scrolling. */
+@media (min-width: 1080px) {
+  .cab { max-width: 1480px; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 20px;
+    grid-template-areas: "head head" "stage side" "bar side" "foot foot"; align-items: start; }
+  .cab > header { grid-area: head; } #stage { grid-area: stage; } .bar { grid-area: bar; }
+  .panels { grid-area: side; grid-template-columns: minmax(0, 1fr); }
+  .cab > footer { grid-area: foot; }
+}
 header { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
 h1 { font: 22px/1.2 var(--arcade); margin: 0; color: var(--pac); letter-spacing: 1px; text-shadow: 3px 3px 0 var(--maze); text-wrap: balance; }
 h1 small { display: block; font: 9px/1.6 var(--arcade); color: var(--dim); text-shadow: none; margin-top: 6px; letter-spacing: 1.5px; }
@@ -37,17 +45,22 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 .stats div[data-alert="true"] b { color: var(--hot); }
 #place { font: 10px/1.6 var(--arcade); color: var(--peach); margin: 0; }
 .bar { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; }
-.bar-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font: 9px var(--arcade); color: var(--dim); }
-.bar-ctl input { accent-color: var(--pac); width: 110px; }
+.bar-ctl { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; font: 9px var(--arcade); color: var(--dim); flex: 1; }
+/* Each slider keeps its label: pairs wrap as units and share the line on narrow screens. */
+.ctl { display: flex; align-items: center; gap: 10px; flex: 1 1 150px; max-width: 260px; }
+.ctl input { accent-color: var(--pac); flex: 1; min-width: 0; }
 canvas#screen { cursor: grab; } canvas#screen:active { cursor: grabbing; }
 .bar-ctl output { color: var(--cool); min-width: 4em; }
-.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.bar-ctl #pause { flex: 0 0 auto; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 620px)); gap: 14px; }
 .panel { background: var(--panel); border-left: 3px solid var(--maze); padding: 14px 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
 .panel h2 { font: 11px/1.4 var(--arcade); color: var(--pac); margin: 0; letter-spacing: 1px; }
 .panel p { margin: 0; color: var(--dim); }
 .row { display: grid; grid-template-columns: 9.5em 1fr 4.2em; gap: 10px; align-items: center; font-size: 13px; }
 .row output { font: 9px var(--arcade); color: var(--cool); text-align: right; }
 .row input[type="range"] { width: 100%; accent-color: var(--pac); }
+.row > span:empty { display: none; }
+.row select, .row input[type="number"] { grid-column: 2 / -1; min-width: 0; }
 .row select, .row input[type="number"] { background: var(--void); color: var(--ink); border: 1px solid var(--maze); padding: 6px; width: 100%; }
 .checks { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
 .checks input { accent-color: var(--pac); }
@@ -56,9 +69,10 @@ canvas#screen { cursor: grab; } canvas#screen:active { cursor: grabbing; }
 #find input { flex: 1 1 12em; min-width: 0; background: var(--void); color: var(--ink); border: 1px solid var(--maze); padding: 8px; font: 13px var(--mono); }
 #find-msg { font-size: 12px; color: var(--peach); min-height: 1.2em; }
 #diagram { width: 100%; max-width: 480px; aspect-ratio: 2 / 1; }
-dl#lab-readout { margin: 0; display: grid; grid-template-columns: 4em 1fr; gap: 6px 10px; font-size: 13px; }
-dl#lab-readout dt { font: 10px/1.9 var(--arcade); color: var(--pac); }
-dl#lab-readout dd { margin: 0; }
+dl.readout { margin: 0; display: grid; grid-template-columns: 4em 1fr; gap: 6px 10px; font-size: 13px; }
+dl.readout dt { font: 10px/1.9 var(--arcade); color: var(--pac); }
+dl.readout dd { margin: 0; }
+dl.readout b { color: var(--cool); font-weight: 600; }
 .legend { display: grid; gap: 6px; font-size: 13px; margin: 0; padding: 0; list-style: none; }
 .legend i { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; }
 kbd { font: 9px var(--arcade); border: 1px solid var(--dim); padding: 2px 5px; }
@@ -73,13 +87,28 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
 /* An open link becomes a window spanning the footer, above the credit line. */
 .window { position: absolute; left: 0; right: 0; bottom: calc(100% + 10px); background: var(--panel); border: 3px double var(--maze);
   box-shadow: 6px 6px 0 #000; padding: 14px 18px; max-height: min(60vh, 520px); overflow: auto; z-index: 5; }
+.window .close { float: right; position: sticky; top: 0; margin: -6px -8px 4px 12px; padding: 6px 10px; font-size: 12px; }
 .window h3 { font: 10px/1.6 var(--arcade); color: var(--pac); margin: 0 0 8px; letter-spacing: 1px; }
 .window p, .window ol { margin: 0; max-width: 72ch; }
 .window code, .math { font-family: var(--mono); color: var(--peach); }
 .window a { color: var(--cool); }
+.window .stats { margin-bottom: 12px; }
+.window .legend { margin-bottom: 8px; }
+.window dl.readout { max-width: 72ch; }
 .sources { font-size: 13px; color: var(--dim); padding-left: 1.2em; }
 .credit { font-size: 12px; color: var(--dim); margin: 0; }
 .credit a { color: var(--dim); }
+@media (max-width: 640px) {
+  body { font-size: 14px; padding-block: 12px 32px; }
+  h1 { font-size: 18px; }
+  .row { grid-template-columns: 7em 1fr 3.4em; gap: 8px; }
+  .panel { padding: 12px; }
+  .ctl { max-width: none; }
+  .links { gap: 4px 14px; }
+  .window { position: fixed; left: 0; right: 0; bottom: 0; top: auto; max-height: 72vh; border-width: 3px 0 0;
+    box-shadow: 0 -6px 0 #000; padding: 14px max(16px, env(safe-area-inset-left, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .window .stats { grid-template-columns: repeat(2, 1fr); }
+}
 </style>
 
 <div class="cab">
@@ -96,41 +125,15 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
   </div>
 
   <div class="bar">
-    <p id="place"></p>
     <div class="bar-ctl">
-      <button type="button" id="view-3d">3D</button>
-      <button type="button" id="view-top">TOP</button>
-      <label for="tilt">TILT</label><input id="tilt" type="range" min="18" max="90" step="1">
-      <label for="turn">TURN</label><input id="turn" type="range" min="-180" max="180" step="1">
-      <label for="zoom">ZOOM</label><input id="zoom" type="range" min="1" max="8" step="0.05">
+      <label class="ctl">TILT<input id="tilt" type="range" min="18" max="90" step="1"></label>
+      <label class="ctl">TURN<input id="turn" type="range" min="-180" max="180" step="1"></label>
+      <label class="ctl">ZOOM<input id="zoom" type="range" min="1" max="8" step="0.05"></label>
+      <label class="ctl">SPEED<input id="speed" type="range" min="1" max="60" step="1"><output id="speed-v"></output></label>
       <button type="button" id="pause">PAUSE</button>
-      <label for="speed">SPEED</label><input id="speed" type="range" min="1" max="60" step="1"><output id="speed-v"></output>
     </div>
   </div>
-  <div class="stats">
-    <div><span>DENSITY ρ</span><b id="s-rho">0</b></div>
-    <div><span>MEAN SPEED</span><b id="s-v">0</b></div>
-    <div><span>FLOW J</span><b id="s-j">0</b></div>
-    <div id="s-frozen-cell"><span>FROZEN</span><b id="s-frozen">0%</b></div>
-    <div><span>JAM LOOPS</span><b id="s-loops">0</b></div>
-    <div><span>GIRTH</span><b id="s-girth">0</b></div>
-    <div><span>QUEUE</span><b id="s-queue">0</b></div>
-    <div><span>GREEN</span><b id="s-signal">E–W</b></div>
-  </div>
-
   <div class="panels">
-    <section class="panel" data-show="city">
-      <h2>LEGEND</h2>
-      <ul class="legend">
-        <li><i style="background:var(--hot)"></i>Moving car (colour by id; dim while waiting)</li>
-        <li><i style="background:#2a2aff"></i>Frozen: proved never to move again</li>
-        <li><i style="background:#f4f2ff;outline:3px solid #2a2aff;outline-offset:-3px"></i>Jam loop core (flashing): a β-cycle</li>
-        <li><i style="background:var(--hazard)"></i>Broken-down car</li>
-        <li><i style="background:var(--peach)"></i><i style="background:var(--cool)"></i>Junction lamps: green for E–W or N–S</li>
-      </ul>
-      <p>Cars face along their street, with a headlight on the front. Drag the map to turn and tilt it, shift-drag (or right-drag) to pan, scroll to zoom. <kbd>SPACE</kbd> pauses.</p>
-    </section>
-
     <section class="panel" data-show="city">
       <h2>CITY CONTROLS</h2>
       <div class="row"><label for="c-place">Place</label><select id="c-place"></select><span></span></div>
@@ -142,6 +145,8 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
       <div class="checks">
         <label><input id="c-box" type="checkbox"> Don’t block the box</label>
         <label><input id="c-cross" type="checkbox"> Turns across traffic</label>
+        <label><input id="c-reroute" type="checkbox"> Drivers re-route when blocked</label>
+        <label><input id="c-loop" type="checkbox"> Show shortest jam loop</label>
       </div>
       <div class="btns">
         <button type="button" id="reset">NEW CARS</button>
@@ -155,11 +160,6 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
       <p id="find-msg"></p>
     </section>
 
-    <section class="panel" data-show="city">
-      <h2>FUNDAMENTAL DIAGRAM</h2>
-      <canvas id="diagram" width="240" height="120" aria-label="Flow against density"></canvas>
-    </section>
-
     <section class="panel" data-show="lab">
       <h2>BML LAB</h2>
       <div class="row"><label for="l-w">Width W</label><input id="l-w" type="number" min="1" max="96"><span></span></div>
@@ -168,14 +168,52 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
       <div class="row"><label for="l-rule">Rule</label><select id="l-rule"><option value="classic">CLASSIC</option><option value="train">TRAIN</option></select><span></span></div>
       <div class="btns"><button type="button" id="l-reset">NEW SEED</button></div>
     </section>
-    <section class="panel" data-show="lab">
-      <h2>WHAT IS PROVED HERE</h2>
-      <dl id="lab-readout"></dl>
-    </section>
   </div>
 
   <footer>
     <nav class="links" aria-label="How it works">
+    <details name="info">
+      <summary>Live data</summary>
+      <div class="window">
+        <h3>LIVE DATA</h3>
+        <p id="place"></p>
+  <div class="stats">
+    <div><span>DENSITY ρ</span><b id="s-rho">0</b></div>
+    <div><span>MEAN SPEED</span><b id="s-v">0</b></div>
+    <div><span>FLOW J</span><b id="s-j">0</b></div>
+    <div id="s-frozen-cell"><span>FROZEN</span><b id="s-frozen">0%</b></div>
+    <div><span>JAM LOOPS</span><b id="s-loops">0</b></div>
+    <div><span>GIRTH</span><b id="s-girth">0</b></div>
+    <div><span>QUEUE</span><b id="s-queue">0</b></div>
+    <div><span>GREEN</span><b id="s-signal">E–W</b></div>
+  </div>
+        <div data-show="city"><h3>FUNDAMENTAL DIAGRAM</h3>
+        <canvas id="diagram" width="240" height="120" aria-label="Flow against density"></canvas></div>
+      </div>
+    </details>
+    <details name="info">
+      <summary>What is proved here</summary>
+      <div class="window">
+        <h3>WHAT IS PROVED HERE</h3>
+        <dl id="real-readout" class="readout" data-show="city"></dl>
+        <dl id="lab-readout" class="readout" data-show="lab"></dl>
+      </div>
+    </details>
+    <details name="info">
+      <summary>Legend</summary>
+      <div class="window">
+        <h3>LEGEND</h3>
+        <ul class="legend">
+        <li><i style="background:var(--hot)"></i>Moving car (colour by id; dim while waiting)</li>
+        <li><i style="background:#2a2aff"></i>Frozen: proved never to move again</li>
+        <li><i style="background:#f4f2ff;outline:3px solid #2a2aff;outline-offset:-3px"></i>Jam loop core (flashing): a β-cycle</li>
+        <li><i style="background:var(--hazard)"></i>Broken-down car</li>
+        <li><i style="background:repeating-linear-gradient(90deg,var(--pac) 0 4px,transparent 4px 7px);height:3px;vertical-align:3px"></i>Shortest jam loop: a gridlock needs at least one car per cell of it (R1). Peach squares: its junction cells, kept clear under the box rule (R1′)</li>
+        <li><i style="background:var(--peach)"></i><i style="background:var(--cool)"></i>Junction lamps: green for E–W or N–S</li>
+      </ul>
+      <p>Cars face along their street, with a headlight on the front. Drag the map to turn and tilt it, shift-drag (or right-drag) to pan, scroll to zoom. <kbd>SPACE</kbd> pauses.</p>
+      </div>
+    </details>
     <details name="info">
       <summary>Streets to lanes</summary>
       <div class="window">
@@ -212,6 +250,29 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
       </div>
     </details>
     <details name="info">
+      <summary>Real traffic: R1–R5</summary>
+      <div class="window">
+        <h3>REAL TRAFFIC: R1–R5</h3>
+        <p>These theorems drop the lattice. They assume only that a car cannot advance into an occupied space (jam spacing <span class="math">s<sub>jam</sub> ≈ 7.5 m</span>), that drivers choose from legal moves, that stop lines discharge at most their saturation flow while green, and that there is a speed limit.
+        <b>R1.</b> A gridlocked loop of length <span class="math">L</span> holds at least <span class="math">L/s<sub>jam</sub></span> cars, because the headways round it add up to <span class="math">L</span>. <b>R1′.</b> Where junction boxes are kept clear, a car at a stop line is held across the box, so the count becomes <span class="math">(L − B)/s<sub>jam</sub></span>, with <span class="math">B</span> the box length on the loop.
+        <b>R2.</b> If drivers may switch to any free legal move, a car is stuck forever only inside a <i>trap</i>: a set in which every option of every car needs space held by the set. The app computes the greatest trap, and with re-routing ticked, FROZEN shows it. The commitment certificate would overstate that set. Without the box rule, a cell is <i>safe</i> if every way into it offers an exit or a safe cell. The app re-checks the rank certificate. On every built-in map all cells are safe, so re-routing drivers are never trapped there.
+        <b>R3.</b> A loop cannot lock faster than its entries can fill it: <span class="math">t ≥ max(ν/Σs, (ν − Σsg)/Σsλ)</span>, with <span class="math">ν = L/s<sub>jam</sub> − n₀</span>.
+        <b>R4.</b> Completed trips per step are capped by the cheapest cut through the stop lines (max-flow).
+        <b>R5.</b> On any time window, completed trips × their mean length ≤ accumulation × mean speed ≤ accumulation × free speed. This is Little’s law as an inequality, and equality holds only if traffic is stable.</p>
+      </div>
+    </details>
+    <details name="info">
+      <summary>Tested in SUMO</summary>
+      <div class="window">
+        <h3>TESTED IN SUMO</h3>
+        <p>The theorems were run against the SUMO microscopic simulator (Krauß car following, real lanes, kept-clear junctions, signals) on these six maps. Each map had one hour of random trips at 900, 1800 and 3600 veh/h, with three seeds, run once with fixed routes and once with SUMO's rerouting: 108 runs.
+        <b>R5</b> held in all 108. The two sides were nearly equal (ratio 0.94) when no car was stuck and far apart (0.40) when some were.
+        <b>R1</b> in its plain form failed on all 20 gridlock loops found (77–95% of jam density), because a car at a stop line waits a whole box back from its leader. <b>R1′</b> held on 16 of 20 and fell short by at most 2.5 cars on the rest, which is why the app shows it under the box rule.
+        <b>R2</b> was not borne out. SUMO recomputes routes every 30 s instead of switching at once, and 97% of long-stuck cars were queued behind a stopped car. Rerouting cut stuck cars by under 5%, and at Étoile it even created a gridlock that fixed routes never formed. R2 is a theorem about drivers who revise instantly.
+        R3 and R4 were not tested.</p>
+      </div>
+    </details>
+    <details name="info">
       <summary>Nucleation and capture</summary>
       <div class="window">
         <h3>NUCLEATION AND CAPTURE</h3>
@@ -243,6 +304,9 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
         <li>K. Nagel, M. Schreckenberg, <i>J. Phys. I France</i> 2, 2221 (1992).</li>
         <li>B. Derrida, M. R. Evans, V. Hakim, V. Pasquier, <i>J. Phys. A</i> 26, 1493 (1993).</li>
         <li>R. M. D’Souza, <i>Phys. Rev. E</i> 71, 066112 (2005).</li>
+        <li>P. A. Lopez et al., Microscopic traffic simulation using SUMO, <i>Proc. IEEE ITSC</i> (2018) 2575–2582.</li>
+        <li>S. Stidham, A last word on L = λW, <i>Oper. Res.</i> 22 (1974) 417–421.</li>
+        <li><a href="https://github.com/larsbx/traffic-theory-research/blob/main/docs/research/2026-11-24-real-traffic-theorems.md" target="_blank" rel="noopener">traffic-theory-research: real-traffic theorems R1–R5 and the SUMO test</a>.</li>
         <li><a href="https://github.com/larsbx/traffic-theory-research/blob/main/docs/theorems.md" target="_blank" rel="noopener">traffic-theory-research: theorems G0–F, T</a> and <a href="https://github.com/larsbx/traffic-theory-research/blob/main/docs/research/2026-11-18-freezing-gridlock-nucleation.md" target="_blank" rel="noopener">freezing and capture</a>.</li>
       </ol>
       </div>

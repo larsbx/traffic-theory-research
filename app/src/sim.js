@@ -81,8 +81,13 @@ const hop = (net, cell, prev, species, rng, opts, h0 = NaN) => {
 };
 
 /** Committed route from `cell`: the next hop, then (box rule) the rest of the way through a box. */
-export const plan = (net, cell, prev, species, rng, opts, h0 = NaN) => {
-  const route = [hop(net, cell, prev, species, rng, opts, h0)];
+export const plan = (net, cell, prev, species, rng, opts, h0 = NaN) =>
+  throughBox(net, cell, prev, hop(net, cell, prev, species, rng, opts, h0), species, rng, opts);
+
+/** Route starting with the hop `first` from `cell`; under the box rule, entering a junction from
+ * outside extends it through the box to the first cell beyond (the box commitment). */
+const throughBox = (net, cell, prev, first, species, rng, opts) => {
+  const route = [first];
   if (!opts.box || species || net.junction[cell]) return route;
   for (let [z, a, b] = [prev, cell, route[0]]; b >= 0 && net.junction[b] && route.length <= AHEAD; [z, a, b] = [a, b, route.at(-1)])
     route.push(hop(net, b, a, species, rng, opts, z >= 0 ? edgeHeading(net, z, a) : NaN));
@@ -194,7 +199,6 @@ const movers = (s, want, rule) => {
   return out;
 };
 
-/** One half-step in phase t mod 2. Returns the new state; `moved`/`exited` describe it. */
 /** Re-routing (opts.reroute): before a half-step, every roaming car whose committed next cell is
  * occupied may switch to a free legal option from its current lane (a free cell, or EXIT),
  * chosen with the usual routing weights. This drops assumption (C) as human drivers do; cars
@@ -208,15 +212,12 @@ const reroute = (net, s0, rng, o) => {
     const free = cells.map((c, i) => [c, weights[i]]).filter(([c]) => c === EXIT || s.occ[c] < 0);
     if (!free.length) continue;
     const next = rng.weighted(free.map(([c]) => c), free.map(([, w]) => w));
-    s.next[k] = next;
-    s.axis[k] = axisFor(net, p, s.prev[k], next);
+    setRoute(net, s, k, p, s.prev[k], throughBox(net, p, s.prev[k], next, s.species[k], rng, o)); // box commitment too
   }
   return s;
 };
 
-export const halfStep = (net, sIn, opts = DEFAULTS) => {
-  const o = { ...DEFAULTS, ...opts };
-  const rng = makeRng(sIn.seed);
+const movementDecisions = (net, sIn, rng, o) => {
   const s0 = o.reroute ? reroute(net, sIn, rng, o) : sIn;
   const phase = s0.t & 1;
   const red = greenAxis(s0.t, o.green) !== phase;
@@ -227,8 +228,21 @@ export const halfStep = (net, sIn, opts = DEFAULTS) => {
         !(o.box && s0.next[k] >= 0 && !boxClear(net, s0, k)) &&
         !(o.slow > 0 && s0.species[k] === 0 && rng.float() < o.slow))
       want[k] = s0.next[k];
-  const go = movers(s0, want, o.rule);
+  return { s0, want, go: movers(s0, want, o.rule) };
+};
 
+/** Resolve requests and grants from the same seed and gates as halfStep. */
+export const previewMoves = (net, s, opts = DEFAULTS) => {
+  const { want, go } = movementDecisions(net, s, makeRng(s.seed), { ...DEFAULTS, ...opts });
+  return { want, go };
+};
+
+/** One half-step in phase t mod 2. Returns actual hop and exit counts. */
+export const halfStep = (net, sIn, opts = DEFAULTS) => {
+  const o = { ...DEFAULTS, ...opts };
+  const rng = makeRng(sIn.seed);
+  const { s0, want, go } = movementDecisions(net, sIn, rng, o);
+  const N = s0.pos.length;
   const s = clone(s0);
   let moved = 0, exited = 0;
   for (let k = 0; k < N; k++) if (go[k]) s.occ[s0.pos[k]] = -1;

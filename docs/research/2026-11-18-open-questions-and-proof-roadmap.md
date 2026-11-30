@@ -66,6 +66,16 @@ needed for fixed-positive-density nonjamming. A supplied family with all
 cars moving for order `L` rounds before a mixed staircase forms rejects
 the shortcut from a long free prefix to permanent noncapture.
 
+**TRAIN equality follow-up — 24 November 2026:** the equality extension of
+§2.2 is now kernel-checked. `BML.Train.half_square_eventually_fullSpeed` proves
+eventual full movement on N×N under `2m ≤ N` by the counting-saturation
+argument, without the label-uniqueness step: see the
+[TRAIN register](../../formal/TRAIN.md#the-boundary-2m--n-counting-saturation).
+The kernel-checked lower bound is therefore
+\(m_{\mathrm{bad}}(N)\ge\lfloor N/2\rfloor+1\). The upper bound N, the
+rectangular gcd adapter and any settling-time bound at equality remain as
+described below.
+
 | Status at this snapshot | Consequence for this roadmap |
 | --- | --- |
 | [PR #9](https://github.com/larsbx/traffic-theory-research/pull/9) and [PR #11](https://github.com/larsbx/traffic-theory-research/pull/11) merged | The complete rectangular TRAIN jam theorem and strict sparse-square eventual-speed-one theorem are already in Lean. |
@@ -604,6 +614,7 @@ and #14 and still leaves the positive-density target open.
 | 4 | Attack the probabilistic formation problem. | A dynamical formation/avoidance estimate valid over the relevant time scale; a fixed-positive-density result would go beyond the merged shrinking-density window. Formalize existing probability reductions separately. |
 | 5 | Complete the Fibonacci construction and projection bridge. | A two-sided hull word, the finite box bound, frequency/discrepancy results and a real projected tiling; only then connect an explicitly defined observable to known diffraction results. |
 | 6 | Extend software assurance. | General source refinement and classifier correctness, keeping those theorems distinct from finite cross-language replay. |
+| 7 | Cross-repository items (added 2026-11-30). | Tracked with status and completion criteria in the [bridges note](2026-11-30-cross-repository-bridges.md#status-and-open-items-updated-30-november-2026). Open: the minimal-jam uniqueness observation of the [orbit counts](2026-11-30-translation-orbit-counts.md); thin-torus generating functions for B10. The closed-ends rule-184 sorting time is done (arborescent A4.10.5). |
 
 The first, second and much of the fifth and sixth items are repository proof
 obligations for statements with existing arguments. The optimal TRAIN

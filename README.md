@@ -5,6 +5,28 @@ connections to tiling and dynamical-systems theory.
 
 ## Research notes
 
+- [Configurations modulo torus translation](docs/research/2026-11-30-translation-orbit-counts.md)
+  (2026-11-30): exact orbit counts per class and species count under ℤ_W×ℤ_H, computed
+  directly and by Burnside's lemma, with agreement checked under both rules for W·H ≤ 12.
+  Observed: the minimal jam is unique up to translation for W ≠ H (two orbits on squares),
+  and transposition with species swap is not a symmetry (3×4 vs 4×3 jam counts differ).
+- [Proposal: verified bounded waiting for grid robot fleets](docs/research/2026-11-30-proposal-verified-bounded-wait-fleets.md)
+  (2026-11-30): scopes the direction the novelty audit ranks highest for practical impact.
+  Target Theorem W bounds every robot's wait under cycle-capacity admission and protected
+  oldest-first service on cyclic grids. Milestones M1–M6 run from a counterexample search to
+  a Lean proof, a log certifier, and an RHCR benchmark. No result is claimed.
+- [Cross-repository bridges](docs/research/2026-11-30-cross-repository-bridges.md)
+  (2026-11-30): links to the arborescent-tangle and isnad-graph repositories. Rule 184 is the
+  parallel form of their ring slides (ASEP blocking measure, prior art, Lean-checked there).
+  Also covered: Burnside counts modulo torus translation, which this repo does not yet do;
+  generating functions for thin tori; a shared hit/refuted/unresolved certificate kernel;
+  weakest-link status over the blueprint; toolchain pins. Candidates and proposals only.
+- [Novelty audit and literature review](docs/research/2026-11-29-novelty-audit-and-literature-review.md)
+  (2026-11-29): every result graded against the literature (published, informal, routine,
+  candidate, formalization-only). Records uncited prior art (Shi 1995/1999, Kundu–Akyildiz
+  1989, Benjamini–Gurel-Gurevich–Izkovsky 2008), a conflict between Shi's ≈1/2 free-flow
+  bound and Theorem F, and a time-zero gap in the written proof of Austin–Benjamini
+  Proposition 8. Not-found is not proof of novelty.
 - [Protected queues delay global gridlock](docs/research/2026-11-18-protected-queue-gridlock-delay.md)
   (2026-11-18): a universal Lean proof shows that a short guarded east queue
   forces its original rear car to make its first move at a prescribed round,
@@ -21,6 +43,11 @@ connections to tiling and dynamical-systems theory.
   prove a queue-delay mechanism, a logarithmic settling-time obstruction,
   failed vacancy/defect shortcuts, and a conditional late-defect criterion.
   The fixed-positive-density transition remains open.
+- [BML and finite swarm dynamics: what transfers](docs/research/2026-11-27-swarm-dynamics-links.md)
+  (2026-11-27): a Mathlib-backed probability package on the swarm repository's pin, with the
+  kernel-checked lower bound `L_W ≤ q_W` at every height; the obstruction theorems restated as
+  coverage of lane cycles; and an exact enumeration showing that the cut-rank argument does
+  not apply to the finite Kuramoto model.
 - [Open questions and proof roadmap](docs/research/2026-11-18-open-questions-and-proof-roadmap.md)
   (2026-11-18): the post-TRAIN review, including an explicit periodic N-car
   family, the equality/gcd/time-bound extensions, CLASSIC rigidity and packing,
@@ -42,7 +69,7 @@ connections to tiling and dynamical-systems theory.
   - under Austin–Benjamini's train rule, the least stuck configuration has W+H
     cars when W,H≥2; singleton dimensions admit no nonempty jam;
   - a separate TRAIN square-lattice result gives eventual speed one when
-    `2 * population < N`, with a complete Lean proof for the actual movement rule;
+    `2 * population ≤ N`, with a complete Lean proof for the actual movement rule;
   - the square-density 2/3 observation is already in the 1992 literature, and
     a time-zero blocking-loop bound does not control eventual jamming.
 - [Freezing, nucleation, and BML gridlock](docs/research/2026-11-18-freezing-gridlock-nucleation.md)
@@ -145,8 +172,8 @@ connections to tiling and dynamical-systems theory.
 - [Theorems for real traffic flow](docs/research/2026-11-24-real-traffic-theorems.md) (2026-11-24):
   five results under physical, measurable assumptions (jam spacing, saturation flow, signal green
   fractions, a speed limit). They cover a jam-density bound on gridlock size, permanent gridlock
-  under re-routing (traps and safe cells: with re-routing, permanent gridlock needs an unrevisable
-  commitment), a closure-time bound, a signal-plan cut bound on throughput, and a Little's-law
+  under re-routing ([R2 traps and safe-cell certificates](formal/lean/README.md#lane-graph-traps-and-safe-cells-r2)),
+  a closure-time bound, a signal-plan cut bound on throughput, and a Little's-law
   envelope for the macroscopic fundamental diagram. Each comes with proofs, simulator checks and
   the real data that would test it.
 - [Gridlock on Real Street Networks](docs/paper/paper.pdf) (paper, 2026-11-23): the results below
@@ -200,7 +227,9 @@ connections to tiling and dynamical-systems theory.
   marginal-law bounds on eventual gridlock.
 - `bml/analysis.py` — tables for all tori with WH ≤ 16, written to `data/exhaustive.json` (~6 min).
 - `bml/nonmonotone.py` — un-jamming pairs with car identities tracked.
-- `bml/thin.py` — thin-torus (2×W) jam structure and exact bounds on q; certificates that q is
+- `bml/thin.py` — thin-torus (2×W) jam structure (structure lemmas kernel-checked in
+  `formal/lean/BML/ThinRigidity.lean`; lower bound on q in the Mathlib package `formal/prob`)
+  and exact bounds on q; certificates that q is
   not monotone for every W ≥ 24 (`scripts/thin_certificates.py`, `data/thin-nonmonotone.json`).
 - `bml/montecarlo.py` — empirical jam curves (not a proof).
 - `bml/mixed.py` — signals and roundabouts on one grid: the tick kernel, the least-gridlock
@@ -279,7 +308,7 @@ fixed-point result does not transfer.
   a construction for every allowed count. Lean and Quint replay evidence is
   recorded separately from this universal Lean theorem; see the
   [TRAIN evidence register](formal/TRAIN.md).
-  It also proves that every N×N state with `2 * population < N` eventually
+  It also proves that every N×N state with `2 * population ≤ N` eventually
   reaches full speed: all cars move in every later full cycle. The empty state
   is included. This square theorem supplies no effective stabilization-time
   bound. The rectangular CLASSIC proof uses the CLASSIC transport kernel.

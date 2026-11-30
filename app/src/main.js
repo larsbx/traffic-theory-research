@@ -3,7 +3,8 @@ import presets from '../data/presets.json';
 import { PLACES, WINDOW } from './presets.js';
 import { rasterize, torus, girth } from './raster.js';
 import { init, halfStep, breakDown, fromGrid, isStalled, greenAxis, CLASSIC, TRAIN, DEFAULTS, LAWS } from './sim.js';
-import { certificate, onStreet, snapshot } from './analysis.js';
+import { frozenCars, onStreet, snapshot } from './analysis.js';
+import { realBounds } from './realflow.js';
 import { texture, drawGround, drawFrame, drawDiagram, COLORS } from './render.js';
 import { camera, unproject } from './camera.js';
 import { fetchRoads, locate, driveSide } from './fetch.js';
@@ -32,8 +33,8 @@ const netFor = (id) => {
 // ---------- app state (the only mutable object) ----------
 const app = {
   mode: 'city', placeId: 'midtown', paused: false, fx: [], acc: 0, last: performance.now(),
-  hist: [], sweep: [], sweeping: null,
-  opts: { ...DEFAULTS, green: 6, box: true, crossTurns: false, slow: 0.1 }, rho: 0.3, speed: HZ,
+  hist: [], exits: [], sweep: [], sweeping: null, bounds: new Map(),
+  opts: { ...DEFAULTS, green: 6, box: true, crossTurns: false, slow: 0.1 }, rho: 0.3, speed: HZ, showLoop: true,
   cam: { pitch: 0.82, yaw: 0, zoom: 1, target: null }, ground: null, groundKey: '',
   lab: { W: 48, H: 32, p: 0.32, rule: CLASSIC, seed: 1, status: '' },
 };
@@ -43,7 +44,7 @@ const view = () => app.cur;
 const loadSandbox = (seed = 1) => {
   const { net, girth: gr, tex } = netFor(app.placeId);
   app.cur = { net, girth: gr, tex, sim: init(net, Math.round(net.roadCells * app.rho), seed, app.opts), opts: app.opts };
-  app.hist = []; app.sweep = [];
+  app.hist = []; app.exits = []; app.sweep = [];
 };
 
 const loadLab = () => {
@@ -71,12 +72,16 @@ const setMode = (mode) => {
 };
 
 // ---------- simulation step ----------
+// FROZEN is the β-certificate for committed drivers and the R2 trap for re-routing ones
+// (analysis.frozenCars), computed once per half-step and shared with the measurements.
 const stepSim = () => {
   const v = view();
-  const before = certificate(v.net, v.sim, v.opts).cores.length;
+  const before = v.cert?.cores.length ?? 0;
   v.sim = halfStep(v.net, v.sim, v.opts);
-  const cores = certificate(v.net, v.sim, v.opts).cores;
+  v.cert = frozenCars(v.net, v.sim, v.opts);
+  const { cores } = v.cert;
   if (!v.lab && cores.length > before) note('JAM LOOP', COLORS.white, v.sim.pos[cores.at(-1)[0]]);
+  app.exits.push(v.sim.exited); if (app.exits.length > 20 * HZ) app.exits.shift();
 };
 
 // ---------- measurements ----------
@@ -85,7 +90,7 @@ const measure = () => {
   const { sim, net } = v;
   app.hist.push(sim.moved); if (app.hist.length > 2 * HZ) app.hist.shift();
   const moves = app.hist.reduce((a, b) => a + b, 0) / Math.max(1, app.hist.length / 2); // per full step, averaged
-  const m = snapshot(net, sim, v.opts, moves);
+  const m = snapshot(net, sim, v.opts, moves, v.cert);
   return { ...m, on: m.onStreet, vbar: m.v };
 };
 
@@ -95,12 +100,50 @@ const hud = (m) => {
   const v = view();
   const stat = (id, val) => { const el = $(id); if (el.textContent !== val) el.textContent = val; };
   stat('s-rho', m.rho.toFixed(2)); stat('s-v', m.vbar.toFixed(2)); stat('s-j', m.j.toFixed(3));
-  stat('s-frozen', v.lab ? '—' : pct(m.cert.count / Math.max(1, m.on))); stat('s-loops', String(m.cert.cores.length));
+  stat('s-frozen', v.lab || !m.cert.proved ? '—' : pct(m.cert.count / Math.max(1, m.on))); stat('s-loops', String(m.cert.cores.length));
   stat('s-girth', Number.isFinite(v.girth) ? String(v.girth) : '∞'); stat('s-queue', String(m.queue));
   stat('s-signal', v.lab || v.opts.green === 1 ? 'BML' : greenAxis(v.sim.t, v.opts.green) ? 'N–S' : 'E–W');
   $('s-frozen-cell').dataset.alert = String(!v.lab && m.cert.count / Math.max(1, m.on) > 0.3);
   stat('place', v.lab ? `BML TORUS ${v.net.W}×${v.net.H}` : places.get(app.placeId)?.name ?? '');
-  if (v.lab) labReadout(m);
+  if (v.lab) labReadout(m); else realReadout(m);
+};
+
+// ---------- city: the real-traffic theorems (R1–R5) for this map and law ----------
+const boundsFor = () => {
+  const { net, opts } = view();
+  const key = `${app.placeId}|${opts.rule}|${opts.green}|${opts.box}|${opts.crossTurns}`;
+  if (!app.bounds.has(key)) app.bounds.set(key, realBounds(net, opts));
+  return app.bounds.get(key);
+};
+const realReadout = (m) => {
+  const { opts } = view();
+  const { R1, R2, R3, R4 } = boundsFor();
+  const trappedNow = !opts.reroute ? null : m.cert.proved ? `${m.cert.count} cars are trapped now.` : 'Under TRAIN no trap theorem applies, so FROZEN shows —.';
+  const sentences = (...xs) => xs.filter(Boolean).join(' ');
+  const exitRate = app.exits.length > 1 ? (2 * (app.exits.at(-1) - app.exits[0])) / (app.exits.length - 1) : 0; // per full step
+  const metres = (x) => `${Math.round(x)} m`;
+  const rows = [
+    ['R1', R1
+      ? `The shortest loop a jam can form on is ${metres(R1.loopMetres)} (${R1.cells} cells, dashed yellow on the map). Gridlock there needs at least <b>${R1.vehicles}</b> cars.` +
+        (R1.keptClear === null ? '' : ` With boxes kept clear (${metres(R1.boxMetres)} of it is junction box), held cars wait outside them, so the sharper count is <b>${R1.keptClear}</b>${R1.keptClear === 0 ? ': the loop lies inside a box this law keeps clear' : ''} (R1′).`)
+      : 'This map has no loop of committed moves under this law, so it can never gridlock.'],
+    ['R2', R2
+      ? sentences(`${R2.safe} of ${R2.roadCells} road cells are safe (rank certificate ${R2.verified ? 'checked' : 'FAILED'}).`,
+        R2.safe === R2.roadCells ? 'Drivers who re-route at once can never be trapped here.' : 'Re-routing drivers on safe cells are never trapped.',
+        trappedNow ?? 'Tick re-routing to see it.')
+      : sentences('Safe cells need CLASSIC and no box rule.', opts.box && 'Under the box rule a car inside a box cannot re-route, so traps can persist.', trappedNow)],
+    ['R3', R3 ? `With ${R3.entries} entr${R3.entries === 1 ? 'y' : 'ies'} at 1800 veh/h and 45 s greens of a 90 s cycle, that loop cannot lock in under <b>${Number.isFinite(R3.seconds) ? `${Math.round(R3.seconds)} s` : 'any time'}</b> from empty.` : '—'],
+    ['R4', `Exits are capped at <b>${R4.carsPerStep}</b> cars per step by the cheapest cut; measured now: ${exitRate.toFixed(1)}.`],
+    ['R5', 'Completed trips × trip length ≤ cars × mean speed ≤ cars × free speed, on every window. Equality needs every car to finish its trip.'],
+  ];
+  readout('real-readout', rows);
+};
+
+/** Write [[term, html]] rows into a <dl>, touching the DOM only when they change. */
+const readout = (id, rows) => {
+  const el = $(id);
+  const html = rows.map(([k, t]) => `<dt>${k}</dt><dd>${t}</dd>`).join('');
+  if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; }
 };
 
 // ---------- lab: the theorems on the torus ----------
@@ -121,8 +164,7 @@ const labReadout = (m) => {
     ['F', `gcd(W,H) = ${gg}; the most cars that can all move every step is ${fmax}. ${n > fmax ? 'Here n exceeds it: free flow is impossible.' : 'Free flow is not ruled out.'}`],
     ['T', app.lab.rule === TRAIN ? (W === H ? (2 * n < W ? `TRAIN, 2n < N: eventual speed one is proved (Lean).` : `TRAIN square: the speed-one theorem needs 2n < N = ${W}.`) + ` A stuck TRAIN state needs W+H = ${W + H} ≤ n.` : `TRAIN: a stuck state with n cars exists iff W+H = ${W + H} ≤ n ≤ WH.`) : 'CLASSIC: the TRAIN speed-one transfer to this rule is still unproved.'],
   ];
-  const html = rows.map(([k, t]) => `<dt>${k}</dt><dd>${t}</dd>`).join('');
-  if ($('lab-readout').dataset.html !== html) { $('lab-readout').innerHTML = html; $('lab-readout').dataset.html = html; }
+  readout('lab-readout', rows);
 };
 
 // ---------- fundamental diagram sweep (sandbox) ----------
@@ -161,7 +203,8 @@ const frame = (now) => {
     const cam = camera({ W: v.net.W, H: v.net.H, width: CW, height: CH, ...app.cam });
     const key = `${app.cam.pitch}|${app.cam.yaw}|${app.cam.zoom}|${app.cam.target}`;
     if (app.ground?.tex !== v.tex || app.groundKey !== key) { app.ground = { tex: v.tex, img: drawGround(cam, v.tex, v.net) }; app.groundKey = key; }
-    drawFrame(g, { ...v, cam, ground: app.ground.img, frozen: m.cert.frozen, fx: app.fx, now });
+    const loop = !v.lab && app.showLoop ? boundsFor().loop : null;
+    drawFrame(g, { ...v, cam, ground: app.ground.img, frozen: m.cert.frozen, fx: app.fx, now, loop });
     app.fx = app.fx.filter((e) => now - e.at < 900);
     hud(m);
     $('pause').textContent = app.paused ? 'RUN' : 'PAUSE';
@@ -197,8 +240,6 @@ const toCanvas = (e) => { const r = canvas.getBoundingClientRect(); return [((e.
 $('tilt').addEventListener('input', (e) => setCam({ pitch: +e.target.value * DEG }));
 $('turn').addEventListener('input', (e) => setCam({ yaw: +e.target.value * DEG }));
 $('zoom').addEventListener('input', (e) => setCam({ zoom: +e.target.value }));
-$('view-top').addEventListener('click', () => setCam({ pitch: 89.9 * DEG, yaw: 0, zoom: 1 }));
-$('view-3d').addEventListener('click', () => setCam({ pitch: 47 * DEG, yaw: 0, zoom: 1.6, target: null }));
 let drag = null;
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 canvas.addEventListener('pointerdown', (e) => {
@@ -234,7 +275,7 @@ fillPlaces();
 const syncControls = () => {
   placeSel.value = app.placeId;
   $('c-rule').value = app.opts.rule; $('c-green').value = app.opts.green; $('c-box').checked = app.opts.box;
-  $('c-cross').checked = app.opts.crossTurns; $('c-rho').value = app.rho; $('c-slow').value = app.opts.slow;
+  $('c-cross').checked = app.opts.crossTurns; $('c-reroute').checked = app.opts.reroute; $('c-loop').checked = app.showLoop; $('c-rho').value = app.rho; $('c-slow').value = app.opts.slow;
   $('c-green-v').textContent = app.opts.green === 1 ? 'BML' : String(app.opts.green);
   $('c-rho-v').textContent = app.rho.toFixed(2); $('c-slow-v').textContent = app.opts.slow.toFixed(2);
   $('l-w').value = app.lab.W; $('l-h').value = app.lab.H; $('l-p').value = app.lab.p; $('l-rule').value = app.lab.rule;
@@ -247,6 +288,8 @@ $('c-rule').addEventListener('change', onSandbox((t) => { app.opts = { ...app.op
 $('c-green').addEventListener('input', onSandbox((t) => { app.opts = { ...app.opts, green: +t.value }; }, false));
 $('c-box').addEventListener('change', onSandbox((t) => { app.opts = { ...app.opts, box: t.checked }; }, false));
 $('c-cross').addEventListener('change', onSandbox((t) => { app.opts = { ...app.opts, crossTurns: t.checked }; }, false));
+$('c-loop').addEventListener('change', (e) => { app.showLoop = e.target.checked; });
+$('c-reroute').addEventListener('change', onSandbox((t) => { app.opts = { ...app.opts, reroute: t.checked }; }, false));
 $('c-slow').addEventListener('input', onSandbox((t) => { app.opts = { ...app.opts, slow: +t.value }; }, false));
 $('c-rho').addEventListener('change', onSandbox((t) => { app.rho = +t.value; }));
 $('c-rho').addEventListener('input', (e) => { $('c-rho-v').textContent = (+e.target.value).toFixed(2); });
@@ -309,9 +352,10 @@ $('find').addEventListener('submit', async (e) => {
 });
 
 // ---------- layout: integer pixel scaling ----------
+// Fill the stage's width, but never taller than ~72% of the viewport (wide, short screens).
 const fit = () => {
-  const box = $('stage').clientWidth;
-  const k = box / CW;
+  const box = $('stage').clientWidth - 18; // padding + border
+  const k = Math.max(0.5, Math.min(box / CW, (innerHeight * 0.72) / CH));
   canvas.style.width = `${CW * k}px`; canvas.style.height = `${CH * k}px`;
 };
 addEventListener('resize', fit);
@@ -324,3 +368,9 @@ requestAnimationFrame(frame);
 const closeWindows = () => document.querySelectorAll('.links details[open]').forEach((d) => { d.open = false; });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeWindows(); });
 addEventListener('click', (e) => { if (!e.target.closest('.links')) closeWindows(); });
+// Each window gets its own close button: on phones it is a bottom sheet that covers its link.
+document.querySelectorAll('.links .window').forEach((w) => {
+  const b = Object.assign(document.createElement('button'), { type: 'button', className: 'close', textContent: '×', ariaLabel: 'Close' });
+  b.addEventListener('click', () => { w.closest('details').open = false; });
+  w.prepend(b);
+});

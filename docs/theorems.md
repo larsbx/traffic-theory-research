@@ -88,7 +88,7 @@ require care when proposing a single sharp threshold. Primary-source checks give
 | result | statement |
 |---|---|
 | [Angel–Holroyd–Martin][AHM], *Electron. Comm. Probab.* 10 (2005), Theorems 1–2 | On ℤ², for p sufficiently close to 1, every car moves only finitely often a.s. The finite-torus theorem also gives eventual gridlock with probability tending to 1 as both dimensions grow and their ratio converges in (0,∞). |
-| [Austin–Benjamini][AB], arXiv:math/0607759v3 (2006), Propositions 1, 6, 8 | Prop 1: eventual speed one below N/2 cars. Prop 6: a stuck configuration of m cars exists ⟺ m ≥ 2N. **Different update rule (resolved in §5b):** their written rule moves same-species queues together and rotates a full ring (the *train rule*, `bml.model.TRAIN`). That explains 2N against the CLASSIC kernel's N. Prop 6 is re-proved and extended to rectangles in §5b. The full TRAIN Prop 1 Lean proof is described in §5c. The separate CLASSIC proof is kernel-checked for positive rectangles (§2 and blueprint B7). |
+| [Austin–Benjamini][AB], arXiv:math/0607759v3 (2006), Propositions 1, 6, 8 | Prop 1: eventual speed one below N/2 cars. Prop 6: a stuck configuration of m cars exists ⟺ m ≥ 2N. **Different update rule (resolved in §5b):** their written rule moves same-species queues together and rotates a full ring (the *train rule*, `bml.model.TRAIN`). That explains 2N against the CLASSIC kernel's N. Prop 6 is re-proved and extended to rectangles in §5b. The full TRAIN Prop 1 Lean proof is described in §5c. The separate CLASSIC proof is kernel-checked for positive rectangles (§2 and blueprint B7). Prop 8: n log n cars of each colour, placed uniformly at random, never become stuck a.a.s. Its one-sentence proof tests a stuck-state condition (an E car in every column, an N car in every row) at time 0 only. Neither count is conserved, so the written argument does not cover later times; see [the audit, §3.2](research/2026-11-29-novelty-audit-and-literature-review.md#32-austinbenjamini-proposition-8-has-a-gap-at-later-times). |
 | [Hertzberg Rabinovich–Biham–Katzav][HBK], arXiv:2601.01180v2 (2026); Phys. Rev. E 113, 014127 | Same CLASSIC half-steps (blocking read from the start of each half-step), square L×L tori, equal species densities. Free-flowing periodic (FFP) states are described by four features: no adjacent same-species pairs along their direction, single-species counter-diagonals, and an adjacent-diagonal condition. On squares (g = L) these are our Lemma R conditions. The paper **asserts** that D = D∥ + D⊥ vanishes exactly on FFP states, and that the densest FFP state has L²/3 cars per species when 3 ∣ L, i.e. total density 2/3. Its appendix **proves** only one-step invariance of D = 0. Convergence of random states to FFP below p_c, τ⊥ ∝ L for p ≲ 0.125, and the fit D⊥ ~ t^{−1.1} e^{−t/τ⊥} are numerical. It gives no attraction or basin theorem, no derived p_c, no gcd condition and no rectangles. Lemma R and Theorem F here prove the characterization and the capacity for every rectangle, in Lean. |
 | [D'Souza][DS], *Phys. Rev. E* 71 (2005), 066112 | Numerical stable intermediate phases and dependence on lattice aspect ratio. |
 | [Yashina–Tatashev][YT], arXiv:2311.17120 (2023), Theorem 1 | For deterministic fixed directions and both species present, perpetual free motion requires gcd(W,H) ≥ 3; this overlaps a consequence of Lemma R. |
@@ -161,6 +161,13 @@ the one in front, and the last by the full line (`extremal.gridlock_with`).
 positive asymptotic velocity. The empty state is FREE by convention. G1 is the exact
 threshold for gridlock *existence* and holds for every aspect ratio. It does not establish
 eventual free flow for all configurations below that threshold. ∎
+
+*Prior art.* On N×N, [Shi95] Lemma 5 states that a circular blocking path has length N (one
+species) or 2N (two species), and derives a minimal jam density from it, with a brief proof.
+[AB] Prop 6 is the TRAIN analogue (2N). The underlying principle, that a cycle must be filled
+before it can deadlock, is the closed blocking-network criterion of [Kundu–Akyildiz][KA]: deadlock
+is impossible iff the population is below the capacity of every cycle. G1 is that criterion for
+the torus blocker graph, whose shortest cycles have length min(W,H) by winding.
 
 **Lean boundary.** G1 is complete for every positive W,H, including singleton
 dimensions. `BML.jam_has_simple_blocker_cycle` and
@@ -601,6 +608,15 @@ The g = 1 branch remains separate.
 [BML 1992][BML]; it is not a novelty claim here. The mixed-species obstruction at g < 3
 also appears in [Yashina–Tatashev, Theorem 1][YT]. Whether the complete rectangular floor
 formula appears earlier remains unestablished.
+
+**Conflicting prior claim.** [Shi95] Theorem 1 bounds the density of a moving configuration
+on N×N by 1/2 + (N−4)/2N² (N even) or 1/2 − 1/N² (N odd), and calls the 2/3 value false.
+[Shi99] Theorem 3 gives a different bound, 1/2 or 1/2 − 1/2N. Both papers state the CLASSIC
+blocking rule. Theorem F contradicts both bounds: `max_free_config(L, L)` moves every car at every
+step at density exactly 2/3 for 3 ∣ L (checked in `tests/test_literature_checks.py`; the Lean
+proof covers every rectangle). Either Shi's moving configurations are a narrower class, or the
+bound is incorrect. Shi's Lemmas 1–2 (single-species anti-diagonals; an empty anti-diagonal)
+are square-lattice parts of Lemma R.
 - **Search of 2026-11-21:** general web searches for the maximal free-flow count on W×H tori
   in terms of gcd(W,H), and for the BML density bound 2/3.
 - **Also read:** the Kozlov–Tatashev–Yashina line of work ([KTY], [YT]).
@@ -687,16 +703,16 @@ which suffice for CLASSIC freezing. A TRAIN jam additionally excludes full E
 rows and full N columns. There is no claimed TRAIN Wang encoding. The separate
 square speed-one statement is described next.
 
-## 5c. The train rule: eventual speed one below N/2 on squares
+## 5c. The train rule: eventual speed one up to N/2 on squares
 
 **Formal status:** the full theorem is kernel-checked in
 [`Train/SpeedOne.lean`](../formal/lean/Train/SpeedOne.lean), using the proved
 cyclic argument, actual diagonal dynamics, and numerical movement
 characterization. Its public statement assumes only the square domain,
-positive side length, and strict population bound.
+positive side length, and the population bound `2m ≤ N`.
 
-**Proposition S (Austin–Benjamini Proposition 1).** Let N>0 and let s be any
-TRAIN configuration on an N×N torus. If `2 * population s < N`, then
+**Proposition S (Austin–Benjamini Proposition 1, with the boundary case).** Let N>0 and let s be any
+TRAIN configuration on an N×N torus. If `2 * population s ≤ N`, then
 
 \[
 \exists T\;\forall t\ge T:\quad
@@ -709,8 +725,9 @@ Lean's `fullSpeed_iff_all_phases_move` proves that this equals the population
 exactly when every car moves in its own phase. Thus the conclusion asserts
 eventual speed one, rather than merely perpetual positive movement. It
 includes the empty configuration and imposes no species balance. The public
-theorem names are `BML.Train.sparse_square_eventually_fullSpeed` and
-`BML.Train.sparse_square_moves_equal_population`.
+theorem names are `BML.Train.half_square_eventually_fullSpeed` and
+`BML.Train.half_square_moves_equal_population`; the strict `sparse_square_*`
+statements of Proposition 1 are corollaries.
 
 *Proof route.* [Austin–Benjamini, pp. 2–3][AB] uses corrected diagonals; the
 formal argument works with adjacent empty pairs instead of maximal arcs.
@@ -722,7 +739,7 @@ formal argument works with adjacent empty pairs instead of maximal arcs.
    one car in the next full cycle. If an east car is present, it can move;
    otherwise north cars can move because the east phase cannot fill their
    target diagonal from that source diagonal.
-3. The condition 2m<N guarantees two adjacent empty tags at every time. If
+3. Suppose first that 2m<N. This guarantees two adjacent empty tags at every time. If
    no such pair existed, the m occupied tags and their predecessors would
    cover all N tags, contradicting N>2m. Tags may coincide without harming
    the count.
@@ -736,8 +753,15 @@ formal argument works with adjacent empty pairs instead of maximal arcs.
    has a common eventual time; the actual movement equivalence and count
    conservation give the displayed conclusion.
 
+6. If 2m=N and some time T has no adjacent empty pair, counting saturates:
+   an occupied tag with an occupied successor would leave a cover of all N
+   tags by 2m−1 entries. So occupied and empty tags alternate at T. Release
+   keeps each occupied tag occupied, so T+1 alternates too, and a car falling
+   back one tag would create two adjacent occupied tags. Every car therefore
+   keeps its tag from T onward. If no such T exists, steps 4–5 apply.
+
 The generic cyclic argument is proved as
-`BML.Train.Diagonals.sparse_eventual_stable`; `Train/DiagonalDynamics.lean`
+`BML.Train.Diagonals.half_eventual_stable`; `Train/DiagonalDynamics.lean`
 discharges its release and step hypotheses from the actual TRAIN kernel. See the
 [TRAIN register](../formal/TRAIN.md#sparse-squares-eventual-speed-one) for the
 module boundaries and evidence scope.
@@ -796,6 +820,10 @@ extremal facts do not determine the probabilities of the competing outcomes unde
 
 The output is in `data/montecarlo_L32_T4000.txt`. Finite-size estimates of the switch drift with L
 and T, so this does not estimate p_c.
+
+Published numerics: [Tadaki–Kikuchi][TK] distinguish self-organised and random jams by diagonal
+correlations. [Olmos–Muñoz][OM] fit anisotropic finite-size scaling with ρc∥ = 0.521(2) and
+ρc⊥ = 0.283(2). [Shi95] fits p_c(N) ≈ 0.76·N^−0.14 heuristically, a form that would tend to zero.
 
 ## 8. Why an initial-loop bound does not prove a low-density phase
 
@@ -965,7 +993,9 @@ iid attraction theorem. The coverage below describes this branch's compiled resu
    is prior art in [KTY] (m ≤ gcd/2). The search for the complete rectangular capacity formula
    (§5) found no earlier statement. The scope of [HBK] is recorded in §0: an asserted
    square-lattice FFP characterization and L²/3 capacity, with numerical relaxation results.
-   Still open: an exhaustive bibliographic check.
+   The [2026-11-29 audit](research/2026-11-29-novelty-audit-and-literature-review.md) adds
+   Shi 1995/1999, Kundu–Akyildiz 1989, Benjamini–Gurel-Gurevich–Izkovsky 2008 and the AB Prop 8
+   gap. Still open: an exhaustive bibliographic check.
 4. ~~Why is un-jamming trivial on small tori?~~ Resolved by Theorem U (§4): genuine un-jamming
    exists iff min(W,H) ≥ 2 and max(W,H) ≥ 4. Lean formalisation: blueprint B8.
 5. ~~Extend the exhaustive tables to 4×5.~~ Done for every shape with W·H ≤ 22, including 4×5
@@ -996,6 +1026,12 @@ iid attraction theorem. The coverage below describes this branch's compiled resu
   arXiv:2601.01180v2 (2026); Phys. Rev. E 113, 014127 (2026). Full text (arXiv HTML v2) read
   2026-11-21: update rule Eqs. (2)–(3); FFP features §IV; distance Eqs. (6)–(13);
   Appendix B (one-step invariance of D = 0); Figs. 2–4 (relaxation fits).
+- [Shi95] Y. Shi, *Self-organization, ergodicity breaking, phase transition and synchronization in two-dimensional traffic-flow model*, arXiv:adap-org/9509003v3. Lemmas 1, 2, 5; Theorems 1–2. Read (arXiv HTML) 2026-11-29.
+- [Shi99] Y. Shi, *Self-organization in BML traffic flow model: analytical approaches*, Commun. Theor. Phys. 31 (1999) 85–90; arXiv:cond-mat/9912386. Theorems 3 and 7. Read (arXiv HTML) 2026-11-29.
+- [KA] S. Kundu, I. F. Akyildiz, *Deadlock free buffer allocation in closed queueing networks*, Queueing Systems 4 (1989). DOI: 10.1007/BF01150855.
+- [BGI] I. Benjamini, O. Gurel-Gurevich, R. Izkovsky, *The Biham–Middleton–Levine traffic model for a single junction*, Progress in Probability 60 (2008) 97–116; arXiv:math/0703201.
+- [TK] S. Tadaki, M. Kikuchi, *Jam phases in a two-dimensional cellular-automaton model of traffic flow*, Phys. Rev. E 50 (1994) 4564; arXiv:patt-sol/9409004.
+- [OM] L. E. Olmos, J. D. Muñoz, *Unravelling the puzzling intermediate states in the Biham–Middleton–Levine traffic model*, arXiv:1502.04587 (2015).
 
 [BML]: https://arxiv.org/pdf/cond-mat/9206001
 [AHM]: https://arxiv.org/pdf/math/0504001
@@ -1005,3 +1041,9 @@ iid attraction theorem. The coverage below describes this branch's compiled resu
 [HBK]: https://arxiv.org/abs/2601.01180
 [KTY]: https://arxiv.org/abs/2310.02291
 [YT24]: https://doi.org/10.1002/mma.10276
+[Shi95]: https://arxiv.org/abs/adap-org/9509003
+[Shi99]: https://arxiv.org/abs/cond-mat/9912386
+[KA]: https://doi.org/10.1007/BF01150855
+[BGI]: https://arxiv.org/abs/math/0703201
+[TK]: https://arxiv.org/abs/patt-sol/9409004
+[OM]: https://arxiv.org/abs/1502.04587

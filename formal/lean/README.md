@@ -67,6 +67,125 @@ simulator controls. A refinement theorem from JavaScript `halfStep` and
 `certificate` to the Lean interface remains open. See [the proof](BML/LaneDeadlock.lean),
 [the examples](BML/LaneDeadlockExamples.lean), and [the simulator checks](../../app/test/p1.test.js).
 
+## Lane-graph traps and safe cells (R2)
+
+[`BML.RouteTrap`](BML/RouteTrap.lean) reuses the P1 tagged snapshot and
+generalizes each vehicle's commitment to a finite menu. Each move has a list of
+required cells. The snapshot adapter replaces each such list with its current
+occupants. An empty menu stays in the greatest trap. An option with an empty
+blocker list removes its vehicle. This covers exits and clear moves.
+
+| Lean endpoint | Conclusion |
+|---|---|
+| `peel_fixed`, `greatestTrap_fixed`, `greatestTrap_greatest` | At most one pass per starting candidate suffices for synchronous deletion. The result is the greatest fixed point on the on-street universe. |
+| `empty_menu_mem`, `unblocked_option_excludes`, `greatestTrap_shrinks` | Empty menus and unblocked options have opposite outcomes. Adding options preserves or shrinks the trap. |
+| `snapshotTrap_iff`, `greatestTrap_snapshot`, `SnapshotTrap.classic_immobile` | Projecting required cells to their occupants preserves trap closure. Every trap member remains in its original cell and records zero movement under the CLASSIC trace contract. |
+| `checkRanks_fixed`, `checkRanks_least` | Strict descent for each supported arrival and a residual witness for each unranked road certify the least safe set. |
+| `SnapshotTrap.no_ranked_member`, `greatestTrap_empty_of_all_ranked` | A trap with the certified single-cell re-routing options excludes ranked positions. Full coverage makes its greatest trap empty. |
+
+The [R2 note](../../docs/research/2026-11-24-real-traffic-theorems.md#r2-structural-traps-and-safe-cells-under-re-routing)
+states the CLASSIC and re-routing premises and distinguishes the certificate
+from simulation observations. Reproduce the focused gate from the repository
+root with the pinned Lean toolchain and Node.js.
+
+```sh
+(cd formal/lean && lake build r2_check && lake env lean R2Audit.lean)
+node app/scripts/r2-certificates.mjs --check-lean "$PWD/formal/lean/.lake/build/bin/r2_check" formal/artifacts
+node app/scripts/r2-certificates.mjs --verify formal/artifacts/r2-map-certificates.json
+```
+
+The gate compares the actual Lean and JavaScript kernels on 1,024 abstract
+trap cases and 144 simulator snapshots. Both check 4,096 abstract rank
+certificates and 12 preset certificates. JavaScript also checks the rank
+induction conclusion on 36,864 occupancy and arrival assignments. The
+standalone verification command reconstructs the current preset turn tables
+and checks the supplied ranks without regenerating them. The formal theorem
+assumes the trace contract and supplied legal turn tables. The executable
+comparisons cover the specified finite domains.
+
+### R2 progress under service
+
+[`BML.RouteProgress`](BML/RouteProgress.lean) connects checked ranks to
+events on a CLASSIC re-routing trace. A departing vehicle must leave its
+former cell vacant at the next checkpoint. The service condition covers
+signals, contention, repair delays and route choice.
+
+| Lean endpoint | Conclusion |
+|---|---|
+| `trap_free_can_wait_forever` | A ranked one-cell map can have an empty greatest trap at every snapshot and a vehicle that never moves. |
+| `immediate_refill_can_keep_ranked_car_stopped` | Immediate refill can keep a follower stopped indefinitely on a fully ranked map with an empty trap and a service cap of two. |
+| `Trace.eventually_moves_of_rank` | Recurring clear checkpoints imply eventual service for a parked car under opportunity fairness. Rank descent supplies recurring clearance for a witness option. |
+| `Trace.moves_before_rank_bound` | Under cap `K` and rank `r`, the next movement occurs at a half-step offset below `B(r)`, with `B(0)=K` and `B(r+1)=K(B(r)+1)`, if the budget fits in the accepted horizon. |
+
+The [progress note](../../docs/research/2026-11-25-r2-progress-service.md)
+records the premises, stochastic service corollary and exact scope of the
+finite controls. The formal gate includes the progress axiom audit and replay.
+
+```sh
+(cd formal/lean && lake build r2_check && lake env lean R2Audit.lean)
+node app/scripts/r2-progress.mjs "$PWD/formal/lean/.lake/build/bin/r2_check"
+```
+
+### R2 signal and merge service
+
+[`BML.RouteService`](BML/RouteService.lean) identifies two service
+conditions for Gridlock City.
+
+| Lean endpoint | Conclusion |
+|---|---|
+| `clock_service_window` | Every `2G` half-step window contains a permitted slot for each axis at a signal with green duration `G > 0`. |
+| `free_route_of_empty_trap`, `Arbitration.some_move_of_held_route` | A trap-free occupied snapshot has a clear option. With a retained clear route and a ready contender, the clock and merge rules force a hop or exit within one cycle. |
+| `move_with_admission_budget` | If each silent cycle admits a pending vehicle, there is activity within one more cycle than the number of pending tags. |
+| `chooseWinner_spec` | Priority at a vacant target is maximum wait age, with ties to the lower tag. |
+| `Arbitration.move_of_old_age` | When the tag's age is at least the window length, it moves if it gets `N` genuine attempts in the window, where `N` includes all tags. |
+| `Arbitration.move_of_bounded_attempt_gaps` | With a genuine attempt in each block of `L` half-steps while the tag waits, the deadline is `N L (L + 1)`. The proof allows differently routed competitors at successive attempts. |
+| `moves_before_rank_deadline` | A bounded clearance-to-attempt delay and a vacant checkpoint after departure give a rank-dependent next-move deadline by iterating the merge bound. |
+
+The [service note](../../docs/research/2026-11-27-r2-signal-merge-service.md)
+connects the premises to the simulator and gives the conditional
+partial re-routing extension. The formal gate checks the actual
+JavaScript request and grant decisions against the Lean clock and
+priority evaluators. The executable replay checks finite traces.
+
+```sh
+(cd formal/lean && lake build r2_check && lake env lean R2Audit.lean)
+mkdir -p formal/artifacts
+node app/scripts/r2-service.mjs "$PWD/formal/lean/.lake/build/bin/r2_check" formal/artifacts
+```
+
+### R2 event, controller, work, and observation correspondence
+
+The [event and observation note](../../docs/research/2026-11-28-r2-events-observations-and-work.md)
+connects the formal objects to named simulator events and pinned field samples.
+
+| Module | Kernel-checked result |
+| --- | --- |
+| [`TrafficEvents`](BML/TrafficEvents.lean) | Checked finite event batches, computed states/arrival contexts, source vacancy, exact replay/accepted-history equivalence and the bridge to `RouteProgress.Trace`. A hop and exit/readmission can share endpoints while injecting different work. |
+| [`TrafficHistory`](BML/TrafficHistory.lean) | Every accepted finite history embeds in a run that stays after its endpoint; certified finite frames and local policy checks transfer to `ProtectedPrefix` without a future-controller assumption. |
+| [`TrafficServiceBridge`](BML/TrafficServiceBridge.lean) | The protected DAG/quota theorem supplies PR #44's actual `LeavesVacancy` and `BoundedService` premises, then instantiates its existing rank recurrence. |
+| [`TrafficObstruction`](BML/TrafficObstruction.lean) | An accepted all-time ranked, trap-free run with a vacancy every two checkpoints, no joint eligible vacancy, and no finite focal service bound. |
+| [`TrafficWork`](BML/TrafficWork.lean) | Actual event-to-work accounting, telescoping, retained focal credit, finite block contradiction, admission-token accounting, quota deadline and closed-DAG evacuation. |
+| [`TrafficPolicy`](BML/TrafficPolicy.lean) | Full stopped aging, oldest claimant ownership, signal permission and local service checks imply `Q=L+2G` block progress; direct work-bound corollaries discharge that premise. |
+| [`FieldObservation`](BML/FieldObservation.lean) | Source-scoped identity, unit-typed exact values, adjacency and crossing windows, gap rejection, uncertainty/registration guards, and why unknown occupancy cannot certify vacancy. |
+
+`TrafficEvidenceAudit.lean` audits these modules and their strict wire decoders.
+The native `traffic_evidence_check` has separate `--events`, `--work`, and
+`--field` contracts. `scripts/check_formal.py` includes simulator/reference
+correspondence and offline synthetic observation controls. Full pinned field
+execution is a separate opt-in gate; its receipt distinguishes observed data
+from synthetic controls and binds all source, executable and input hashes.
+
+```sh
+(cd formal/lean && lake build BML traffic_evidence_check && lake env lean TrafficEvidenceAudit.lean)
+python3 scripts/check_formal.py --artifacts .artifacts/formal
+python3 scripts/check_field_observations.py --lean-executable formal/lean/.lake/build/bin/traffic_evidence_check --artifacts .artifacts/field --parts /tmp/part0.csv /tmp/part1.csv /tmp/part2.csv
+```
+
+The work bound requires a productive all-hop DAG and an independently enforced
+admission budget. The field samples do not supply those controller premises,
+complete occupancy, a physical stop line, or aligned signal phases. Finite
+production checks do not prove a general JavaScript refinement theorem.
+
 ## Kernel-checked coverage
 
 | Module | Results |
@@ -552,10 +671,11 @@ of sparse corrected cyclic traces, and `Train/DiagonalDynamics.lean` for actual
 identity transport, trace coverage, and release before an empty diagonal.
 `Train/FreeFlow.lean` proves that maximum actual move count means every car
 moves in its own phase. The final theorem in `Train/SpeedOne.lean` has
-hypothesis `2 * population s < N` on N×N and
+hypothesis `2 * population s ≤ N` on N×N and
 conclusion that, from some time onward, every full-cycle move count equals the
-initial population. Both `sparse_square_eventually_fullSpeed` and
-`sparse_square_moves_equal_population` are kernel-checked for the actual TRAIN
+initial population. Both `half_square_eventually_fullSpeed` and
+`half_square_moves_equal_population`, with the strict `sparse_square_*`
+corollaries, are kernel-checked for the actual TRAIN
 step. See [the detailed proof and scope](../TRAIN.md#sparse-squares-eventual-speed-one).
 The empty state is included; there is no effective time bound or CLASSIC
 transfer in this statement.

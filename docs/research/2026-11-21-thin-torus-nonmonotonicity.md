@@ -260,7 +260,14 @@ cars it has only when p = 1. On a square, a winding cycle needs about L cars out
 is cheap. So the thin-torus "critical density" is p_c = 1. That answers "when does gridlock switch
 on?" for this geometry, and only for it.
 
+**Nearest rigorous relative.** Benjamini, Gurel-Gurevich and Izkovsky study BML confined to one
+row and one column of the torus, a single junction ([BGI]). They prove speed at most
+min(1, 1/(2p)) and that optimal speed is reached for every p. Their geometry has one crossing,
+whereas on 2×W every cell is a crossing, so neither result implies the other. Both
+show that thin geometries remove the high-density jammed phase that [AHM] proves for squares.
+
 [AHM]: https://arxiv.org/pdf/math/0504001
+[BGI]: https://arxiv.org/abs/math/0703201
 
 ## 6. What this does and does not show
 
@@ -273,5 +280,7 @@ on?" for this geometry, and only for it.
   initial coincidences. Nothing here bears on squares, where blocking cycles can form
   dynamically, or on p₋ > 0 there. Theorem P does not say what replaces jamming on thin tori
   (free flow or intermediate motion).
-- **Only Lemmas 1–4 and the bounds are proved in prose.** The certificates are exact computer
-  arithmetic. The Lean obligations are blueprint B10.
+- **Lemmas 1–4 are kernel-checked; the bounds are proved in prose.** `BML/ThinRigidity.lean`
+  proves Lemmas 1–4 at every height (blueprint B10.1–B10.4, added 27 November). Theorem A's
+  probability identities, the certificates (exact computer arithmetic) and Theorem P are not in
+  Lean: blueprint B10.5–B10.7.

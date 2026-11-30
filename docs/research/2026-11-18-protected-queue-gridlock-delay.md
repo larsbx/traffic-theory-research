@@ -346,6 +346,12 @@ limit requires its own control of the displayed exponent.
 
 ## 5. What this delays, and what it leaves open
 
+*One-dimensional context.* For the single-lane kernel (rule 184), Hertzberg Rabinovich, Biham
+and Katzav derive closed-form first-stopping-time distributions by first-passage methods
+([arXiv:2605.19023](https://arxiv.org/abs/2605.19023)). The protected pattern here is
+a two-row analogue: it forces a first move at a prescribed round for every exterior, a
+deterministic statement rather than a distribution.
+
 The [relaxation note](2026-11-18-relaxation-obstructions.md) proves a different
 queue obstruction: a car remains blocked long enough to delay permanent full
 flow. Here the protected hole guarantees an actual movement at a late time,

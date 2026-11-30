@@ -203,3 +203,141 @@ def test_monte_carlo_data_claims():
     assert all(largest_drop(W) < 3 for W in (12, 13, 14))
     assert 5 < largest_drop(15) < 7
     assert all(largest_drop(W) > 15 for W in range(16, 24))
+
+
+@pytest.mark.parametrize("shape", [(2, 5), (5, 2), (3, 3), (3, 4), (4, 3)])
+def test_full_lane_rigidity_any_height(shape):
+    """The Lean statements of `BML/ThinRigidity.lean`, on every state of an H×W torus.
+
+    A jam with fewer than W east cars has a full north column, and with fewer than H north
+    cars a full east row. A full north column with every north car in such a column jams, and
+    likewise for east rows."""
+    from bml.model import NORTH
+    states = all_states(*shape)
+    H, W = shape
+    north_col = (states == NORTH).all(axis=1)          # (state, x)
+    east_row = (states == EAST).all(axis=2)            # (state, y)
+    n_east = (states == EAST).sum(axis=(1, 2))
+    n_north = (states == NORTH).sum(axis=(1, 2))
+    north_confined = ((states != NORTH) | north_col[:, None, :]).all(axis=(1, 2))
+    east_confined = ((states != EAST) | east_row[:, :, None]).all(axis=(1, 2))
+    j = np.asarray(jams(states), bool)
+    assert north_col.any(axis=1)[j & (n_east < W)].all()
+    assert east_row.any(axis=1)[j & (n_north < H)].all()
+    assert j[north_col.any(axis=1) & north_confined].all()
+    assert j[east_row.any(axis=1) & east_confined].all()
+    assert (j & (n_east < W)).any() and (north_col.any(axis=1) & north_confined).any()
+
+
+@pytest.mark.parametrize("shape", [(2, 5), (3, 3), (3, 4), (4, 3)])
+def test_gap_east_count_any_height(shape):
+    """`BML.gap_east_count_lower_bound`: in a state that jams, let G be a set of columns whose
+    edges are full north columns, and let c, c+1, …, c+d−1 be non-full columns of G with a
+    north car in c. Then G holds at least d east cars."""
+    from bml.model import NORTH
+    states = all_states(*shape)
+    H, W = shape
+    j = np.asarray(jams(states), bool)
+    checked = 0
+    for s in states[j]:
+        plug = (s == NORTH).all(axis=0)
+        cuts = [x for x in range(W) if plug[x]]
+        gaps = ([list(range(W))] if not cuts else
+                [[(a + 1 + i) % W for i in range((b - a - 1) % W)]
+                 for a, b in zip(cuts, cuts[1:] + cuts[:1])])
+        for gap in gaps:
+            east = int((s[:, gap] == EAST).sum())
+            for k, c in enumerate(gap):
+                if (s[:, c] == NORTH).any():
+                    d = W if not cuts else len(gap) - k
+                    assert d <= east, (s, gap, c)
+                    checked += 1
+    assert checked
+
+
+@pytest.mark.parametrize("shape", [(2, 3), (2, 4), (3, 2), (3, 3)])
+def test_iid_bounds_any_height(shape):
+    """`formal/prob/BMLProb/Thin.lean`, by exact enumeration at rational densities:
+    `prob_plug_no_lone`, `jamProb_lower_bound`, `prob_exists_fullNorthColumn`,
+    `jamProb_upper_bound` and `prob_east_count_ge`."""
+    from bml.model import NORTH
+    states = all_states(*shape)
+    H, W = shape
+    j = np.asarray(jams(states), bool)
+    north_col = (states == NORTH).all(axis=1)
+    plug = north_col.any(axis=1)
+    confined = ((states != NORTH) | north_col[:, None, :]).all(axis=(1, 2))
+    many_east = (states == EAST).sum(axis=(1, 2)) >= W
+    cars = (states != 0).sum(axis=(1, 2))
+    for p in (Fraction(1, 5), Fraction(1, 2), Fraction(9, 10), Fraction(1)):
+        weight = [(p / 2) ** int(n) * (1 - p) ** int(states[0].size - n) for n in cars]
+        prob = lambda event: sum((x for x, e in zip(weight, event) if e), Fraction(0))
+        a, c = (p / 2) ** H, (1 - p / 2) ** H
+        lower = (a + c) ** W - c ** W
+        assert prob(np.ones(len(states), bool)) == 1
+        assert prob(plug & confined) == lower
+        assert prob(plug) == 1 - (1 - a) ** W
+        assert lower <= prob(j) <= prob(many_east) + 1 - (1 - a) ** W
+        n = H * W
+        tail = sum(comb(n, k) * (p / 2) ** k * (1 - p / 2) ** (n - k) for k in range(W, n + 1))
+        assert prob(many_east) == tail           # prob_east_count_ge
+
+
+def lean_gap_condition(s):
+    """`BML.GapCondition` as defined in Lean: a full north column exists, and for every set G of
+    columns whose edges are at full north columns, every run c, …, c+d−1 (d ≤ W) of non-full
+    columns of G starting at a column with a north car has d ≤ #east cars in G."""
+    from bml.model import NORTH
+    H, W = s.shape
+    full = (s == NORTH).all(axis=0)
+    if not full.any():
+        return False
+    north = (s == NORTH).any(axis=0)
+    east = (s == EAST).sum(axis=0)
+    for mask in range(1 << W):
+        G = [bool(mask >> x & 1) for x in range(W)]
+        if any(G[x] != G[(x + 1) % W] and not (full[x] or full[(x + 1) % W]) for x in range(W)):
+            continue
+        count = sum(int(east[x]) for x in range(W) if G[x])
+        for c in range(W):
+            if not north[c]:
+                continue
+            for d in range(1, W + 1):
+                y = (c + d - 1) % W
+                if not G[y] or full[y]:
+                    break
+                if d > count:
+                    return False
+    return True
+
+
+@pytest.mark.parametrize("shape", [(2, 3), (2, 4), (2, 5)])
+def test_lean_gap_condition_is_the_gap_condition(shape):
+    """The quantified Lean predicate and the constructive `bml.thin.gap_condition` agree on
+    every state, so `prob p GapCondition` is the Γ_W computed by the renewal sum."""
+    states = all_states(*shape)
+    agree = [lean_gap_condition(s) == gap_condition(s) for s in states]
+    assert all(agree) and any(gap_condition(s) for s in states)
+
+
+@pytest.mark.parametrize("shape", [(2, 4), (3, 3), (3, 4)])
+def test_jam_with_few_east_cars_satisfies_lean_gap_condition(shape):
+    states = all_states(*shape)
+    W = shape[1]
+    j = np.asarray(jams(states), bool)
+    few = (states == EAST).sum(axis=(1, 2)) < W
+    assert (j & few).any()
+    assert all(lean_gap_condition(s) for s in states[j & few])
+
+
+@pytest.mark.parametrize("shape", [(1, 3), (2, 2), (2, 3)])
+def test_jam_is_decided_at_the_state_count_horizon(shape):
+    """`eventuallyJammed_iff_jam_at_horizon`: a state jams iff it is a nonempty fixed point
+    after 3^(WH) rounds."""
+    from bml.model import step
+    states = all_states(*shape)
+    x = states.copy()
+    for _ in range(3 ** (shape[0] * shape[1])):
+        x = step(x)[0]
+    fixed = (step(x)[0] == x).all(axis=(1, 2)) & (x != 0).any(axis=(1, 2))
+    assert (fixed == np.asarray(jams(states), bool)).all()
