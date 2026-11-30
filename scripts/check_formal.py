@@ -200,7 +200,7 @@ def main() -> int:
         run("lean-build", [lake, "build", "Traffic", "traffic_export", "r2_check",
                            "traffic_evidence_check", "+BML.TrafficObstruction",
                            "+BML.TrafficHistory", "+BML.TrafficServiceBridge",
-                           "+BML.FleetWait", "+BML.FleetZones"], LEAN)
+                           "+BML.FleetWait", "+BML.FleetZones", "+BML.FleetStacks"], LEAN)
         audit = run("lean-axiom-audit", [lake, "env", "lean", "TrafficAudit.lean"], LEAN)
         audited = {}
         summary = None

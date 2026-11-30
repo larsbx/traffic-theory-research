@@ -47,15 +47,20 @@ variable {cells cars : Nat}
 /-- No tag occupies `c` at the start of the step. -/
 def Vacant (p : Pos cells cars) (c : Fin cells) : Prop := ∀ r, p r ≠ some c
 
-/-- One tag's legal transition under CLASSIC start-of-step vacancy. -/
-inductive Move (F : Fleet cells cars) (D : Nat) (p : Pos cells cars) (r : Fin cars) :
-    Option (Fin cells) → Prop
-  | stay : Move F D p r (p r)
+/-- One tag's legal transition when cells satisfying `room` may be entered,
+judged at the start of the step (CLASSIC). -/
+inductive MoveIn (F : Fleet cells cars) (D : Nat) (p : Pos cells cars)
+    (room : Fin cells → Prop) (r : Fin cars) : Option (Fin cells) → Prop
+  | stay : MoveIn F D p room r (p r)
   | hop {c c' : Fin cells} : p r = some c → F.adj c c' = true → F.dist r c' < F.dist r c →
-      Vacant p c' → Move F D p r (some c')
-  | exit {c : Fin cells} : p r = some c → F.dist r c = 0 → Move F D p r none
-  | admit {c' : Fin cells} : p r = none → F.dist r c' ≤ D → Vacant p c' →
-      Move F D p r (some c')
+      room c' → MoveIn F D p room r (some c')
+  | exit {c : Fin cells} : p r = some c → F.dist r c = 0 → MoveIn F D p room r none
+  | admit {c' : Fin cells} : p r = none → F.dist r c' ≤ D → room c' →
+      MoveIn F D p room r (some c')
+
+/-- Unit-capacity cells: a cell may be entered only if it is vacant. -/
+abbrev Move (F : Fleet cells cars) (D : Nat) (p : Pos cells cars) (r : Fin cars) :=
+  MoveIn F D p (Vacant p) r
 
 /-- A present tag that is at its goal, or has a vacant descending option. -/
 def CanAct (F : Fleet cells cars) (p : Pos cells cars) (r : Fin cars) : Prop :=
@@ -94,8 +99,9 @@ def admissions (p p' : Pos cells cars) : Nat := sumOn cars fun r => admitC (p r)
 
 /-- Per-tag work law: a hop or exit spends a unit, an admission injects at most
 `D + 1`. Nothing here refers to a cell height, so cycles are allowed. -/
-theorem tag_work (F : Fleet cells cars) (D : Nat) (p : Pos cells cars) (r : Fin cars)
-    {q : Option (Fin cells)} (m : Move F D p r q) :
+theorem tag_work (F : Fleet cells cars) (D : Nat) (p : Pos cells cars)
+    {room : Fin cells → Prop} (r : Fin cars)
+    {q : Option (Fin cells)} (m : MoveIn F D p room r q) :
     work F r q + moveC (p r) q ≤ work F r (p r) + (D + 1) * admitC (p r) q := by
   cases m with
   | stay => simp [moveC]
@@ -124,10 +130,16 @@ theorem list_sum_zero {α : Type} (L : List α) (f : α → Nat)
     simp only [List.map_cons, List.sum_cons]
     rw [zero k (List.mem_cons_self ..), ih fun j hj => zero j (List.mem_cons_of_mem _ hj)]
 
+/-- The work law of one step, for any entry rule `room`. -/
+theorem step_work_in (F : Fleet cells cars) (D : Nat) {p p' : Pos cells cars}
+    {room : Fin cells → Prop} (legal : ∀ r, MoveIn F D p room r (p' r)) :
+    potential F p' + movements p p' ≤ potential F p + (D + 1) * admissions p p' :=
+  list_sum_le _ _ _ _ _ _ fun r _ => tag_work F D p r (legal r)
+
 theorem step_work (F : Fleet cells cars) (D : Nat) {p p' : Pos cells cars}
     (s : Step F D p p') :
     potential F p' + movements p p' ≤ potential F p + (D + 1) * admissions p p' :=
-  list_sum_le _ _ _ _ _ _ fun r _ => tag_work F D p r (s.legal r)
+  step_work_in F D s.legal
 
 /-! ## Progress from acyclic occupancy -/
 
@@ -262,32 +274,32 @@ theorem moved_counts {p p' : Pos cells cars} {r : Fin cars} (m : Moved p p' r) :
 
 /-! ## Runs, the ledger and Theorem W -/
 
-/-- An infinite run of accepted fleet steps. -/
-structure Run (F : Fleet cells cars) (D : Nat) where
+/-- What the deadline needs from any fleet kernel: the per-step work law, and a
+move in every step that starts with a robot on the grid. -/
+structure WorkRun (F : Fleet cells cars) (D : Nat) where
   pos : Nat → Pos cells cars
-  step : ∀ t, Step F D (pos t) (pos (t + 1))
+  work : ∀ t, potential F (pos (t + 1)) + movements (pos t) (pos (t + 1)) ≤
+    potential F (pos t) + (D + 1) * admissions (pos t) (pos (t + 1))
+  progress : ∀ t, (∃ r c, pos t r = some c) → ∃ r, Moved (pos t) (pos (t + 1)) r
 
 variable {F : Fleet cells cars} {D : Nat}
 
 /-- The run's work ledger, with admission cost `D + 1`. -/
-def Run.ledger (run : Run F D) : Ledger (D + 1) where
+def WorkRun.ledger (run : WorkRun F D) : Ledger (D + 1) where
   potential t := potential F (run.pos t)
   movements t := movements (run.pos t) (run.pos (t + 1))
   admissions t := admissions (run.pos t) (run.pos (t + 1))
-  step t := step_work F D (run.step t)
+  step := run.work
 
-/-- `BlockProgress` with block length one, derived rather than assumed: acyclic
-occupancy at every state and a work-conserving scheduler. -/
-theorem Run.blockProgress (run : Run F D) (noStall : ∀ t, NoStall F (run.pos t))
-    (horizon : Nat) :
+/-- `BlockProgress` with block length one. -/
+theorem WorkRun.blockProgress (run : WorkRun F D) (horizon : Nat) :
     BlockProgress run.ledger.potential run.ledger.events horizon 1 := by
   intro start _ positive
   have here : 0 < potential F (run.pos start) := by
     have h := positive 0 (by omega)
     simp only [Nat.add_zero] at h
     exact h
-  obtain ⟨r0, c0, h0⟩ := present_of_potential F _ here
-  obtain ⟨r, m⟩ := (run.step start).conserving (noStall start ⟨r0, c0, h0⟩)
+  obtain ⟨r, m⟩ := run.progress start (present_of_potential F _ here)
   refine ⟨0, by omega, ?_⟩
   have := moved_counts m
   simp only [Nat.add_zero, Ledger.events]
@@ -295,7 +307,7 @@ theorem Run.blockProgress (run : Run F D) (noStall : ∀ t, NoStall F (run.pos t
   omega
 
 /-- The focal interface of `TrafficWork` for one tag. -/
-def Run.focal (run : Run F D) (r0 : Fin cars) : Focal run.ledger (Fin cells) where
+def WorkRun.focal (run : WorkRun F D) (r0 : Fin cars) : Focal run.ledger (Fin cells) where
   position t := run.pos t r0
   height c := F.dist r0 c + 1
   moved t := Moved (run.pos t) (run.pos (t + 1)) r0
@@ -305,8 +317,8 @@ def Run.focal (run : Run F D) (r0 : Fin cars) : Focal run.ledger (Fin cells) whe
     intro ne
     exact still ⟨by simp [h], by rw [h]; exact ne⟩
   contributes t c h := by
-    have le := sumOn_term_le (fun r => work F r (run.pos t r)) r0
-    simp only [h, work] at le
+    have le := sumOn_term_le (fun r => BML.FleetWait.work F r (run.pos t r)) r0
+    simp only [h, BML.FleetWait.work] at le
     exact le
 
 /-- The certified deadline of Theorem W. -/
@@ -314,11 +326,45 @@ def fleetBound (F : Fleet cells cars) (D : Nat) (p : Pos cells cars) (r0 : Fin c
     (c : Fin cells) (quota : Nat) : Nat :=
   waitBound 1 (potential F p) (F.dist r0 c + 1) (D + 1) quota
 
-/-- **Theorem W.** On any finite directed graph, cycles included: if occupancy is
-acyclic at every state, every step is legal and work-conserving, and at most
-`quota` admissions occur in the window, then a present robot moves (hops toward
-its goal or exits there) within
-`Φ(start) − (dist + 1) + (D + 2)·quota + 1` steps. -/
+/-- The deadline for any kernel that supplies a `WorkRun`. -/
+theorem WorkRun.wait (run : WorkRun F D) (r0 : Fin cars) (start quota : Nat) (c : Fin cells)
+    (present : run.pos start r0 = some c)
+    (admitted : count run.ledger.admissions start
+      (fleetBound F D (run.pos start) r0 c quota) ≤ quota) :
+    ∃ i < fleetBound F D (run.pos start) r0 c quota,
+      Moved (run.pos (start + i)) (run.pos (start + i + 1)) r0 :=
+  (run.focal r0).quota_wait start 1 (start + fleetBound F D (run.pos start) r0 c quota)
+    quota c present (Nat.succ_pos _) (run.blockProgress _) (Nat.le_refl _) admitted
+
+/-- An infinite run of accepted unit-capacity fleet steps. -/
+structure Run (F : Fleet cells cars) (D : Nat) where
+  pos : Nat → Pos cells cars
+  step : ∀ t, Step F D (pos t) (pos (t + 1))
+
+/-- The run's work ledger, with admission cost `D + 1`. -/
+def Run.ledger (run : Run F D) : Ledger (D + 1) where
+  potential t := potential F (run.pos t)
+  movements t := movements (run.pos t) (run.pos (t + 1))
+  admissions t := admissions (run.pos t) (run.pos (t + 1))
+  step t := step_work F D (run.step t)
+
+/-- A unit-capacity run without stalls is a `WorkRun`. -/
+def Run.toWorkRun (run : Run F D) (noStall : ∀ t, NoStall F (run.pos t)) : WorkRun F D where
+  pos := run.pos
+  work t := step_work F D (run.step t)
+  progress t present := (run.step t).conserving (noStall t present)
+
+/-- `BlockProgress` with block length one, derived rather than assumed: no stall
+at any state and a work-conserving scheduler. -/
+theorem Run.blockProgress (run : Run F D) (noStall : ∀ t, NoStall F (run.pos t))
+    (horizon : Nat) :
+    BlockProgress run.ledger.potential run.ledger.events horizon 1 :=
+  (run.toWorkRun noStall).blockProgress horizon
+
+/-- **Theorem W.** On any finite directed graph, cycles included: if no state
+stalls, every step is legal and work-conserving, and at most `quota` admissions
+occur in the window, then a present robot moves (hops toward its goal or exits
+there) within `Φ(start) − (dist + 1) + (D + 2)·quota + 1` steps. -/
 theorem fleet_wait (run : Run F D) (noStall : ∀ t, NoStall F (run.pos t))
     (r0 : Fin cars) (start quota : Nat)
     (c : Fin cells) (present : run.pos start r0 = some c)
@@ -326,8 +372,7 @@ theorem fleet_wait (run : Run F D) (noStall : ∀ t, NoStall F (run.pos t))
       (fleetBound F D (run.pos start) r0 c quota) ≤ quota) :
     ∃ i < fleetBound F D (run.pos start) r0 c quota,
       Moved (run.pos (start + i)) (run.pos (start + i + 1)) r0 :=
-  (run.focal r0).quota_wait start 1 (start + fleetBound F D (run.pos start) r0 c quota)
-    quota c present (Nat.succ_pos _) (run.blockProgress noStall _) (Nat.le_refl _) admitted
+  (run.toWorkRun noStall).wait r0 start quota c present admitted
 
 /-- With no admissions, every robot moves within `Φ(start)` steps. -/
 theorem fleet_wait_closed (run : Run F D) (noStall : ∀ t, NoStall F (run.pos t))
@@ -345,7 +390,8 @@ theorem fleet_wait_closed (run : Run F D) (noStall : ∀ t, NoStall F (run.pos t
 def presentC (o : Option (Fin cells)) : Nat := if o.isSome = true then 1 else 0
 
 private theorem tag_population (F : Fleet cells cars) (D : Nat) (p : Pos cells cars)
-    (r : Fin cars) {q : Option (Fin cells)} (m : Move F D p r q) :
+    {room : Fin cells → Prop} (r : Fin cars) {q : Option (Fin cells)}
+    (m : MoveIn F D p room r q) :
     presentC q + 0 ≤ presentC (p r) + 1 * admitC (p r) q := by
   cases m with
   | stay => simp
@@ -364,17 +410,22 @@ theorem population_eq (p : Pos cells cars) :
   simp only [population, present, sumOn, presentC]
   exact length_filter_eq _ _
 
-/-- Hops and exits never raise the population; only admissions do. -/
-theorem population_step (F : Fleet cells cars) (D : Nat) {p p' : Pos cells cars}
-    (s : Step F D p p') : population p' ≤ population p + admissions p p' := by
+/-- Hops and exits never raise the population, for any entry rule. -/
+theorem population_step_in (F : Fleet cells cars) (D : Nat) {p p' : Pos cells cars}
+    {room : Fin cells → Prop} (legal : ∀ r, MoveIn F D p room r (p' r)) :
+    population p' ≤ population p + admissions p p' := by
   have sum := list_sum_le (List.finRange cars) (fun r => presentC (p' r)) (fun _ => 0)
     (fun r => presentC (p r)) (fun r => admitC (p r) (p' r)) 1
-    (fun r _ => tag_population F D p r (s.legal r))
+    (fun r _ => tag_population F D p r (legal r))
   have zero : ((List.finRange cars).map fun (_ : Fin cars) => 0).sum = 0 :=
     list_sum_zero _ _ fun _ _ => rfl
   rw [zero, Nat.add_zero, Nat.one_mul] at sum
   rw [population_eq, population_eq]
   exact sum
+
+theorem population_step (F : Fleet cells cars) (D : Nat) {p p' : Pos cells cars}
+    (s : Step F D p p') : population p' ≤ population p + admissions p p' :=
+  population_step_in F D s.legal
 
 /-- An admission gate: a step may admit only while the population stays below `g`. -/
 def Gated (g : Nat) (p p' : Pos cells cars) : Prop := population p + admissions p p' < g

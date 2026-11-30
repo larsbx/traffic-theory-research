@@ -5,6 +5,12 @@ connections to tiling and dynamical-systems theory.
 
 ## Research notes
 
+- [Stack heights: variable against single, and offload stacks](docs/research/2026-11-30-stack-heights.md)
+  (2026-11-30): `BML/FleetStacks.lean` proves Theorem W when aisle positions are stacks of
+  height `κ(c)`. The deadlock threshold is the least simple-cycle capacity `Σ κ`. A single height
+  `H` gives `H·girth`, and offload stacks with `H ≤ h + b` absorb any variable-height shortfall.
+  Closed-fleet runs show variable heights cutting the threshold and throughput by up to half at
+  equal storage, offload restoring both, and a ring at the threshold staying live but slow.
 - [Theorem W: bounded waiting on cyclic graphs and arbitrary layouts](docs/research/2026-11-30-fleet-wait-theorem.md)
   (2026-11-30): `BML/FleetWait.lean` proves a per-robot deadline
   `Φ − (dist+1) + (D+2)·quota + 1` for fleets on any directed graph, cycles included. It

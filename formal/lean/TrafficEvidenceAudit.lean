@@ -7,6 +7,7 @@ import BML.TrafficObstruction
 import BML.FieldObservation
 import BML.FleetWait
 import BML.FleetZones
+import BML.FleetStacks
 import TrafficEvidenceCheck
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
@@ -19,7 +20,7 @@ Native execution supplies finite correspondence evidence, not new proof axioms.
 run_cmd do
   let env ← getEnv
   let modules := #[`BML.TrafficEvents, `BML.TrafficWork, `BML.TrafficPolicy,
-    `BML.TrafficHistory, `BML.TrafficServiceBridge, `BML.TrafficObstruction, `BML.FieldObservation, `BML.FleetWait, `BML.FleetZones,
+    `BML.TrafficHistory, `BML.TrafficServiceBridge, `BML.TrafficObstruction, `BML.FieldObservation, `BML.FleetWait, `BML.FleetZones, `BML.FleetStacks,
     `FieldEvidenceCheck, `TrafficEventsCheck, `TrafficWorkCheck, `TrafficEvidenceCheck]
   let required := #[
     `BML.TrafficEvents.checkState_sound,
@@ -88,7 +89,17 @@ run_cmd do
     `BML.FleetWait.fleet_wait_zoned,
     `BML.FleetWait.gated_action,
     `BML.FleetWait.zonePop_single,
-    `BML.FleetWait.exists_gated_step]
+    `BML.FleetWait.exists_gated_step,
+    `BML.FleetWait.WorkRun.wait,
+    `BML.FleetWait.step_work_in,
+    `BML.FleetWait.population_step_in,
+    `BML.FleetWait.sum_occ_le_population,
+    `BML.FleetWait.noStall_of_stackGirth,
+    `BML.FleetWait.fleet_wait_stacked,
+    `BML.FleetWait.stackGirth_mono,
+    `BML.FleetWait.stackGirth_uniform,
+    `BML.FleetWait.stackGirth_absorb,
+    `BML.FleetWait.cycle_deficit]
   for name in required do
     unless (env.find? name).any ConstantInfo.isTheorem do
       throwError "missing required evidence theorem {name}"

@@ -12,6 +12,7 @@ satisfies them, used to check the certified deadline on concrete layouts.
 """
 from __future__ import annotations
 
+import heapq
 import random
 from collections import deque
 from dataclasses import dataclass, field
@@ -24,6 +25,10 @@ Cell = Hashable
 @dataclass(frozen=True, eq=False)  # identity hash: layouts are cache keys
 class Layout:
     succ: dict  # cell -> tuple of permitted successor cells
+    height: dict | None = None  # stack height κ(c), the units a position holds (default 1)
+
+    def kappa(self, c: Cell) -> int:
+        return 1 if self.height is None else self.height[c]
 
     @cached_property
     def cells(self) -> tuple:
@@ -73,22 +78,27 @@ class Layout:
 
     @cached_property
     def cap(self) -> dict:
-        """Zone cap: the shortest closed walk inside the zone (∞ for an acyclic zone)."""
-        big = len(self.cells) + 1
+        """Zone cap: the least total stack height of a cycle inside the zone, Σ κ over its
+        positions (∞ for an acyclic zone). With unit heights this is the zone's girth.
+        Heights are positive, so the least-capacity closed walk is a simple cycle."""
+        big = sum(self.kappa(c) for c in self.cells) + 1
         out = {z: big for z in set(self.zone.values())}
         for u in self.cells:
             z = self.zone[u]
-            seen, frontier = {u: 0}, deque([u])
-            while frontier:
-                v = frontier.popleft()
+            best, heap = {u: self.kappa(u)}, [(self.kappa(u), 0, u)]
+            tick = 1
+            while heap:
+                cost, _, v = heapq.heappop(heap)
+                if cost > best.get(v, big):
+                    continue
                 for w in self.succ[v]:
                     if self.zone[w] != z:
                         continue
                     if w == u:
-                        out[z] = min(out[z], seen[v] + 1)
-                    elif w not in seen:
-                        seen[w] = seen[v] + 1
-                        frontier.append(w)
+                        out[z] = min(out[z], cost)
+                    elif cost + self.kappa(w) < best.get(w, big):
+                        best[w] = cost + self.kappa(w)
+                        heapq.heappush(heap, (best[w], tick, w)); tick += 1
         return out
 
 
@@ -108,6 +118,16 @@ def _dist_to(layout: Layout, goal: Cell) -> dict:
 def torus(w: int, h: int) -> Layout:
     """BML's one-way torus: east and north arcs; one zone of girth min(W, H)."""
     return Layout({(x, y): (((x + 1) % w, y), (x, (y + 1) % h)) for x in range(w) for y in range(h)})
+
+
+def ring(n: int) -> Layout:
+    """A one-way loop aisle of n positions: one zone, one cycle."""
+    return Layout({i: ((i + 1) % n,) for i in range(n)})
+
+
+def with_heights(layout: Layout, height: dict) -> Layout:
+    """The same layout with stack heights κ(c) = height[c]."""
+    return Layout(layout.succ, dict(height))
 
 
 def chained_loops(lengths: list[int], feeder: int = 3) -> Layout:
@@ -167,8 +187,14 @@ class Fleet:
     def step(self, arrivals=()) -> tuple[set, int]:
         """One step; returns (robots that hopped or exited, number admitted)."""
         L, zone = self.layout, self.layout.zone
-        occupied = set(self.pos.values())
-        claimed, new_pos, moved = set(), {}, set()
+        occ = {}
+        for c in self.pos.values():
+            occ[c] = occ.get(c, 0) + 1
+        arrived: dict = {}
+        new_pos, moved = {}, set()
+
+        def free(c) -> bool:  # room at the start of the step, and room left after arrivals
+            return occ.get(c, 0) + arrived.get(c, 0) < L.kappa(c)
         proj = self.zone_pop()  # an upper bound on each zone's population after the step
 
         def room(target, source=None) -> bool:
@@ -181,20 +207,20 @@ class Fleet:
                 moved.add(r)
                 continue
             target = next((v for v in L.succ[here] if d.get(v, 1 << 60) < d[here]
-                           and v not in occupied and v not in claimed and room(v, here)), None)
+                           and free(v) and room(v, here)), None)
             if target is None:
                 new_pos[r] = here
                 continue
-            claimed.add(target)
+            arrived[target] = arrived.get(target, 0) + 1
             if zone[target] != zone[here]:
                 proj[zone[target]] += 1
             new_pos[r] = target
             moved.add(r)
         admitted = 0
         for r, cell, goal in arrivals:
-            if cell in occupied or cell in claimed or not room(cell):
+            if not free(cell) or not room(cell):
                 continue
-            claimed.add(cell)
+            arrived[cell] = arrived.get(cell, 0) + 1
             proj[zone[cell]] += 1
             new_pos[r], self.goal[r], self.age[r] = cell, goal, 0
             admitted += 1
@@ -219,11 +245,12 @@ def random_run(layout: Layout, steps: int, arrival_rate: float, seed: int, initi
     def reachable_goal(c):
         return rng.choice([g for g in cells if c in layout.dist_to(g)])
 
-    for c in rng.sample(cells, len(cells)):
+    for c in rng.sample(cells, len(cells)) * max(layout.kappa(c) for c in cells):
         if len(fleet.pos) >= initial:
             break
         z = layout.zone[c]
-        if fleet.zone_pop()[z] + 1 < layout.cap[z]:
+        here = sum(1 for d in fleet.pos.values() if d == c)
+        if here < layout.kappa(c) and fleet.zone_pop()[z] + 1 < layout.cap[z]:
             r = len(fleet.pos)
             fleet.pos[r], fleet.goal[r], fleet.age[r] = c, reachable_goal(c), 0
     nxt, history = len(fleet.pos), []
