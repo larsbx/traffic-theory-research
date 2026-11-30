@@ -5,6 +5,12 @@ connections to tiling and dynamical-systems theory.
 
 ## Research notes
 
+- [Cross-repository bridges](docs/research/2026-11-30-cross-repository-bridges.md)
+  (2026-11-30): links to the arborescent-tangle and isnad-graph repositories. Rule 184 is the
+  parallel form of their ring slides (ASEP blocking measure, prior art, Lean-checked there).
+  Also covered: Burnside counts modulo torus translation, which this repo does not yet do;
+  generating functions for thin tori; a shared hit/refuted/unresolved certificate kernel;
+  weakest-link status over the blueprint; toolchain pins. Candidates and proposals only.
 - [Novelty audit and literature review](docs/research/2026-11-29-novelty-audit-and-literature-review.md)
   (2026-11-29): every result graded against the literature (published, informal, routine,
   candidate, formalization-only). Records uncited prior art (Shi 1995/1999, Kundu–Akyildiz

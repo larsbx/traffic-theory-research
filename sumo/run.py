@@ -12,6 +12,8 @@ import xml.etree.ElementTree as ET
 
 import sumo
 import traci
+from r1h_capture import capture_cycle
+import hashlib
 
 SUMO_BIN = str(pathlib.Path(sumo.SUMO_HOME) / "bin" / "sumo")
 END, SAMPLE, WINDOW = 4510, 4500, (600, 3600)  # sample before the end: SUMO closes TraCI at --end
@@ -126,11 +128,24 @@ def run(net, routes, out_stem, reroute: bool, seed: int):
                 r1.append({"n": len(c), "length": sum(e[2] for e in edges), "box": box,
                            "maxHeadway": max(e[2] for e in edges),
                            "maxOffBoxHeadway": max(e[2] - e[3] for e in edges)})
+        # New evidence is separate from the legacy aggregate and box estimator.
+        # Capture all leader-only cycles without changing selection or stopping rules.
+        evidence = []
+        for c in cyc:
+            edges = [next((e for e in g[v] if e[0] == c[(i+1) % len(c)]), None) for i,v in enumerate(c)]
+            if all(e and e[1] == "leader" for e in edges):
+                try:
+                    evidence.append(capture_cycle(traci, c))
+                except (ValueError, traci.exceptions.TraCIException) as exc:
+                    evidence.append({"status": "capture-refused", "ids": c, "reason": str(exc)})
+        r1h_evidence = {"networkSha256": hashlib.sha256(pathlib.Path(net).read_bytes()).hexdigest(),
+                        "routesSha256": hashlib.sha256(pathlib.Path(routes).read_bytes()).hexdigest(),
+                        "sumoVersion": list(traci.getVersion()), "args": args, "cycles": evidence}
         reasons = stuck_reasons()
     finally:
         traci.close()
     return {"stuck600": stuck600, "running": running, "cycles": len(cyc), "coreVehicles": len(core),
-            "reasons": reasons, "r1Cycles": r1, **little(summary, tripinfo)}
+            "reasons": reasons, "r1Cycles": r1, "r1hEvidence": r1h_evidence, **little(summary, tripinfo)}
 
 
 def little(summary, tripinfo):
