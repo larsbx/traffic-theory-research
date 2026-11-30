@@ -93,3 +93,14 @@ a prose proof.
 All three repositories pin Lean 4.34.1. Quint differs: 0.33.1 here (`formal/quint/package.json`)
 and 0.33.0 in IGL (`formal/toolchain.toml`). IGL pins Lean and Apalache by sha256 in one TOML
 file, and ART now copies that layout. Adopting it here would make the three installs identical.
+
+## Status and open items (updated 30 November 2026)
+
+| # | item | status | next step / completion criterion |
+|---|---|---|---|
+| 1 | Rule 184 = parallel ring slides | identification recorded (ART A4.10.4); transfer **open** | A closed-ends version of the protected-queue release bound for one lane. **Done when** a parallel sorting-time bound for ART's slide words is stated and checked against exhaustive rule-184 runs |
+| 2 | Counting modulo ℤ_W × ℤ_H | finite counts **done** for W·H ≤ 12 ([note](2026-11-30-translation-orbit-counts.md), PR #61) | Prove observation 1 there: every jam with min(W, H) cars is a single full lane. This sharpens G1 at its lower boundary. **Done when** proved in prose and checked in Lean against `Gridlock.lean` |
+| 3 | Thin-torus generating functions | **open** | Write the B10 weight as a finite automaton, then derive the rational generating function and a certified dominant-root bracket in exact rationals (ART A3.3 method). **Done when** the bracket reproduces the per-W B10 certificates |
+| 4 | Shared certificate kernel | **blocked**: `larsbx/finite-math-kernels` was not attachable from the authoring session | Move `Arborescent/Certificate.lean` there and vendor it here. **Done when** `Absorption.lean`'s hit/safe soundness is restated as its instance |
+| 5 | Weakest-link status over the blueprint | **deferred**: vacuous today, since B0–B9 are kernel-checked and nothing depends on B10 (the only partial row) | Revisit when a partial or prose-only row gains a dependent; then check `blueprint.md`'s "Depends on" column in CI |
+| 6 | Toolchain alignment | **done**: Lean 4.34.1 and Quint 0.33.1 in all three repositories (IGL PR #16). Quint 0.33.1's REPL defaults to a downloaded Rust evaluator; this repository already passes `--backend=typescript` everywhere | Keep the pins equal when any repository moves |
