@@ -16,6 +16,11 @@ It also defines exact predicates on the pinned Lankershim records. Its native
 implementation controls and measured-data receipt remain separate from the
 universal Lean results. See the [R2 coverage register](lean/README.md#r2-event-controller-work-and-observation-correspondence).
 
+`BML/FleetWait.lean` proves Theorem W of the
+[fleet proposal](../docs/research/2026-11-30-proposal-verified-bounded-wait-fleets.md) on graphs
+with cycles. It derives the `BlockProgress` premise instead of assuming it. See the
+[fleet note](../docs/research/2026-11-30-fleet-wait-theorem.md).
+
 The dated [open questions and proof roadmap](../docs/research/2026-11-18-open-questions-and-proof-roadmap.md)
 records the post-TRAIN review, proposed extensions, probability and spatial-order
 questions, and proof work awaiting integration from open PRs. The register below

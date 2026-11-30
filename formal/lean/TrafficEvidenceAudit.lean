@@ -5,6 +5,7 @@ import BML.TrafficHistory
 import BML.TrafficServiceBridge
 import BML.TrafficObstruction
 import BML.FieldObservation
+import BML.FleetWait
 import TrafficEvidenceCheck
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
@@ -17,7 +18,7 @@ Native execution supplies finite correspondence evidence, not new proof axioms.
 run_cmd do
   let env ← getEnv
   let modules := #[`BML.TrafficEvents, `BML.TrafficWork, `BML.TrafficPolicy,
-    `BML.TrafficHistory, `BML.TrafficServiceBridge, `BML.TrafficObstruction, `BML.FieldObservation,
+    `BML.TrafficHistory, `BML.TrafficServiceBridge, `BML.TrafficObstruction, `BML.FieldObservation, `BML.FleetWait,
     `FieldEvidenceCheck, `TrafficEventsCheck, `TrafficWorkCheck, `TrafficEvidenceCheck]
   let required := #[
     `BML.TrafficEvents.checkState_sound,
@@ -65,7 +66,20 @@ run_cmd do
     `BML.FieldObservation.robustSpatial_sound,
     `BML.FieldObservation.phase_comparable_requires_registrations,
     `BML.FieldObservation.vacancy_of_complete_observation,
-    `BML.FieldObservation.missing_sample_is_nonidentifying]
+    `BML.FieldObservation.missing_sample_is_nonidentifying,
+    `BML.FleetWait.tag_work,
+    `BML.FleetWait.step_work,
+    `BML.FleetWait.some_canAct,
+    `BML.FleetWait.Run.blockProgress,
+    `BML.FleetWait.fleet_wait,
+    `BML.FleetWait.fleet_wait_closed,
+    `BML.FleetWait.checkRank_sound,
+    `BML.FleetWait.noStall_of_rank,
+    `BML.FleetWait.noStall_of_girth,
+    `BML.FleetWait.population_step,
+    `BML.FleetWait.Run.capped,
+    `BML.FleetWait.fleet_wait_gated,
+    `BML.FleetWait.exists_step]
   for name in required do
     unless (env.find? name).any ConstantInfo.isTheorem do
       throwError "missing required evidence theorem {name}"

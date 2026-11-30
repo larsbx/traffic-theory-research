@@ -166,6 +166,7 @@ connects the formal objects to named simulator events and pinned field samples.
 | [`TrafficObstruction`](BML/TrafficObstruction.lean) | An accepted all-time ranked, trap-free run with a vacancy every two checkpoints, no joint eligible vacancy, and no finite focal service bound. |
 | [`TrafficWork`](BML/TrafficWork.lean) | Actual event-to-work accounting, telescoping, retained focal credit, finite block contradiction, admission-token accounting, quota deadline and closed-DAG evacuation. |
 | [`TrafficPolicy`](BML/TrafficPolicy.lean) | Full stopped aging, oldest claimant ownership, signal permission and local service checks imply `Q=L+2G` block progress; direct work-bound corollaries discharge that premise. |
+| [`FleetWait`](BML/FleetWait.lean) | Theorem W on **any finite directed graph, cycles included**: per-robot goal-distance work, a stall lemma from acyclic occupancy (`RankCert`, checked by `checkRank`) or from a population below the girth (`noStall_of_girth`), derived `BlockProgress` with `Q=1`, the focal deadline `fleet_wait`, the admission-gated form `fleet_wait_gated`, and `exists_step`, which shows the work-conserving `Step` premise is always satisfiable. See the [fleet note](../../docs/research/2026-11-30-fleet-wait-theorem.md). |
 | [`FieldObservation`](BML/FieldObservation.lean) | Source-scoped identity, unit-typed exact values, adjacency and crossing windows, gap rejection, uncertainty/registration guards, and why unknown occupancy cannot certify vacancy. |
 
 `TrafficEvidenceAudit.lean` audits these modules and their strict wire decoders.
@@ -181,8 +182,9 @@ python3 scripts/check_formal.py --artifacts .artifacts/formal
 python3 scripts/check_field_observations.py --lean-executable formal/lean/.lake/build/bin/traffic_evidence_check --artifacts .artifacts/field --parts /tmp/part0.csv /tmp/part1.csv /tmp/part2.csv
 ```
 
-The work bound requires a productive all-hop DAG and an independently enforced
-admission budget. The field samples do not supply those controller premises,
+The `TrafficWork` instance requires a productive all-hop DAG and an independently enforced
+admission budget; `FleetWait` removes the DAG requirement for its own kernel, where each hop
+must descend the hopping robot's goal distance. The field samples do not supply those controller premises,
 complete occupancy, a physical stop line, or aligned signal phases. Finite
 production checks do not prove a general JavaScript refinement theorem.
 

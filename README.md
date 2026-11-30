@@ -5,6 +5,12 @@ connections to tiling and dynamical-systems theory.
 
 ## Research notes
 
+- [Theorem W: bounded waiting on cyclic graphs](docs/research/2026-11-30-fleet-wait-theorem.md)
+  (2026-11-30): `BML/FleetWait.lean` proves a per-robot deadline
+  `Φ − (dist+1) + (D+2)·quota + 1` for fleets on any directed graph, cycles included. It
+  derives the `BlockProgress` premise from acyclic occupancy or from a population below the
+  girth. The gated form needs only an admission counter. A Python reference kernel checks the
+  deadline on random runs.
 - [Configurations modulo torus translation](docs/research/2026-11-30-translation-orbit-counts.md)
   (2026-11-30): exact orbit counts per class and species count under ℤ_W×ℤ_H, computed
   directly and by Burnside's lemma, with agreement checked under both rules for W·H ≤ 12.

@@ -5,6 +5,12 @@ direction that the [novelty audit](2026-11-29-novelty-audit-and-literature-revie
 identifies as novel and of practical use. It states one target theorem, positions it in the
 literature, and lists milestones with acceptance criteria.
 
+**Status update (same day).** The open step (§5, item 2) is closed for robots that hop only
+along descending moves. See the [Theorem W note](2026-11-30-fleet-wait-theorem.md). Lean proves
+the cycle-safe work law, the stall lemma, derived `BlockProgress`, the focal deadline, and the
+admission-gated form. M1 and M2 are partly met by `bml/fleet.py` and `tests/test_fleet.py`.
+M4 is met for the abstract kernel. M5 and M6 remain open.
+
 ## 1. Why robot fleets
 
 The lane-graph extension (L1) assumes single-occupancy cells, discrete committed moves,
