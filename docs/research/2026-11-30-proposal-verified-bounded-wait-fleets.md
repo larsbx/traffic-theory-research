@@ -9,7 +9,8 @@ literature, and lists milestones with acceptance criteria.
 along descending moves. See the [Theorem W note](2026-11-30-fleet-wait-theorem.md). Lean proves
 the cycle-safe work law, the stall lemma, derived `BlockProgress`, the focal deadline, and the
 admission-gated form. M1 and M2 are partly met by `bml/fleet.py` and `tests/test_fleet.py`.
-M4 is met for the abstract kernel. M5 and M6 remain open.
+M4 is met for the abstract kernel. The refinement of the cap per component in §7 is now
+formalized for arbitrary layouts (`BML/FleetZones.lean`). M5 and M6 remain open.
 
 ## 1. Why robot fleets
 

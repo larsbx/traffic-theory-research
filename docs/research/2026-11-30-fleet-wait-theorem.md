@@ -96,17 +96,68 @@ All 38 attaining instances are a lone robot with no admissions left: the bound i
 robot moves at once. Every other wait is far below the bound. The theorem is a worst-case
 guarantee, not a performance prediction.
 
-## 5. Scope and what remains
+## 5. Arbitrary layouts: zones
 
-- **Conservative cap.** A global population below the girth is safe but low:
-  `min(W, H) − 1` robots on a `W×H` one-way torus. The certificate form (a) is weaker and
+The global cap uses the girth of the whole layout. One two-way segment anywhere makes that
+girth 2. [`BML/FleetZones.lean`](../../formal/lean/BML/FleetZones.lean) replaces it with
+**zones**.
+
+- **Zoning.** A zoning is any partition of the cells together with a zone rank that climbs
+  along every arc between two different zones, so the zone graph is acyclic. The strongly
+  connected components of the traffic-rule graph are the finest zoning; coarser ones are
+  allowed. Zone `z` has cap `g z`, a lower bound on every closed walk inside `z`.
+- **`zone_chain_absurd`.** Suppose every robot points to another robot that is either its
+  successor in the same zone or in a strictly higher zone. The rank along that chain is
+  monotone and bounded, so it settles (`exists_minimum_le`). After that point, the chain is
+  a closed walk inside one zone through at most that zone's population of robots, which
+  contradicts the zone's cap.
+- **`noStall_of_zones`, `fleet_wait_zoned`.** Per-zone caps (`Capped`) imply `NoStall`, and
+  so Theorem W.
+- **`gated_action`, `exists_gated_step`.** The caps can be **maintained**: from any
+  exclusive capped state with a robot present, a single-robot step exists that is legal,
+  work-conserving and still capped, provided every cap is at least 2. A robot refused entry
+  to a full zone points to a robot inside it, which lies higher, so the chain lemma applies
+  again. A scheduler that refuses hops into full zones is therefore never forced to stall.
+- **`RankCert` (strengthened).** The runtime certificate now constrains only wait-for
+  edges: from a robot to a cell that is one of *its* descending options. Robots on a two-way
+  aisle that all head the same way are certified.
+
+The reference kernel ([`bml/fleet.py`](../../bml/fleet.py)) now takes any directed layout.
+It computes zones as strongly connected components (Tarjan) and caps as internal girths
+(BFS), and gates admissions and cross-zone hops. The tests cover three layouts:
+
+| layout | zone caps | max zone fill reached | capacity |
+|---|---|---|---|
+| one-way 6×6 torus | 6 | 5 | 5 |
+| three one-way loops in series, with feeder and outbound lanes | 5, 6, 8 | 4, 5, 7 | 16 (a global cap would allow 4) |
+| two-way 4×3 grid | 2 | 1 | 1 |
+
+The tests check, on every run:
+
+- the deadline holds;
+- every zone stays below its cap;
+- the gated scheduler never idles while robots are present.
+
+They also check tightness: `cap(z)` robots on a zone's shortest cycle stall, and so do two
+robots meeting head-on on a two-way aisle.
+
+**Tightness.** For admission that ignores goals, a zone cap of `girth − 1` cannot be raised.
+Place `girth` robots on the zone's shortest cycle, each with its goal at the next cell. Each
+robot's only descending option is that next cell, and every one is occupied (shown on
+loops of length 3, 5 and 8). This is the Kundu–Akyildiz criterion, made per zone.
+Consequently, **every zone that contains a two-way segment has cap 1**. That is a property of
+the problem, not of the proof. Beating it needs goal-aware control, for example direction
+reservation on the segment, certified at runtime by `checkRank`.
+
+## 6. Scope and what remains
+
+- **Zone caps are coarse inside large zones.** On a single strongly connected zone such as the one-way
+  torus, the cap is still `girth − 1`: `min(W, H) − 1` robots. The certificate form (a) is weaker and
   allows any acyclic occupancy. It needs a controller that preserves acyclicity under moves
   as well as admissions, and **that controller is not yet proved.**
-- **Per-component caps.** The per-component version of (b), one cap for each strongly
-  connected component, requires gating moves across component boundaries. It is stated in the
-  proposal and not formalized here.
-- **Bidirectional grids have girth 2.** On them the cap allows a single robot, so the
-  theorem applies to one-way aisle layouts.
+- **Per-component caps.** Formalized in §5, including the gating of hops across zone boundaries.
+- **Two-way segments.** A zone containing one has cap 1, and for goal-independent admission
+  this is tight (§5). A goal-aware controller that preserves a `RankCert` is the open route.
 - **Descending moves only.** A detour that increases distance is outside the kernel. R2's
   re-routing with arbitrary options is the case where the cell-height argument fails, and
   it stays open.

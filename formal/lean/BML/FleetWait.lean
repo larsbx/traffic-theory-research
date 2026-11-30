@@ -105,7 +105,7 @@ theorem tag_work (F : Fleet cells cars) (D : Nat) (p : Pos cells cars) (r : Fin 
   | @exit c h _ => rw [h]; simp [work, moveC, admitC]
   | @admit c' h le _ => rw [h]; simp [work, moveC, admitC]; omega
 
-private theorem list_sum_le {α : Type} (L : List α) (a b c e : α → Nat) (K : Nat)
+theorem list_sum_le {α : Type} (L : List α) (a b c e : α → Nat) (K : Nat)
     (each : ∀ k ∈ L, a k + b k ≤ c k + K * e k) :
     (L.map a).sum + (L.map b).sum ≤ (L.map c).sum + K * (L.map e).sum := by
   induction L with
@@ -116,7 +116,7 @@ private theorem list_sum_le {α : Type} (L : List α) (a b c e : α → Nat) (K 
     simp only [List.map_cons, List.sum_cons, Nat.mul_add]
     omega
 
-private theorem list_sum_zero {α : Type} (L : List α) (f : α → Nat)
+theorem list_sum_zero {α : Type} (L : List α) (f : α → Nat)
     (zero : ∀ k ∈ L, f k = 0) : (L.map f).sum = 0 := by
   induction L with
   | nil => simp
@@ -131,10 +131,13 @@ theorem step_work (F : Fleet cells cars) (D : Nat) {p p' : Pos cells cars}
 
 /-! ## Progress from acyclic occupancy -/
 
-/-- A rank that strictly increases along every graph edge between occupied cells.
-It exists iff the occupied subgraph is acyclic. -/
+/-- A rank that strictly increases along every **wait-for edge**: from an occupied
+cell to an occupied cell that is a descending option of the robot standing at the
+first. It exists iff the wait-for graph is acyclic. Edges that no present robot
+wants are unconstrained, so two-way aisles carrying robots in one direction pass. -/
 def RankCert (F : Fleet cells cars) (p : Pos cells cars) (rank : Fin cells → Nat) : Prop :=
-  ∀ r r' c c', p r = some c → p r' = some c' → F.adj c c' = true → rank c < rank c'
+  ∀ r r' c c', p r = some c → p r' = some c' → F.adj c c' = true →
+    F.dist r c' < F.dist r c → rank c < rank c'
 
 /-- **Stall lemma.** With acyclic occupancy, a nonempty fleet always has a tag
 that can act: no robot set can block itself without an occupied cycle. -/
@@ -152,7 +155,7 @@ theorem some_canAct (F : Fleet cells cars) (p : Pos cells cars) (rank : Fin cell
       Classical.byContradiction fun none =>
         stuck ⟨r, c, hc, Or.inr ⟨c', ha, hlt, fun r' e => none ⟨r', e⟩⟩⟩
     obtain ⟨r', e⟩ := occupied
-    exact ⟨r', c', e, cert r r' c c' hc e ha⟩
+    exact ⟨r', c', e, cert r r' c c' hc e ha hlt⟩
   have climb : ∀ k, ∃ r c, p r = some c ∧ k ≤ rank c := by
     intro k
     induction k with
@@ -350,7 +353,7 @@ private theorem tag_population (F : Fleet cells cars) (D : Nat) (p : Pos cells c
   | @exit c h _ => rw [h]; simp [presentC, admitC]
   | @admit c' h _ _ => rw [h]; simp [presentC, admitC]
 
-private theorem length_filter_eq {α : Type} (L : List α) (b : α → Bool) :
+theorem length_filter_eq {α : Type} (L : List α) (b : α → Bool) :
     (L.filter b).length = (L.map fun x => if b x = true then 1 else 0).sum := by
   induction L with
   | nil => simp
@@ -405,49 +408,54 @@ def Exclusive (p : Pos cells cars) : Prop := ∀ r r' c, p r = some c → p r' =
 def single (p : Pos cells cars) (r : Fin cars) (target : Option (Fin cells)) : Pos cells cars :=
   fun k => if k = r then target else p k
 
+theorem single_exit_step (F : Fleet cells cars) (D : Nat) (p : Pos cells cars)
+    (excl : Exclusive p) {r : Fin cars} {c : Fin cells} (hc : p r = some c)
+    (z : F.dist r c = 0) : Step F D p (single p r none) where
+  legal k := by
+    by_cases hk : k = r
+    · subst hk; simp only [single, ite_true]; exact .exit hc z
+    · simp only [single, hk, ite_false]; exact .stay
+  exclusive k k' x h1 h2 := by
+    by_cases a : k = r
+    · simp [single, a] at h1
+    by_cases b : k' = r
+    · simp [single, b] at h2
+    simp only [single, a, b, ite_false] at h1 h2
+    exact excl k k' x h1 h2
+  conserving _ := ⟨r, by simp [hc], by simp [single, hc]⟩
+
+theorem single_hop_step (F : Fleet cells cars) (D : Nat) (p : Pos cells cars)
+    (excl : Exclusive p) {r : Fin cars} {c c' : Fin cells} (hc : p r = some c)
+    (ha : F.adj c c' = true) (hlt : F.dist r c' < F.dist r c) (vac : Vacant p c') :
+    Step F D p (single p r (some c')) where
+  legal k := by
+    by_cases hk : k = r
+    · subst hk; simp only [single, ite_true]; exact .hop hc ha hlt vac
+    · simp only [single, hk, ite_false]; exact .stay
+  exclusive k k' x h1 h2 := by
+    by_cases a : k = r <;> by_cases b : k' = r
+    · exact a.trans b.symm
+    · simp only [single, a, b, ite_true, ite_false] at h1 h2
+      exact absurd (h1 ▸ h2) (vac k')
+    · simp only [single, a, b, ite_true, ite_false] at h1 h2
+      exact absurd (h2 ▸ h1) (vac k)
+    · simp only [single, a, b, ite_false] at h1 h2
+      exact excl k k' x h1 h2
+  conserving _ := by
+    have ne : c' ≠ c := fun e => by subst e; omega
+    refine ⟨r, by simp [hc], ?_⟩
+    simp only [single, ite_true, hc]
+    intro e; exact ne (Option.some.inj e)
+
 /-- From any exclusive state in which some tag can act, letting that tag act
 alone is an accepted, work-conserving step. A parallel scheduler such as
 oldest-first claim resolution may move more tags; this shows that the `Step`
 premise of Theorem W never asks for the impossible. -/
 theorem exists_step (F : Fleet cells cars) (D : Nat) (p : Pos cells cars)
     (excl : Exclusive p) {r : Fin cars} (act : CanAct F p r) : ∃ p', Step F D p p' := by
-  obtain ⟨c, hc, choice⟩ := act
-  have stays : ∀ k, k ≠ r → Move F D p k (single p r (p r) k) := by
-    intro k hk; simp only [single, hk, ite_false]; exact .stay
-  rcases choice with z | ⟨c', ha, hlt, vac⟩
-  · refine ⟨single p r none, ⟨?_, ?_, ?_⟩⟩
-    · intro k
-      by_cases hk : k = r
-      · subst hk; simp only [single, ite_true]; exact .exit hc z
-      · simp only [single, hk, ite_false]; exact .stay
-    · intro k k' x h1 h2
-      by_cases a : k = r
-      · simp [single, a] at h1
-      by_cases b : k' = r
-      · simp [single, b] at h2
-      simp only [single, a, b, ite_false] at h1 h2
-      exact excl k k' x h1 h2
-    · intro _
-      exact ⟨r, by simp [hc], by simp [single, hc]⟩
-  · have ne : c' ≠ c := fun e => by subst e; omega
-    refine ⟨single p r (some c'), ⟨?_, ?_, ?_⟩⟩
-    · intro k
-      by_cases hk : k = r
-      · subst hk; simp only [single, ite_true]; exact .hop hc ha hlt vac
-      · simp only [single, hk, ite_false]; exact .stay
-    · intro k k' x h1 h2
-      by_cases a : k = r <;> by_cases b : k' = r
-      · exact a.trans b.symm
-      · simp only [single, a, b, ite_true, ite_false] at h1 h2
-        exact absurd (h1 ▸ h2) (vac k')
-      · simp only [single, a, b, ite_true, ite_false] at h1 h2
-        exact absurd (h2 ▸ h1) (vac k)
-      · simp only [single, a, b, ite_false] at h1 h2
-        exact excl k k' x h1 h2
-    · intro _
-      refine ⟨r, by simp [hc], ?_⟩
-      simp only [single, ite_true, hc]
-      intro e; exact ne (Option.some.inj e)
+  obtain ⟨c, hc, z | ⟨c', ha, hlt, vac⟩⟩ := act
+  · exact ⟨_, single_exit_step F D p excl hc z⟩
+  · exact ⟨_, single_hop_step F D p excl hc ha hlt vac⟩
 
 /-! ## Executable occupancy certificate -/
 
@@ -455,15 +463,16 @@ theorem exists_step (F : Fleet cells cars) (D : Nat) (p : Pos cells cars)
 def checkRank (F : Fleet cells cars) (p : Pos cells cars) (rank : Fin cells → Nat) : Bool :=
   (List.finRange cars).all fun r => (List.finRange cars).all fun r' =>
     match p r, p r' with
-    | some c, some c' => !F.adj c c' || decide (rank c < rank c')
+    | some c, some c' =>
+      !F.adj c c' || !decide (F.dist r c' < F.dist r c) || decide (rank c < rank c')
     | _, _ => true
 
 theorem checkRank_sound {F : Fleet cells cars} {p : Pos cells cars} {rank : Fin cells → Nat}
     (accepted : checkRank F p rank = true) : RankCert F p rank := by
-  intro r r' c c' hc hc' ha
+  intro r r' c c' hc hc' ha hlt
   have row := List.all_eq_true.mp accepted r (List.mem_finRange r)
   have entry := List.all_eq_true.mp row r' (List.mem_finRange r')
-  simp only [hc, hc', ha, Bool.not_true, Bool.false_or, decide_eq_true_eq] at entry
+  simp only [hc, hc', ha, hlt, decide_true, Bool.not_true, Bool.false_or, decide_eq_true_eq] at entry
   exact entry
 
 end BML.FleetWait

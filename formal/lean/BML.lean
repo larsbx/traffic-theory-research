@@ -26,6 +26,7 @@ import BML.RouteService
 import BML.TrafficEvents
 import BML.TrafficWork
 import BML.FleetWait
+import BML.FleetZones
 import BML.TrafficPolicy
 import BML.TrafficHistory
 import BML.TrafficServiceBridge

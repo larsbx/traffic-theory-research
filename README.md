@@ -5,12 +5,14 @@ connections to tiling and dynamical-systems theory.
 
 ## Research notes
 
-- [Theorem W: bounded waiting on cyclic graphs](docs/research/2026-11-30-fleet-wait-theorem.md)
+- [Theorem W: bounded waiting on cyclic graphs and arbitrary layouts](docs/research/2026-11-30-fleet-wait-theorem.md)
   (2026-11-30): `BML/FleetWait.lean` proves a per-robot deadline
   `Φ − (dist+1) + (D+2)·quota + 1` for fleets on any directed graph, cycles included. It
-  derives the `BlockProgress` premise from acyclic occupancy or from a population below the
-  girth. The gated form needs only an admission counter. A Python reference kernel checks the
-  deadline on random runs.
+  derives the `BlockProgress` premise instead of assuming it. `BML/FleetZones.lean` extends this
+  to arbitrary layouts with per-zone caps below each zone's internal girth, kept by gating hops
+  into full zones; a capped, legal, work-conserving step always exists. The zone caps are tight
+  for goal-independent admission, so a zone with a two-way segment has cap 1. A Python reference
+  kernel checks the deadline on tori, chained loops and two-way grids.
 - [Configurations modulo torus translation](docs/research/2026-11-30-translation-orbit-counts.md)
   (2026-11-30): exact orbit counts per class and species count under ℤ_W×ℤ_H, computed
   directly and by Burnside's lemma, with agreement checked under both rules for W·H ≤ 12.
