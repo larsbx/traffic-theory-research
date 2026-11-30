@@ -46,6 +46,11 @@ So the minimum size of a gridlock is the jam density times the length of the sho
 loop. This continuous form does not depend on any discretisation. The lattice Theorem 3(a),
 "at least girth(J) cars", is the case s_jam = cell length.
 
+*Prior art.* The discrete principle is the deadlock criterion for closed queueing networks
+with blocking [KA]: such a network is deadlock-free if and only if its population is below the
+total capacity of every cycle. R1 is the continuous-headway form for one loop, so it is an
+application, not a new principle. The kept-clear correction R1′ is specific to junction boxes.
+
 | loop | length | at least |
 |---|---|---|
 | a 2×2 crossing box (four 15 m sides) | ≈ 60 m | 8 vehicles |
@@ -213,7 +218,9 @@ inequality becomes an equality. The sample-path Little's law N̄ = Φ·T̄ [Stid
 the travel-time bound. ∎
 
 This is a triangular upper envelope for the macroscopic fundamental diagram [GD] that needs
-only v_f, mean trip length and cut capacity. *Lattice check:* the exact finite-window
+only v_f, mean trip length and cut capacity. It is coarser than the cut-based variational
+bounds of [DG], which use the full signal and link structure. The trip-completion form Φ(N̄) is
+Daganzo's network exit function [D07]. *Lattice check:* the exact finite-window
 inequality holds with no tolerance on three presets (`realflow.test.js`). *Data:* accumulation
 and trip lengths from GPS traces or loop detectors [UTD19].
 
@@ -296,9 +303,15 @@ What is open:
   drone data: the pNEUMA large-scale field experiment. *Transp. Res. C* 111 (2020) 50–71.
 - [GD] N. Geroliminis, C. F. Daganzo. Existence of urban-scale macroscopic fundamental diagrams:
   some experimental findings. *Transp. Res. B* 42 (2008) 759–770.
+- [D07] C. F. Daganzo. Urban gridlock: macroscopic modeling and mitigation approaches.
+  *Transp. Res. B* 41 (2007) 49–62. https://doi.org/10.1016/j.trb.2006.03.001
+- [DG] C. F. Daganzo, N. Geroliminis. An analytical approximation for the macroscopic fundamental
+  diagram of urban traffic. *Transp. Res. B* 42 (2008) 771–781.
 - [HCM] Transportation Research Board. *Highway Capacity Manual*, 7th ed. (2022).
 - [Holt] R. C. Holt. Some deadlock properties of computer systems. *ACM Comput. Surv.* 4 (1972)
   179–196.
+- [KA] S. Kundu, I. F. Akyildiz. Deadlock free buffer allocation in closed queueing networks.
+  *Queueing Systems* 4 (1989). https://doi.org/10.1007/BF01150855
 - [Stidham] S. Stidham. A last word on L = λW. *Oper. Res.* 22 (1974) 417–421.
 - [SUMO] P. A. Lopez et al. Microscopic traffic simulation using SUMO. *Proc. IEEE ITSC* (2018)
   2575–2582.
