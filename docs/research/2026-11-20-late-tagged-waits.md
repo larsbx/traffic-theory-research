@@ -143,6 +143,10 @@ one entire interval with no move.
 
 ## A conditional estimate after the cutoff
 
+*Related 1D result.* Exact first-passage laws for stopping times are known for rule 184
+([Hertzberg Rabinovich–Biham–Katzav, arXiv:2605.19023](https://arxiv.org/abs/2605.19023)).
+No two-dimensional analogue was found, and the estimate below is what one would have to supply.
+
 Write \(G_T=R^c\cap A_T^c\), with \(\Pr_p(G_T\mid O)>0\). At round \(T\)
 start counting moves of the original tag. Let \(S_j\) be the first
 boundary by which \(jL\) actual moves have occurred since \(T\), or

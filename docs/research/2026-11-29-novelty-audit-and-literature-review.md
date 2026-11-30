@@ -231,7 +231,18 @@ Consequences:
 
 ---
 
-## 4. Summary
+## 4. Actions taken
+
+| §3 item | change |
+|---|---|
+| 3.1 Shi conflict | `theorems.md` §5 records Shi's bounds, the conflict, and the square-lattice parts of Lemma R. §2 adds the G1 prior-art paragraph. `tests/test_literature_checks.py::test_free_flow_reaches_density_two_thirds` checks density 2/3 for L = 3, 6, 9, 12. |
+| 3.2 AB Prop 8 | The [AB] row in `theorems.md` §0 now describes Prop 8 and the gap. The probability note has a comparison after Theorem 6a, and AB is in its reference list. The tests check deterministic 3×3 witnesses, one per rule, that violate the time-0 condition and are stuck within two rounds. They also check that the conserved profiles are the transposes. |
+| 3.3 citations | Kundu–Akyildiz: `theorems.md` §2, the paper (after Thm 3 and Thm 7, ref [24]), and the R1 prior-art paragraph. Daganzo 2007 and Daganzo–Geroliminis 2008: paper (Thm 11 remark, ref [25]) and R5. BGI: thin-torus §5. HBK-1D: the protected-queue §5 and late-tagged-waits notes. Tadaki–Kikuchi, Olmos–Muñoz and Shi's p_c fit: `theorems.md` §7. The paper PDF is rebuilt. |
+
+Not done: no novelty claim was added anywhere, consistent with the repository's convention.
+The verdicts in §2 stay advisory.
+
+## 5. Summary
 
 The strongest candidates, if the repository ever asserts novelty, in order:
 
