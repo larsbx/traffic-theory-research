@@ -138,6 +138,37 @@ connections to tiling and dynamical-systems theory.
   exact population normalization. The actual exporter is proved to refine
   the CLASSIC board and tagged traces; independent finite recurrence checks
   cover empty boards, partial fixation, and unequal-population mixtures.
+- [Traffic nets](docs/research/2026-11-24-traffic-nets.md) (2026-11-24): one executable Lean
+  object, with routes, entry gates and a merge order, of which BML and the signal/roundabout
+  grids are instances. Lean proves for every net that a state is stuck iff no tick of one gate
+  period changes it, and that a stuck state contains a blocker cycle no longer than its car
+  count. The BML instance is proved equal to the existing kernel, the mixed-grid gridlock lemma
+  follows for every roundabout set, and the Python kernel is replayed against the Lean step.
+  The least gridlock of the mixed torus, min((1+ℓ)W + min r_y, (1+ℓ)H + min c_x), is proved
+  in Lean with its attainment, and so is MX-G in full: gridlocks exist at exactly the counts from
+  the cheapest street to all (1+2ℓ)WH + 2|R| cells. Free flow is formalized for every net: a
+  free state runs on solo timetables, freeness is hereditary and pairwise, and a finite
+  recurrence certifies it, which is what the Python checks now test. Also in Lean: car
+  conservation, both placement extremes of MX-E with their constructions, the roundabout
+  capacity RB-C (exactly WH), its static free-flow criterion RB-R, the pulse RB-P, and the
+  attainment half of the species frontier RB-F.
+- [A grid with a variable share of roundabouts](docs/research/2026-11-24-mixed-roundabout-grid.md)
+  (2026-11-24): any set R of intersections are roundabouts and the rest keep the BML signal.
+  An n-car gridlock exists iff min(W + min_y r_y, H + min_x c_x) ≤ n ≤ WH + 2|R|, with r_y and
+  c_x the roundabouts per row and column: the least gridlock is the straight street with the
+  fewest roundabouts. With k roundabouts it ranges from min(W,H) to min(W + ⌊k/H⌋, H + ⌊k/W⌋),
+  and a random placement of share ρ gives (1+ρ)L asymptotically. A junction time budget bounds
+  free flow. Exhaustive enumeration shows free-flow capacity is not monotone in R, and a
+  Monte Carlo sweep shows mixed grids jamming earliest. A variant with a private link cell on
+  every street segment is compared throughout: it raises every threshold and keeps the dip.
+  The proofs are prose; none is in Lean.
+- [Roundabout BML](docs/research/2026-11-24-roundabout-bml.md) (2026-11-24): BML with every
+  intersection replaced by a yield-controlled roundabout and no signal phases. A free-flowing
+  configuration with n_E east and n_N north cars exists iff ⌈n_E/m⌉ + ⌈n_N/m⌉ ≤ g, where
+  g = gcd(W,H) and m = WH/g. The capacity is one car per roundabout on every torus, and mixed
+  free flow needs g ≥ 2, against (WH/g)·⌊2g/3⌋ and g ≥ 3 for BML. Gridlock with n cars exists
+  iff 2·min(W,H) ≤ n ≤ 3WH. The proofs are prose; dynamics-only enumerations check them on
+  small tori, and nothing is formalized in Lean.
 - [Theorems for real traffic flow](docs/research/2026-11-24-real-traffic-theorems.md) (2026-11-24):
   five results under physical, measurable assumptions (jam spacing, saturation flow, signal green
   fractions, a speed limit). They cover a jam-density bound on gridlock size, permanent gridlock
@@ -201,6 +232,10 @@ connections to tiling and dynamical-systems theory.
   and exact bounds on q; certificates that q is
   not monotone for every W ≥ 24 (`scripts/thin_certificates.py`, `data/thin-nonmonotone.json`).
 - `bml/montecarlo.py` — empirical jam curves (not a proof).
+- `bml/mixed.py` — signals and roundabouts on one grid: the tick kernel, the least-gridlock
+  formula with its blocker-graph check, extremal and random placements, and the junction budget.
+- `bml/roundabout.py` — the roundabout variant: synchronous yield kernel, static free-flow
+  criterion, capacity and gridlock constructions, and enumeration of every free configuration.
 
 ```sh
 python -m pip install -r requirements-dev.txt
@@ -213,6 +248,8 @@ python scripts/check_capacity.py --report .artifacts/capacity-replay.json
 python scripts/check_guarded_queue.py --report .artifacts/guarded-queue-replay.json
 python scripts/check_barriers.py --report .artifacts/barriers-replay.json
 python scripts/check_path_core.py --report .artifacts/path-core-replay.json
+python scripts/check_roundabout.py --report .artifacts/roundabout-replay.json
+python scripts/check_mixed.py --report .artifacts/mixed-replay.json
 python -m bml.analysis 16    # regenerate data/exhaustive.json
 ```
 

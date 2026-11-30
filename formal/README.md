@@ -82,6 +82,40 @@ scope are in [traffic-layer.md](traffic-layer.md). Run
 [TRAIN.md](TRAIN.md). A successful receipt from one suite does not certify the
 other suites.
 
+## Traffic-net layer
+
+`BML/Net.lean` defines one executable object, a net with routes, entry gates and a merge order,
+of which BML and the signal/roundabout grids are instances. It proves for every net that a
+state is stuck iff no tick of one gate period changes it (`stuck_iff`), and that a stuck state
+contains a closed blocker walk no longer than its number of occupied cells
+(`stuck_blocker_cycle`). `BML/NetInstances.lean` proves that the ticks of the BML instance are
+exactly the two half-steps of `BML.halfStep` (`bml_even`, `bml_odd`, `bml_round`) and derives
+the mixed-grid gridlock lemma `mixed_stuck_iff` for every roundabout set, with and without link
+cells. `NetAudit.lean` checks these declarations and their axioms. The `net_export` target and
+`scripts/check_net.py` compare the Lean step with `bml.mixed.step` on 26,650 ticks; this is a
+finite replay, not a refinement proof. `BML/NetGridlock.lean` proves the least gridlock of the
+mixed torus: a stuck state with a car has at least as many cars as some straight street has
+cells (`stuck_carCount_ge_street`), and filling one street is a stuck state with exactly that
+many (`row_gridlock`, `col_gridlock`). `BML/NetFree.lean` proves for every net that a free
+state runs on its cars' solo timetables (`free_run_iff`), that freeness is hereditary
+(`Free.sub`) and that it is a pairwise property (`free_iff_pairs`), and that an undelayed run
+which recurs with a gate-aligned period is free (`free_of_recurrence`); the Python `is_free`
+checks test exactly this certificate. `BML/NetCount.lean` proves conservation of each class on
+route-closed nets. `BML/NetMixed.lean` proves MX-G exactly (`gridlock_count_iff`: an n-car
+gridlock exists iff some street has at most n cells and the grid has at least n).
+`BML/NetPlacement.lean` proves MX-E, both extremes with their constructions, and
+`BML/NetRoundabout.lean` proves RB-C (the roundabout torus has free-flow capacity exactly
+w·h). `BML/NetRBR.lean` proves the static criterion RB-R (`rbr`), `BML/NetPulse.lean` and
+`BML/NetRBF.lean` prove RB-P (`pulse`, `unison`), the coprime case of RB-F and its attainment
+at every point of the frontier (`frontier_attained`). The two-species upper bound of RB-F, the
+junction budget MX-F and the random-placement law MX-P remain prose. See the
+[traffic-net note](../docs/research/2026-11-24-traffic-nets.md).
+
+```sh
+cd formal/lean && lake build net_export && lake env lean NetAudit.lean
+python scripts/check_net.py --report .artifacts/net-replay.json
+```
+
 ## BML finite-torus coverage register
 
 | Claim | Current evidence | Remaining obligation |
