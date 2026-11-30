@@ -52,11 +52,13 @@ loop. This continuous form does not depend on any discretisation. The lattice Th
 | round a Manhattan block (80 m × 274 m) | ≈ 708 m | 95 vehicles |
 | Midtown preset, shortest loop of J, city code | 140 cells × 7.5 m = 1,050 m | 140 vehicles |
 
-**Corollary R1′ (kept-clear junctions).** The same sum gives a more general bound. If
-vehicle i is held at a headway of at most s_jam + e_i, then n ≥ (L(C) − Σ e_i)/s_jam. Where
-junction boxes are kept clear, a vehicle waiting at a stop line is held across the box, so
-e_i ≥ b_i, the box length. The bound then becomes n ≳ (L(C) − B)/s_jam, where B is the total
-box length on the loop. SUMO shows the correction is needed (see [the SUMO test](#test-in-sumo)).
+**Correction: R1H (heterogeneous holding distances).** If the consecutive committed
+front-to-front arcs partition a closed loop, and each is bounded by s_i + a_i,
+then L(C) ≤ Σ(s_i + a_i). If s_i ≤ S, S > 0, and Σ a_i ≤ A independently,
+then n ≥ max(0, ceil((L(C) − A)/S)). The box-only formula requires Σ a_i ≤ B,
+not a_i ≥ b_i. Kept-clear geometry alone does not establish that inequality.
+The historical R1′ calculation below is a nominal diagnostic, not a physical theorem test.
+See [the correction and measurement contract](2026-11-29-r1h.md).
 
 *Data to test it:* stopped-queue lengths in gridlock events, from drone or CCTV trajectories
 such as pNEUMA [BG], against loop lengths from OpenStreetMap.
