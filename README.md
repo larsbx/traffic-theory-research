@@ -5,6 +5,11 @@ connections to tiling and dynamical-systems theory.
 
 ## Research notes
 
+- [Configurations modulo torus translation](docs/research/2026-11-30-translation-orbit-counts.md)
+  (2026-11-30): exact orbit counts per class and species count under ℤ_W×ℤ_H, computed
+  directly and by Burnside's lemma, with agreement checked under both rules for W·H ≤ 12.
+  Observed: the minimal jam is unique up to translation for W ≠ H (two orbits on squares),
+  and transposition with species swap is not a symmetry (3×4 vs 4×3 jam counts differ).
 - [Proposal: verified bounded waiting for grid robot fleets](docs/research/2026-11-30-proposal-verified-bounded-wait-fleets.md)
   (2026-11-30): scopes the direction the novelty audit ranks highest for practical impact.
   Target Theorem W bounds every robot's wait under cycle-capacity admission and protected
