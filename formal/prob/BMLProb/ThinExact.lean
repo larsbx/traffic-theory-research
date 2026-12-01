@@ -34,7 +34,7 @@ def IsPlug (col : Fin h → Cell) : Prop := ∀ y, col y = .north
 instance : DecidablePred (IsPlug (h := h)) := fun col =>
   inferInstanceAs (Decidable (∀ y, col y = .north))
 
-private theorem ite_iff {P Q : Prop} {dP : Decidable P} {dQ : Decidable Q} (h : P ↔ Q) (a b : ℚ) :
+theorem ite_iff {P Q : Prop} {dP : Decidable P} {dQ : Decidable Q} (h : P ↔ Q) (a b : ℚ) :
     @ite ℚ P dP a b = @ite ℚ Q dQ a b := by
   by_cases hp : P
   · have hq := h.mp hp
@@ -57,23 +57,28 @@ theorem eastOf_eq_add {n : Nat} (x : Fin (n+1)) (i : Nat) :
     eastOf (Nat.succ_pos n) x i = x + (i : Fin (n+1)) :=
   Fin.ext (by rw [iterate_cyclicNext_val, Fin.val_add, Fin.val_natCast, Nat.add_mod_mod])
 
+/-- A gap of the torus is a gap of its column word. -/
+theorem isGapAfter_iff_isGapC {n : Nat} (s : Config (Position (n+1) h)) (x : Fin (n+1)) (g : Nat) :
+    IsGapAfter (Nat.succ_pos n) s x g ↔ IsGapC IsPlug (column s) x g := by
+  simp only [IsGapAfter, IsGapC, eastOf_eq_add]
+  rfl
+
+/-- The gap word of the column word, read with `eastOf`. -/
+theorem wordC_column {n : Nat} (s : Config (Position (n+1) h)) (x : Fin (n+1)) (g : Nat) :
+    wordC (column s) x g = List.ofFn fun i : Fin g => column s (eastOf (Nat.succ_pos n) x (i.val + 1)) := by
+  simp only [wordC, eastOf_eq_add]
+
 /-- B10.8, read column by column: a configuration has a full north column and
 eventually jams iff its column word has a plug and every gap good. -/
 theorem plug_and_jam_iff_cyc {n : Nat} (s : Config (Position (n+1) h)) :
     ((∃ x, FullNorthColumn s x) ∧
       EventuallyJammed (eastDirection (n+1) h (Nat.succ_pos n)) (northDirection (n+1) h hh) s) ↔
     Cyc IsPlug (GoodGap hh) (column s) := by
-  have hgap : ∀ x g, IsGapAfter (Nat.succ_pos n) s x g ↔ IsGapC IsPlug (column s) x g := by
-    intro x g
-    simp only [IsGapAfter, IsGapC, eastOf_eq_add]
-    rfl
+  have hgap := isGapAfter_iff_isGapC s
   have hword : ∀ x g, GapJams hh g (gapWord (Nat.succ_pos n) s x g) ↔
-      GoodGap hh (wordC (column s) x g) := by
-    intro x g
-    rw [wordC, goodGap_ofFn]
-    refine Iff.of_eq (congrArg _ (funext fun i => funext fun y => ?_))
-    show s (eastOf _ x (i.val + 1), y) = s (x + ((i.val + 1 : ℕ) : Fin (n+1)), y)
-    rw [eastOf_eq_add]
+      GoodGap hh (wordC (column s) x g) := fun x g => by
+    rw [wordC_column, goodGap_ofFn]
+    rfl
   constructor
   · rintro ⟨hplug, hj⟩
     refine ⟨hplug, fun x g hx => ?_⟩

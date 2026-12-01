@@ -6,3 +6,4 @@ import BMLProb.Chernoff
 import BMLProb.Renewal
 import BMLProb.ThinExact
 import BMLProb.TheoremP
+import BMLProb.GapRenewal
