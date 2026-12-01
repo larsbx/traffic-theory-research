@@ -191,7 +191,7 @@ Cells are rescaled to mean area 1. Each column is defined as follows:
 | kisrhombille [4.6.12] | 30-60-90 triangle | 3 | 1/2 | 1/2 | 1.244 |
 | prismatic pentagonal [3.3.3.4.4] | "house" pentagon | 5 | **2/3** | 3/4 | 1.168 |
 | Cairo pentagonal [3.3.4.3.4] | Cairo pentagon | 5 | [0.639, 2/3] | 2/3 | 1.125 |
-| floret pentagonal [3.3.3.3.6] | floret pentagon | 5 | [0.625, 0.647] | 2/3 | 1.126 |
+| floret pentagonal [3.3.3.3.6] | floret pentagon | 5 | [0.633, 0.647] | 2/3 | 1.126 |
 
 **Mixed cells** (the 8 Archimedean tilings that are not regular). The storage share is by area:
 
@@ -236,8 +236,11 @@ Cells are rescaled to mean area 1. Each column is defined as follows:
 ## 7. Next steps
 
 - **Close the three equal-cell gaps** (kites, Cairo, florets). Options:
-  - cuts on larger clusters;
-  - wider strip searches.
+  - cuts on larger clusters (the upper ends);
+  - wider strip searches (the lower ends). `--deep` tries every strip torus up to 8×8 periods
+    and 200 cells, 60 s each. It raised the florets from 0.625 to 0.633 (a 5×2 torus) and left
+    the Cairo pentagon at 0.639. The lower ends look stuck below W6, which suggests the LP, not
+    the layouts, is loose.
 - **Is 2/3 the ceiling for every tiling by congruent cells?** It holds for all 11 tested
   (Theorem W6 by computation, one LP each). A general proof would need to bound the charge of any
   planar cell graph whose vertices all have degree at least 3.
