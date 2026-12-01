@@ -80,7 +80,7 @@ def max_storage(f: Floor, root: int | None = None, seconds: float = 60.0, worker
             "share_bound": float(solver.BestObjectiveBound()) / total_weight}
 
 
-def lp_bound(g, n: int = 4) -> float:
+def lp_bound(g, depth: int = 2, n: int = 8) -> float:
     """Theorem W6: an upper bound on the storage area share of accessible layouts on large patches
     of the periodic graph ``g`` (needs ``ortools``), as the optimum of a linear program in orbit
     frequencies. Take a breadth-first aisle tree; per period, let y_j be the share of cells of
@@ -95,32 +95,60 @@ def lp_bound(g, n: int = 4) -> float:
         Σ_j a_j (1 − y_j) ≤ Σ_e x_e κ_e                      (the W5 charge)
 
     with κ_{i→j} = a(N(j) ∖ N[i]) − a_j: every cell lies in N[root] or in N(v) ∖ N[parent v] for
-    some aisle v, and the aisle cells themselves are subtracted."""
+    some aisle v, and the aisle cells themselves are subtracted.
+
+    With ``depth=d`` the charge runs over directed tree paths of d edges ending at j instead
+    (variables z on path orbits; a path's share is at most its prefix's and the shares of its
+    one-step extensions sum to its own), and κ = a(N(j) ∖ ⋃ N[ancestors on the path]) − a_j: a
+    cell touching an ancestor above j's parent is never charged to j, since a storage cell goes
+    to the first aisle cell it touches, and an aisle child of j touching that ancestor would sit
+    higher in the tree. Depth 2 closes the prismatic pentagon at 2/3; depth 3 adds nothing on
+    these tilings."""
     from ortools.linear_solver import pywraplp
 
-    f = g.torus(n)
+    f, k = g.torus(n), g.k
+    cell = lambda j, o: ((o[0] % n) * n + o[1] % n) * k + j
+    neg = lambda o: (-o[0], -o[1])
+    reach = lambda j, *others: round(float(
+        sum(f.area[w] for w in f.nbr_sets[j].difference(*(f.nbr_sets[c] | {c} for c in others)))
+        - f.area[j % k]), 9)
     s = pywraplp.Solver.CreateSolver("GLOP")
-    y = [s.NumVar(0, 1, f"y{j}") for j in range(g.k)]
+    y = [s.NumVar(0, 1, f"y{j}") for j in range(k)]
     x = {e: s.NumVar(0, 1, str(e)) for e in g.edges}
-
-    def kappa(i, j, o):
-        c = f.links[j]                                   # the j-cell in lattice cell 0
-        u = next(d for d, step in c if d % g.k == i and step == (-o[0], -o[1]))
-        return round(float(sum(f.area[w] for w in f.nbr_sets[j] - f.nbr_sets[u] - {u}) - f.area[j]), 9)
-
-    for j in range(g.k):
+    for j in range(k):
         s.Add(sum(x[e] for e in g.edges if e[1] == j) == y[j])
         s.Add(1 - y[j] <= sum(y[i] for i, jj, _ in g.edges if jj == j))
-    for e in g.edges:
-        i, j, o = e
-        s.Add(x[e] + x[j, i, (-o[0], -o[1])] <= y[i])
+    for i, j, o in g.edges:
+        s.Add(x[i, j, o] + x[j, i, neg(o)] <= y[i])
     for cyc in g.cycles:          # a forest uses at most |C ∩ A| − 1 edges of a cycle C of cells
         used = sum(x[c, d, (od[0] - oc[0], od[1] - oc[1])] + x[d, c, (oc[0] - od[0], oc[1] - od[1])]
                    for (c, oc), (d, od) in zip(cyc, cyc[1:] + cyc[:1]))
         for c0, _ in cyc:
             s.Add(used <= sum(y[c] for c, _ in cyc) - y[c0])
+    # z[path] for directed tree paths (edge orbits e1, …, e_d ending at a cell in lattice cell 0):
+    # the share of such paths; level 1 is x. A path's charge excludes N[·] of all its ancestors.
+    def cells(path):                     # torus cells along the path, last one in lattice cell 0
+        off, out = (0, 0), [path[-1][1]]
+        for i, j, o in reversed(path):
+            off = (off[0] - o[0], off[1] - o[1])
+            out.append(cell(i, off))
+        return out                        # [v, parent, grandparent, …]
+
+    z = {(e,): x[e] for e in g.edges}
+    for level in range(2, depth + 1):
+        deeper = {}
+        for path in z:
+            for h, i, p in g.edges:
+                if i == path[0][0] and len(set(cells(((h, i, p),) + path))) == level + 1:
+                    v = s.NumVar(0, 1, f"z{level}_{len(deeper)}")
+                    s.Add(v <= z[((h, i, p),) + path[:-1]] if level > 2 else v <= x[h, i, p])
+                    deeper[((h, i, p),) + path] = v
+        for path, v in z.items():
+            s.Add(sum(w for q, w in deeper.items() if q[1:] == path) == v)
+        z = deeper
+    charge = sum(v * reach(*cells(path)) for path, v in z.items())
     a = [float(v) for v in g.area]
-    s.Add(sum(a[j] * (1 - y[j]) for j in range(g.k)) <= sum(x[e] * kappa(*e) for e in g.edges))
-    s.Maximize(sum(a[j] * (1 - y[j]) for j in range(g.k)))
+    s.Add(sum(a[j] * (1 - y[j]) for j in range(k)) <= charge)
+    s.Maximize(sum(a[j] * (1 - y[j]) for j in range(k)))
     assert s.Solve() == pywraplp.Solver.OPTIMAL
     return s.Objective().Value() / sum(a)

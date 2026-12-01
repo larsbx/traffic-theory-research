@@ -13,7 +13,7 @@ As in the first note, a layout is **accessible** if its aisle cells are connecte
 storage cell touches an aisle cell. Two cells touch if they share an edge.
 
 Status:
-- **Proved:** W5 and W6 are theorems (prose proofs below). The strip lemma gives the lower bounds
+- **Proved:** W5 and W6 are theorems (prose proofs below); each W6 value is one LP solved by GLOP. The strip lemma gives the lower bounds
   rigorously, but each is witnessed by a CP-SAT certificate that `tests/test_tilings.py` re-checks
   exactly.
 - **Computation:** the detours are numerical (validated against W2's closed forms).
@@ -118,13 +118,31 @@ then an exact inequality between counts. Instances that cross the floor's bounda
 counts by O(perimeter). Restricting a cell's neighbours to the floor only shrinks the sets that
 define κ. Divide by P. ∎
 
+**Two-step refinement (the default, `depth=2`).** A cell that touches v's grandparent h is never
+charged to v:
+- a storage cell is charged to the first aisle cell that touches it, and h comes before v;
+- an aisle child of v that touched h would sit at the depth of v's parent.
+
+So the charge can run over directed two-step paths h → u → v, with
+κ_{h→u→v} = a(N(v) ∖ N[u] ∖ N[h]) − a_v. Add variables z on two-step path orbits, with these
+marginals:
+- Σ_h z_{h→u→v} = x_{u→v};
+- z_{h→u→v} ≤ x_{h→u}.
+
+The charge becomes Σ z κ. The root's children have no grandparent, but there are at most deg(r)
+of them. The same argument excludes every ancestor on a longer path (`depth=3` and beyond),
+but on these tilings three steps give the same values as two.
+
 `lp_bound` solves the program with GLOP. Two of its values agree with hand counts:
 - **triakis triangular:** 1/3. The charge-1 edges form a perfect matching, so the parent of a
-  charge-1 cell has charge 0, and the average charge is at most 1/2;
-- **prismatic pentagonal:** 5/7. The charge-3 edges form a perfect
-  matching, so at best the tree alternates charges 3 and 2.
+  charge-1 cell has charge 0, and the average charge is at most 1/2.
+- **prismatic pentagonal:** 2/3. The one-step program gives 5/7. Its charge-3 edges form a
+  perfect matching, so the best tree alternates charges 3 and 2, as a snake through a two-row
+  band of squares. That snake's charge sets contain its grandparents, which the two-step charge
+  removes, leaving 2/3.
 
-The kite and floret floors both come out at 11/17 (GLOP reports 0.6470588…).
+The kite and floret floors both come out at 11/17 (GLOP reports 0.6470588…), with one step or
+two.
 
 ## 4. Lemma: strip layouts give lower bounds in the plane
 
@@ -171,7 +189,7 @@ Cells are rescaled to mean area 1. Each column is defined as follows:
 | tetrakis square [4.8.8] | right isosceles triangle | 3 | 1/2 | 1/2 | 1.273 |
 | triakis triangular [3.12.12] | obtuse isosceles triangle | 3 | 1/3 | 1/2 | 1.160 |
 | kisrhombille [4.6.12] | 30-60-90 triangle | 3 | 1/2 | 1/2 | 1.244 |
-| prismatic pentagonal [3.3.3.4.4] | "house" pentagon | 5 | [2/3, 5/7] | 3/4 | 1.168 |
+| prismatic pentagonal [3.3.3.4.4] | "house" pentagon | 5 | **2/3** | 3/4 | 1.168 |
 | Cairo pentagonal [3.3.4.3.4] | Cairo pentagon | 5 | [0.639, 2/3] | 2/3 | 1.125 |
 | floret pentagonal [3.3.3.3.6] | floret pentagon | 5 | [0.625, 0.647] | 2/3 | 1.126 |
 
@@ -179,10 +197,10 @@ Cells are rescaled to mean area 1. Each column is defined as follows:
 
 | floor | cells | storage | W5 | detour |
 |---|---|---|---|---|
-| 4.6.12 | dodecagons, hexagons, squares | **[0.696, 0.840]** | 0.911 | **1.029** |
-| 4.8.8 | octagons, squares | [2/3, 0.747] | 0.793 | **1.055** |
-| 3.4.6.4 | hexagons, squares, triangles | [0.611, 0.814] | 0.822 | 1.117 |
-| 3.12.12 | dodecagons, triangles | [0.536, 0.745] | 0.762 | 1.113 |
+| 4.6.12 | dodecagons, hexagons, squares | **[0.696, 0.831]** | 0.911 | **1.029** |
+| 4.8.8 | octagons, squares | [2/3, 0.739] | 0.793 | **1.055** |
+| 3.4.6.4 | hexagons, squares, triangles | [0.611, 0.715] | 0.822 | 1.117 |
+| 3.12.12 | dodecagons, triangles | [0.536, 0.683] | 0.762 | 1.113 |
 | 3.3.3.3.6 | hexagons, triangles | [0.571, 0.815] | 0.857 | 1.146 |
 | 3.3.4.3.4 | squares, triangles | [0.558, 0.690] | 0.784 | 1.197 |
 | 3.3.3.4.4 | squares, triangles | [0.564, 0.698] | 0.698 | 1.226 |
@@ -190,18 +208,19 @@ Cells are rescaled to mean area 1. Each column is defined as follows:
 
 ## 6. What this says
 
-- **Equal cells: no floor tested beats 2/3 with a proof, and the hexagon is the best compromise.**
-  - The square, the hexagon and every Laves tiling except the prismatic pentagons are proved to
-    store at most 2/3.
-  - Four are proved worse:
+- **Equal cells: none of the 11 floors stores more than 2/3, and the hexagon is the best
+  compromise.**
+  - The square, the hexagon and the prismatic ("house") pentagon store exactly 2/3. All but one
+    of the others are proved worse:
     - the kites and florets, at most 11/17 ≈ 0.647;
     - the triakis triangles, exactly 1/3;
     - the triangle-celled floors, 1/2.
-  - The prismatic pentagon ("house") floor is the one open case: somewhere between 2/3 and 5/7.
-  - On travel, the hexagon (and the rhombille, whose cell graph has the same metric) has the
-    shortest detour of any equal-cell floor. So for a stack grid, where every cell is one bin and
-    bins are congruent, the hexagonal grid is the best floor found. It stores as much as any
-    floor proved, and it travels the shortest.
+  - The Cairo pentagon is the exception: it is open, between 0.639 and 2/3.
+  - On travel, the hexagon has the shortest detour of any equal-cell floor (1.103). The rhombille
+    ties it numerically but stores only 1/2.
+  - So for a stack grid, where every cell is one bin and bins are congruent, the hexagonal grid is
+    the best floor found. Among these 11 floors, it stores the maximum, 2/3, and travels the
+    shortest.
 - **Mixed cells beat both measures, if cells may differ in size.**
   - 4.6.12 stores at least 0.696 of the area:
     - every dodecagon is storage;
@@ -216,10 +235,12 @@ Cells are rescaled to mean area 1. Each column is defined as follows:
 
 ## 7. Next steps
 
-- **Close the four equal-cell gaps.** Options:
-  - stronger cuts in W6, such as cycles around pairs of vertices;
-  - wider strip searches;
-  - for the prismatic pentagon, a construction above 2/3 or a proof of 2/3.
+- **Close the three equal-cell gaps** (kites, Cairo, florets). Options:
+  - cuts on larger clusters;
+  - wider strip searches.
+- **Is 2/3 the ceiling for every tiling by congruent cells?** It holds for all 11 tested
+  (Theorem W6 by computation, one LP each). A general proof would need to bound the charge of any
+  planar cell graph whose vertices all have degree at least 3.
 - **The 15 pentagon families** have free parameters. W5 and W6 depend only on the cell graph and
   the areas, so a family with one cell graph shares one interval for every parameter value.
 - **Gridlock and throughput.** Measure W3 quantities on each floor: the directed girth of

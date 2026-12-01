@@ -98,7 +98,14 @@ def test_w6_is_exact_on_the_regular_tilings(name, share):
     assert lp_bound(TILINGS[name].tiles()) == pytest.approx(share, abs=1e-6)
 
 
-def test_w6_settles_the_triakis_triangular_tiling_at_one_third():
+@pytest.mark.parametrize("name, share", [("3.12.12", 1 / 3), ("3.3.3.4.4", 2 / 3)])
+def test_w6_settles_triakis_triangles_and_house_pentagons(name, share):
     pytest.importorskip("ortools")
     from warehouse.optimize import lp_bound
-    assert lp_bound(TILINGS["3.12.12"].dual()) == pytest.approx(1 / 3, abs=1e-6)
+    assert lp_bound(TILINGS[name].dual()) == pytest.approx(share, abs=1e-6)
+
+
+def test_the_two_step_charge_is_what_closes_the_house_pentagon():
+    pytest.importorskip("ortools")
+    from warehouse.optimize import lp_bound
+    assert lp_bound(TILINGS["3.3.3.4.4"].dual(), depth=1) == pytest.approx(5 / 7, abs=1e-6)

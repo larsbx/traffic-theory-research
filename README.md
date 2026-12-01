@@ -149,8 +149,8 @@ connections to tiling and dynamical-systems theory.
 - [Warehouse floors on the Archimedean and Laves tilings](docs/research/2026-12-01-warehouse-tilings.md)
   (2026-12-01): 19 floors scored for storage and travel. W5 extends W1's charge bound to any cells
   and W6 sharpens it to a linear program; strip layouts on tori give rigorous lower bounds. Among
-  congruent cells nothing is proved to beat 2/3 (the prismatic pentagon is open in [2/3, 5/7]), and
-  hexagons also travel shortest; with mixed cells 4.6.12 stores ≥ 0.696 with detour 1.03.
+  congruent cells none of the 11 floors stores more than 2/3 (square, hexagon and "house" pentagon
+  attain it), and hexagons travel shortest; with mixed cells 4.6.12 stores ≥ 0.696, detour 1.03.
 - [Traffic nets](docs/research/2026-11-24-traffic-nets.md) (2026-11-24): one executable Lean
   object, with routes, entry gates and a merge order, of which BML and the signal/roundabout
   grids are instances. Lean proves for every net that a state is stuck iff no tick of one gate

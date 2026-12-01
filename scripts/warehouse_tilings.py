@@ -108,12 +108,13 @@ def main(argv: list[str]) -> None:
     """No arguments: the full sweep. ``--deep NAME...``: a wider strip search (along 1–8, across
     1–8, up to 200 cells, 60 s each) for the named rows of the existing data file."""
     if argv[:1] == ["--deep"]:
-        rows = json.loads(OUT.read_text())
-        for r in rows:
-            if r["tiling"] in argv[1:]:
-                print(r["tiling"], flush=True)
-                r["lower"] = strips(jobs()[r["tiling"]][1], range(1, 9), 8, 200, 60, r["lower"])
-                OUT.write_text(json.dumps(rows, indent=1) + "\n")
+        for name in argv[1:]:
+            print(name, flush=True)
+            r = next(r for r in json.loads(OUT.read_text()) if r["tiling"] == name)
+            lower = strips(jobs()[name][1], range(1, 9), 8, 200, 60, r["lower"])
+            rows = json.loads(OUT.read_text())             # re-read: merge only this row
+            next(r for r in rows if r["tiling"] == name)["lower"] = lower
+            OUT.write_text(json.dumps(rows, indent=1) + "\n")
         return
     rows = []
     for name, (kind, g) in jobs().items():
