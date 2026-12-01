@@ -154,3 +154,12 @@ def bottleneck_lanes(f: Floor, aisle: np.ndarray) -> int:
                     if f.coords(d)[1] == y + 1 and grid[y, x] and aisle[d])
         best = min(best, edges, int(grid[y].sum()), int(grid[y + 1].sum()))
     return best
+
+
+def charge_bound(f, area: np.ndarray | None = None) -> float:
+    """Theorem W5 (W1 for any cells): every accessible layout has storage area share at most
+    1 − min a(v) / a(N(v) ∖ N[u]) over adjacent cells u, v, up to the root's O(1) term. With unit
+    areas this is k/(k + 1), k = max deg(v) − 2 − |N(u) ∩ N(v)|."""
+    a = np.ones(f.n) if area is None else np.asarray(area)
+    reach = ((v, f.nbr_sets[v] - f.nbr_sets[u] - {u}) for u in range(f.n) for v in f.nbrs[u])
+    return 1 - min(a[v] / sum(a[w] for w in q) for v, q in reach if q)

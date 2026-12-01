@@ -201,6 +201,10 @@ racks, and congestion. Each of these moves the crossover, and each can be added.
 
 ## 7. Next steps
 
+- **Other tilings:** done in the
+  [follow-up note on the Archimedean and Laves tilings](2026-12-01-warehouse-tilings.md), which
+  extends W1 to any cells (W5) and sharpens it with a linear program (W6).
+
 - **Lean:** W1 as a graph theorem (breadth-first tree charging), and W3 as an instance of the
   traffic net once robots may follow individual routes. The current net requires that routes of
   one class never merge.

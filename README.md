@@ -146,6 +146,11 @@ connections to tiling and dynamical-systems theory.
   single-lane aisles, the least gridlock is the shortest one-way loop, and throughput across a cut
   is at most half its lanes. A model locates when stacking beats aisles:
   τ(H − 1)√H < 4(c_A/√f − c_S)√N. Prose proofs with exhaustive and CP-SAT checks; nothing in Lean.
+- [Warehouse floors on the Archimedean and Laves tilings](docs/research/2026-12-01-warehouse-tilings.md)
+  (2026-12-01): 19 floors scored for storage and travel. W5 extends W1's charge bound to any cells
+  and W6 sharpens it to a linear program; strip layouts on tori give rigorous lower bounds. Among
+  congruent cells nothing is proved to beat 2/3 (the prismatic pentagon is open in [2/3, 5/7]), and
+  hexagons also travel shortest; with mixed cells 4.6.12 stores ≥ 0.696 with detour 1.03.
 - [Traffic nets](docs/research/2026-11-24-traffic-nets.md) (2026-11-24): one executable Lean
   object, with routes, entry gates and a merge order, of which BML and the signal/roundabout
   grids are instances. Lean proves for every net that a state is stuck iff no tick of one gate
@@ -242,7 +247,8 @@ connections to tiling and dynamical-systems theory.
 - `bml/montecarlo.py` — empirical jam curves (not a proof).
 - `warehouse/` — square, hexagonal and triangular floors of unit-area cells, accessible
   aisle/storage layouts, the W1 density bound, travel and cut measures, one-way orientations, and
-  an exact CP-SAT optimiser (`pip install -r requirements-warehouse.txt`).
+  an exact CP-SAT optimiser (`pip install -r requirements-warehouse.txt`); `warehouse/tilings.py`
+  builds the 11 Archimedean tilings and their Laves duals as periodic floors.
 - `bml/mixed.py` — signals and roundabouts on one grid: the tick kernel, the least-gridlock
   formula with its blocker-graph check, extremal and random placements, and the junction budget.
 - `bml/roundabout.py` — the roundabout variant: synchronous yield kernel, static free-flow
