@@ -24,7 +24,10 @@ run_cmd do
     ``BML.Prob.prob_east_count_ge, ``BML.Prob.jamProb_binomial_gap_upper_bound,
     ``BML.Prob.eventually_periodic, ``BML.Prob.torus_eventually_periodic,
     ``BML.Prob.eventuallyJammed_iff_jam_at_horizon,
-    ``BML.Prob.jamProb_gap_upper_bound, ``BML.Prob.prob_gapCondition_le]
+    ``BML.Prob.jamProb_gap_upper_bound, ``BML.Prob.prob_gapCondition_le,
+    ``BML.Prob.renewal_mul_pow_le, ``BML.Prob.renewal_sum_le, ``BML.Prob.gapJamProb_le,
+    ``BML.Prob.not_gapJams_loneUp, ``BML.Prob.gapJamProb_one_le, ``BML.Prob.one_lt_decayZ,
+    ``BML.Prob.decay_weights_le, ``BML.Prob.thin_decay, ``BML.Prob.thin_jamProb_tendsto_zero]
   let allowed : Array Name := #[``propext, ``Quot.sound, ``Classical.choice]
   for name in required do
     unless (env.find? name).any ConstantInfo.isTheorem do
