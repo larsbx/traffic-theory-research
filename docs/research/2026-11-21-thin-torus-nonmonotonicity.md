@@ -334,13 +334,13 @@ show that thin geometries remove the high-density jammed phase that [AHM] proves
   - `BML/ThinRigidity.lean` proves Lemmas 1–4 at every height (blueprint B10.1–B10.4).
   - `BML/GapIndependence.lean` proves gap independence (B10.8).
   - The Mathlib layer `formal/prob` proves the following:
-    - Theorem A's lower bound.
+    - Theorem A in full: L_W ≤ q ≤ U_W, with Γ_W in closed form as the renewal sum.
     - The renewal identity for P(plug ∧ jam), the reduction behind Theorem S (§4.1).
     - The sandwich of §4.1.
-    - The Chernoff bound P(#E ≥ W) ≤ (p(2−p))^W.
+    - Theorem P (§5), with the cruder explicit rate q_W(p) ≤ (p(2−p))^W + W z^{−W},
+      z = (1 + aε)/(1 + aε(1−a)), ε = p(1−p).
 - **What is not kernel-checked.**
-  - The computed data are not checked in Lean: the gap jam counts J_g and the plug-free
-    classification.
-  - The rational certificates are exact Python arithmetic, not Lean: those of Theorem M and
-    those of §4.1.
-  - The limit in Theorem P is not in Lean (B10.6, B10.7).
+  - The computed data: the gap jam counts J_g and the plug-free classification.
+  - The rational certificates of Theorem M and of §4.1, and the sharper rates of §5. These are
+    exact Python evaluations of the Lean formulas. Evaluating them inside the kernel is beyond
+    `decide` (blueprint B10.6).

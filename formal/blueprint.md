@@ -1,7 +1,7 @@
 # Blueprint: proof status and open formal obligations
 
-This hand-off document records the completed B0–B9 proofs, B10 (structure lemmas B10.1–B10.4, both identities of B10.5, gap independence B10.8 and the
-Chernoff step of B10.7 complete; the certificates B10.6 and the limit in B10.7 open), and the remaining
+This hand-off document records the completed B0–B9 proofs, B10 (B10.1–B10.5, B10.7 (Theorem P) and B10.8 complete; the numerical certificates B10.6 and
+the computed data of Theorem S remain exact computer arithmetic), and the remaining
 obligations of [the coverage register](README.md), with proofs decomposed into
 lemmas small enough to formalise one at a time.
 
@@ -37,7 +37,7 @@ Conventions: `E = eastDirection w h hw` and `N = northDirection w h hh`.
 | B7–B7.6 | CLASSIC eventual speed one for 2m≤gcd(W,H) | kernel-checked alternating equality regime, full movement from round lcm(W,H)·m(g−2) onward, and at most m(g−2) blocked rounds per prefix | B2 geometry, B3 finite free window, CLASSIC transport and car count |
 | B8 | Theorem U: genuine un-jamming exists iff min(W,H) ≥ 2 and max(W,H) ≥ 4 | kernel-checked dimension classification, including both exclusions | Kernel, Transport, Lanes, Enumeration, Fixation |
 | B9 | Maximal-core cardinality, stopped original cars, and finite initial-weight gridlock reduction | kernel-checked tag/site count equality, eventual stopped-count identification, jam/full-lane count sandwich, and exact cleared-denominator initial-weight comparison | PathCore, Fixation, Capture, Counting, Absorption, FiniteSums |
-| B10 | Thin-torus rigidity: jam structure on 2×W and W×2, and the bounds L_W ≤ q ≤ U_W behind Theorem M | B10.1–B10.4 and B10.8 kernel-checked at every height (`ThinRigidity.lean`, `GapIndependence.lean`); B10.5, the bound `L_W ≤ q_W`, the exact renewal sum for `P(plug ∧ jam)` and the Chernoff bound of B10.7 kernel-checked in the Mathlib package `formal/prob`; B10.6 and the limit of B10.7 prose proof and exact certificates, open for Lean | Kernel, Transport, Lanes, Fixation (G0), Counting |
+| B10 | Thin-torus rigidity: jam structure on 2×W and W×2, and the bounds L_W ≤ q ≤ U_W behind Theorem M | B10.1–B10.4 and B10.8 kernel-checked at every height (`ThinRigidity.lean`, `GapIndependence.lean`); B10.5 (both identities, and Theorem A's bounds in closed form), the exact renewal sum for `P(plug ∧ jam)` and B10.7 (Theorem P, with an explicit rate) kernel-checked in the Mathlib package `formal/prob`; the numerical certificates of B10.6 and Theorem S exact Python arithmetic | Kernel, Transport, Lanes, Fixation (G0), Counting |
 
 ---
 
@@ -755,7 +755,7 @@ records the complete interfaces and independent controls. In particular,
 the needed large-size decay of the limiting normalized core mass remains
 open; B9 supplies the reduction, not that estimate.
 
-## B10. Thin-torus rigidity and the non-monotonicity of q: structure, renewal and gap independence complete; certificates and the limit open
+## B10. Thin-torus rigidity, non-monotonicity of q and Theorem P: complete except the numerical certificates
 
 Prose proofs are in the [thin-torus note](../docs/research/2026-11-21-thin-torus-nonmonotonicity.md)
 §§1–2. Statements are for `h = 2` (2 rows, `W = w` columns); the `w = 2` case is the same
@@ -860,15 +860,42 @@ depend on Mathlib.
 - `prob_speciesCount_east_ge_thin` gives `P(#E ≥ W) ≤ (p(2−p))^W` on two rows.
 - `thin_upper_bound_chernoff` gives `q_W ≤ (p(2−p))^W + 1 − (1 − (p/2)²)^W`.
 
-**Still open in Lean.**
-- **`GapCondition` gap by gap.** The Lean equivalence of `GapCondition` with the gap-by-gap
-  statement, which with `sum_cyc_renewal` gives `P(GapCondition)` as the renewal sum.
-- **The data of Theorem S.** The gap jam weights `J_g` for `g ≤ 14` and the plug-free
-  classification are computed by `bml/native/*.c` (about 4·10¹² gap states), not by the kernel.
-  The rational certificates on 2×13, 2×14 and 2×15 are exact Python arithmetic.
-- **B10.6.** The certificates of Theorem M.
-- **B10.7, beyond the Chernoff step.** The renewal tail bound `Γ_W ≤ W z^{-W}/(1 − β(z))` and the
-  limit `q_W → 0`.
+**B10.5, the gap condition (`BMLProb/GapRenewal.lean`).**
+- `gapCondition_iff_gaps`: `GapCondition` holds iff there is a full north column and every gap
+  after one is good (`GapOK`). A gap is good when each column with a north car is at most as far
+  from the plug as the gap has east cars. Every plug-bounded set is a union of gaps, and a run
+  of non-full columns never leaves its gap.
+- `prob_gapCondition`: `P(GapCondition) = Γ_W`, the renewal sum of `gap_event` in `bml/thin.py`,
+  with gap weights `gapOkProb g` and the sequence `gapCondC`.
+- `jamProb_le_upper`: Theorem A's upper bound `q ≤ U_W` in the closed form of `upper` in
+  `bml/thin.py` (binomial tail plus `Γ_W`).
+
+**B10.7, Theorem P (`BMLProb/TheoremP.lean`).** No power series are needed.
+- `renewal_mul_pow_le`, `renewal_sum_le`: if `∑ b_l z^l ≤ 1`, then `C_m z^m ≤ 1`, so the renewal
+  sum is at most `W z^{−W}`.
+- `gapJamProb_le`, `gapJamProb_one_le`: a walled gap has no plug (`J_g ≤ (1−a)^g`). On two rows
+  a one-column gap with a lone north car beside an empty cell oscillates
+  (`not_gapJams_loneUp`, checked by kernel computation), so `J_1 ≤ 1 − a − p(1−p)`.
+- `decay_weights_le`: with `ε = p(1−p)`, the rational `z = (1 + aε)/(1 + aε(1−a)) > 1`
+  (`decayZ`) has `∑ b_l z^l ≤ 1`.
+- `thin_decay`: `q_W(p) ≤ (p(2−p))^W + W z^{−W}` for every `W` and `0 < p < 1`.
+- `thin_jamProb_tendsto_zero`: `q_W(p) → 0` for every `0 ≤ p < 1`.
+
+The rate `1/z` is cruder than the certified rates of the thin-torus note §5, which use 60 exact
+terms of the gap weights.
+
+**Not kernel-checked.**
+- **B10.6 and the data of Theorem S.** These are numerical evaluations of formulas that are now
+  Lean theorems:
+  - `thin_lower_bound` and `jamProb_le_upper` for Theorem M;
+  - `prob_plug_and_jam` and `thin_exact_sandwich` for Theorem S.
+
+  The certificates need the gap weights for `g ≤ 78` at 57 rational densities, and Theorem S
+  needs about 4·10¹² gap states. Kernel `decide`, the only evaluator the audits allow, did not
+  finish 2·10⁴ big-number steps in ten minutes. The certificates therefore stay exact Python
+  arithmetic (`scripts/thin_certificates.py`, `scripts/thin_exact.py`).
+- **The W×2 orientation.** Gap independence, the renewal identities and Theorem P are stated for
+  full north columns (the 2×W torus). The mirrored gap count for east rows is not stated.
 
 ---
 

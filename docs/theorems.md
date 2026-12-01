@@ -970,7 +970,9 @@ in `BML/GapIndependence.lean`, and the renewal identity and the sandwich in `for
 - With a plug present, the gap condition is necessary, and its probability decays by the renewal
   bound.
 
-Explicit rates for p ≤ 49/50 are certified exactly. This contrasts with [AHM], where squares jam
+Explicit rates for p ≤ 49/50 are certified exactly. Theorem P is kernel-checked, with the cruder
+explicit rate q_W(p) ≤ (p(2−p))^W + W·z^{−W}, z = (1 + aε)/(1 + aε(1−a)), a = (p/2)², ε = p(1−p)
+(`formal/prob/BMLProb/TheoremP.lean`). This contrasts with [AHM], where squares jam
 with probability → 1 at high density. See §5 of the
 [thin-torus note](research/2026-11-21-thin-torus-nonmonotonicity.md).
 

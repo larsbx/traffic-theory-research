@@ -29,6 +29,12 @@ and products over ℚ. The kernel package does not depend on it.
   renewal sum of `plug_jam_counts` in `bml/thin_exact.py`, with `J_g = gapJamProb g` and the
   sequence `thinC`. `thin_exact_sandwich` bounds `q` between the plug part and the plug part
   plus `P(no plug ∧ #E ≥ w)`.
+- `BMLProb/GapRenewal.lean`: `GapCondition` gap by gap (`gapCondition_iff_gaps`), its weight as the
+  renewal sum `Γ_W` of `gap_event` in `bml/thin.py` (`prob_gapCondition`), and Theorem A's upper
+  bound in the closed form of `upper` (`jamProb_le_upper`). This is B10.5.
+- `BMLProb/TheoremP.lean`: Theorem P (B10.7). `q_W(p) ≤ (p(2−p))^W + W·z^{−W}` for every `W` with an
+  explicit rational `z > 1` (`thin_decay`), and `q_W(p) → 0` for every `p < 1`
+  (`thin_jamProb_tendsto_zero`).
 - `ProbAudit.lean`: checks that the listed theorems exist and use only `propext`,
   `Quot.sound` and `Classical.choice`.
 
