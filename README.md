@@ -138,6 +138,19 @@ connections to tiling and dynamical-systems theory.
   exact population normalization. The actual exporter is proved to refine
   the CLASSIC board and tagged traces; independent finite recurrence checks
   cover empty boards, partial fixation, and unequal-population mixtures.
+- [Warehouse floors](docs/research/2026-11-30-warehouse-layouts.md) (2026-11-30): square,
+  hexagonal and triangular cells, aisles against storage. An accessible layout stores at most
+  k(|A| − 1) + Δ cells with k = Δ − 2 − t (t common neighbours of adjacent cells), so at most 2/3
+  of a square or a hexagonal floor and 1/2 of a triangular one: hexagons buy travel, not density.
+  On open floor hexagonal cells cut travel by √3/2, but not inside parallel aisles. With robots on
+  single-lane aisles, the least gridlock is the shortest one-way loop, and throughput across a cut
+  is at most half its lanes. A model locates when stacking beats aisles:
+  τ(H − 1)√H < 4(c_A/√f − c_S)√N. Prose proofs with exhaustive and CP-SAT checks; nothing in Lean.
+- [Warehouse floors on the Archimedean and Laves tilings](docs/research/2026-12-01-warehouse-tilings.md)
+  (2026-12-01): 19 floors scored for storage and travel. W5 extends W1's charge bound to any cells
+  and W6 sharpens it to a linear program; strip layouts on tori give rigorous lower bounds. Among
+  congruent cells none of the 11 floors stores more than 2/3 (square, hexagon and "house" pentagon
+  attain it), and hexagons travel shortest; with mixed cells 4.6.12 stores ≥ 0.696, detour 1.03.
 - [Traffic nets](docs/research/2026-11-24-traffic-nets.md) (2026-11-24): one executable Lean
   object, with routes, entry gates and a merge order, of which BML and the signal/roundabout
   grids are instances. Lean proves for every net that a state is stuck iff no tick of one gate
@@ -232,6 +245,10 @@ connections to tiling and dynamical-systems theory.
   and exact bounds on q; certificates that q is
   not monotone for every W ≥ 24 (`scripts/thin_certificates.py`, `data/thin-nonmonotone.json`).
 - `bml/montecarlo.py` — empirical jam curves (not a proof).
+- `warehouse/` — square, hexagonal and triangular floors of unit-area cells, accessible
+  aisle/storage layouts, the W1 density bound, travel and cut measures, one-way orientations, and
+  an exact CP-SAT optimiser (`pip install -r requirements-warehouse.txt`); `warehouse/tilings.py`
+  builds the 11 Archimedean tilings and their Laves duals as periodic floors.
 - `bml/mixed.py` — signals and roundabouts on one grid: the tick kernel, the least-gridlock
   formula with its blocker-graph check, extremal and random placements, and the junction budget.
 - `bml/roundabout.py` — the roundabout variant: synchronous yield kernel, static free-flow
