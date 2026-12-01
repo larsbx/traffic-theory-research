@@ -239,7 +239,7 @@ Cells are rescaled to mean area 1. Each column is defined as follows:
   - cuts on larger clusters (the upper ends);
   - wider strip searches (the lower ends). `--deep` tries every strip torus up to 8×8 periods
     and 200 cells, 60 s each. It raised the florets from 0.625 to 0.633 (a 5×2 torus) and left
-    the Cairo pentagon at 0.639. The lower ends look stuck below W6, which suggests the LP, not
+    the Cairo pentagon (0.639) and the kites (0.611) where they were. The lower ends look stuck below W6, which suggests the LP, not
     the layouts, is loose.
 - **Is 2/3 the ceiling for every tiling by congruent cells?** It holds for all 11 tested
   (Theorem W6 by computation, one LP each). A general proof would need to bound the charge of any
