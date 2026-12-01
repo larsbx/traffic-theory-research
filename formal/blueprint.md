@@ -786,7 +786,7 @@ plug and `northColumnCount s x = 1` is a lone column. The proofs do not extract 
 |---|---|---|
 | B10.1 | `fullNorthColumn_iterate_iff`, `northColumnCount_iterate` (`Lanes.lean`); `eastCountIn_iterate` | Plugs and column north counts are invariant. If every edge of a column set `G` is at a full north column (`PlugBounded`), the number of east cars in `G` is invariant. |
 | B10.2 | `jam_east_every_column`, `jam_fullNorthColumn_of_few_east` | A jam without a full north column has an east car in every column. So a jam with fewer than `w` east cars has a full north column. |
-| B10.3 | `eventuallyJammed_fullNorthColumn_of_few_east`, `gap_east_count_lower_bound`, `two_row_gap_condition` | If `s` ever jams and has fewer than `w` east cars, `s` has a full north column. If `s` ever jams, `G` is plug-bounded, and `c, c+1, …, c+d−1` (`d ≤ w`) are columns of `G` that are not full north, with a north car in `c`, then `G` holds at least `d` east cars in `s`. |
+| B10.3 | `eventuallyJammed_fullNorthColumn_of_few_east`, `gap_east_count_lower_bound`, `two_row_gap_condition`, `GapCondition`, `eventuallyJammed_gapCondition_of_few_east` | If `s` ever jams and has fewer than `w` east cars, `s` has a full north column. If `s` ever jams, `G` is plug-bounded, and `c, c+1, …, c+d−1` (`d ≤ w`) are columns of `G` that are not full north, with a north car in `c`, then `G` holds at least `d` east cars in `s`. |
 | B10.4 | `eventuallyJammed_of_north_in_full_columns`, `no_lone_column_iff`, `two_row_plug_no_lone_jams` | A full north column, with every north car in such a column, forces eventual nonempty gridlock. On two rows the second hypothesis is "no lone column". |
 
 Differences from the prose: B10.2 is proved in the form used later (plug, or an east car in
@@ -806,7 +806,13 @@ weight `prob p A` and proves, for every positive `w × h` torus and `0 ≤ p ≤
   `(a + c)^w − c^w`;
 - `jamProb_lower_bound` and `thin_lower_bound`: `(a + c)^w − c^w ≤ q`, which for `h = 2` is
   `L_W(p) ≤ q_W(p)` of Theorem A;
-- `jamProb_upper_bound`: `q ≤ P(#east ≥ w) + 1 − (1 − a)^w`, coarser than Theorem A's `U_W`.
+- `jamProb_gap_upper_bound`: `q ≤ P(#east ≥ w) + P(GapCondition)`. This is Theorem A's upper
+  bound with both terms left as event weights. `GapCondition` (in `ThinRigidity.lean`)
+  quantifies over plug-bounded column sets instead of constructing gaps;
+  `tests/test_thin.py` checks that it agrees with `bml.thin.gap_condition` on every state of
+  2×3, 2×4 and 2×5, so its weight is `Γ_W`;
+- `jamProb_upper_bound`, `prob_gapCondition_le`: the coarser closed form
+  `q ≤ P(#east ≥ w) + 1 − (1 − a)^w`.
 
 Rational weights are used directly; denominators are not cleared. The kernel package does not
 depend on Mathlib.
@@ -845,12 +851,18 @@ depend on Mathlib.
     reduction behind Theorem S. Taking `Good` to be Lemma 3's gap condition gives the original
     second identity.
 
+**B10.5, upper half of Theorem A (`BMLProb/Thin.lean`, `BMLProb/Binomial.lean`).**
+`prob_east_count_ge` identifies `P(#east ≥ w)` with the binomial tail on `w h` cells, and
+`jamProb_binomial_gap_upper_bound` states the bound with that term in closed form.
+
 **B10.7, first step (`BMLProb/Chernoff.lean`).**
 - `prob_eastCount_ge` is the exact exponential-moment bound on the east-car count.
 - `prob_speciesCount_east_ge_thin` gives `P(#E ≥ W) ≤ (p(2−p))^W` on two rows.
 - `thin_upper_bound_chernoff` gives `q_W ≤ (p(2−p))^W + 1 − (1 − (p/2)²)^W`.
 
 **Still open in Lean.**
+- **`GapCondition` gap by gap.** The Lean equivalence of `GapCondition` with the gap-by-gap
+  statement, which with `sum_cyc_renewal` gives `P(GapCondition)` as the renewal sum.
 - **The data of Theorem S.** The gap jam weights `J_g` for `g ≤ 14` and the plug-free
   classification are computed by `bml/native/*.c` (about 4·10¹² gap states), not by the kernel.
   The rational certificates on 2×13, 2×14 and 2×15 are exact Python arithmetic.

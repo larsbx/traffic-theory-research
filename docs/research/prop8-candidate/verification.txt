@@ -1,0 +1,117 @@
+4 | False | 14 | 12 | ((0,), (2,)) | 4 | [4, 5, 3, 4, 0]
+.N.N
+NEEE
+.EE.
+NENN
+->
+NN.N
+EENE
+.EEN
+N..E
+4 | True | 34 | 14 | ((3,), (3,)) | 3 | [4, 6, 1, 0]
+ENEN
+NNE.
+ENNN
+EEE.
+->
+.EEN
+NN.E
+ENNN
+ENEE
+8 | False | 30 | 30 | ((5,), (3, 5)) | 20 | [16, 17, 16, 24, 20, 19, 19, 16, 15, 16, 16, 15, 16, 18, 16, 13, 11, 8, 7, 4, 0]
+...NNNEE
+N...N.EE
+E.E.NN..
+....E...
+.N.ENNN.
+EEE....E
+.E..N.EN
+..N...EN
+->
+..EENN..
+...EEN..
+....EEN.
+......EN
+N...NNEN
+EN..NEEE
+EEN.N...
+..ENN...
+8 | True | 8 | 32 | ((3,), (0, 6)) | 12 | [26, 21, 21, 20, 13, 10, 5, 5, 8, 5, 4, 4, 0]
+EE..EE..
+E.N...E.
+N.NNN...
+NNE.NNNE
+..N...NN
+EN..E..N
+E.....EE
+.E..N.EE
+->
+EEEENN..
+....EENN
+......NN
+N.N...EE
+NNN.....
+ENNN...E
+.EEEN...
+.EEEN...
+census False 19683 jammed basins 5951 accepted strip predicates 1038
+census True 19683 jammed basins 3006 accepted strip predicates 1134
+exact iid/fixed bound comparisons 360
+256 staircase profile witnesses, both rules
+4 | False | 14 | 12 | ((0,), (2,)) | 4 | [4, 5, 3, 4, 0]
+.N.N
+NEEE
+.EE.
+NENN
+->
+NN.N
+EENE
+.EEN
+N..E
+8 | False | 30 | 30 | ((5,), (3, 5)) | 20 | [16, 17, 16, 24, 20, 19, 19, 16, 15, 16, 16, 15, 16, 18, 16, 13, 11, 8, 7, 4, 0]
+...NNNEE
+N...N.EE
+E.E.NN..
+....E...
+.N.ENNN.
+EEE....E
+.E..N.EN
+..N...EN
+->
+..EENN..
+...EEN..
+....EEN.
+......EN
+N...NNEN
+EN..NEEE
+EEN.N...
+..ENN...
+4 | True | 34 | 14 | ((3,), (3,)) | 3 | [4, 6, 1, 0]
+ENEN
+NNE.
+ENNN
+EEE.
+->
+.EEN
+NN.E
+ENNN
+ENEE
+8 | True | 8 | 32 | ((3,), (0, 6)) | 12 | [26, 21, 21, 20, 13, 10, 5, 5, 8, 5, 4, 4, 0]
+EE..EE..
+E.N...E.
+N.NNN...
+NNE.NNNE
+..N...NN
+EN..E..N
+E.....EE
+.E..N.EE
+->
+EEEENN..
+....EENN
+......NN
+N.N...EE
+NNN.....
+ENNN...E
+.EEEN...
+.EEEN...
+source-pinned full-step comparisons 39409

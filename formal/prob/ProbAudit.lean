@@ -19,7 +19,12 @@ run_cmd do
     ``BML.Prob.Renewal.D_rec, ``BML.Prob.Renewal.C_succ, ``BML.Prob.Renewal.plugWeight_mul_D,
     ``BML.Prob.Renewal.cyc_iff_linE, ``BML.Prob.Renewal.sum_cyc, ``BML.Prob.Renewal.sum_cyc_renewal,
     ``BML.Prob.plug_and_jam_iff_cyc, ``BML.Prob.thinC_succ, ``BML.Prob.prob_plug_and_jam,
-    ``BML.Prob.thin_exact_sandwich]
+    ``BML.Prob.thin_exact_sandwich,
+    ``BML.Prob.prob_forall_dep, ``BML.Prob.prob_eq_sum_fibers, ``BML.Prob.prob_east_card_eq,
+    ``BML.Prob.prob_east_count_ge, ``BML.Prob.jamProb_binomial_gap_upper_bound,
+    ``BML.Prob.eventually_periodic, ``BML.Prob.torus_eventually_periodic,
+    ``BML.Prob.eventuallyJammed_iff_jam_at_horizon,
+    ``BML.Prob.jamProb_gap_upper_bound, ``BML.Prob.prob_gapCondition_le]
   let allowed : Array Name := #[``propext, ``Quot.sound, ``Classical.choice]
   for name in required do
     unless (env.find? name).any ConstantInfo.isTheorem do

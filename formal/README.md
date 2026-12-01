@@ -8,6 +8,14 @@ the empty fixed state is classified as free flow.
 The formal kernel, finite correspondence checks, and prose mathematics have
 different scopes. This register records those distinctions explicitly.
 
+The lane-graph R2 extension now has a separate
+[event, observation, and work layer](../docs/research/2026-11-28-r2-events-observations-and-work.md):
+an all-time joint-vacancy obstruction, checked traffic events, local controller
+rules implying bounded progress, and shared-work/admission-quota theorems.
+It also defines exact predicates on the pinned Lankershim records. Its native
+implementation controls and measured-data receipt remain separate from the
+universal Lean results. See the [R2 coverage register](lean/README.md#r2-event-controller-work-and-observation-correspondence).
+
 The dated [open questions and proof roadmap](../docs/research/2026-11-18-open-questions-and-proof-roadmap.md)
 records the post-TRAIN review, proposed extensions, probability and spatial-order
 questions, and proof work awaiting integration from open PRs. The register below
@@ -74,6 +82,40 @@ scope are in [traffic-layer.md](traffic-layer.md). Run
 [TRAIN.md](TRAIN.md). A successful receipt from one suite does not certify the
 other suites.
 
+## Traffic-net layer
+
+`BML/Net.lean` defines one executable object, a net with routes, entry gates and a merge order,
+of which BML and the signal/roundabout grids are instances. It proves for every net that a
+state is stuck iff no tick of one gate period changes it (`stuck_iff`), and that a stuck state
+contains a closed blocker walk no longer than its number of occupied cells
+(`stuck_blocker_cycle`). `BML/NetInstances.lean` proves that the ticks of the BML instance are
+exactly the two half-steps of `BML.halfStep` (`bml_even`, `bml_odd`, `bml_round`) and derives
+the mixed-grid gridlock lemma `mixed_stuck_iff` for every roundabout set, with and without link
+cells. `NetAudit.lean` checks these declarations and their axioms. The `net_export` target and
+`scripts/check_net.py` compare the Lean step with `bml.mixed.step` on 26,650 ticks; this is a
+finite replay, not a refinement proof. `BML/NetGridlock.lean` proves the least gridlock of the
+mixed torus: a stuck state with a car has at least as many cars as some straight street has
+cells (`stuck_carCount_ge_street`), and filling one street is a stuck state with exactly that
+many (`row_gridlock`, `col_gridlock`). `BML/NetFree.lean` proves for every net that a free
+state runs on its cars' solo timetables (`free_run_iff`), that freeness is hereditary
+(`Free.sub`) and that it is a pairwise property (`free_iff_pairs`), and that an undelayed run
+which recurs with a gate-aligned period is free (`free_of_recurrence`); the Python `is_free`
+checks test exactly this certificate. `BML/NetCount.lean` proves conservation of each class on
+route-closed nets. `BML/NetMixed.lean` proves MX-G exactly (`gridlock_count_iff`: an n-car
+gridlock exists iff some street has at most n cells and the grid has at least n).
+`BML/NetPlacement.lean` proves MX-E, both extremes with their constructions, and
+`BML/NetRoundabout.lean` proves RB-C (the roundabout torus has free-flow capacity exactly
+w·h). `BML/NetRBR.lean` proves the static criterion RB-R (`rbr`), `BML/NetPulse.lean` and
+`BML/NetRBF.lean` prove RB-P (`pulse`, `unison`), the coprime case of RB-F and its attainment
+at every point of the frontier (`frontier_attained`). The two-species upper bound of RB-F, the
+junction budget MX-F and the random-placement law MX-P remain prose. See the
+[traffic-net note](../docs/research/2026-11-24-traffic-nets.md).
+
+```sh
+cd formal/lean && lake build net_export && lake env lean NetAudit.lean
+python scripts/check_net.py --report .artifacts/net-replay.json
+```
+
 ## BML finite-torus coverage register
 
 | Claim | Current evidence | Remaining obligation |
@@ -82,7 +124,7 @@ other suites.
 | CLASSIC conserved lanes and strips | `BML/Lanes.lean` derives east-row and north-column numerical count conservation from actual kernel transport. Full E-rows, full N-columns, and specified north-free columns or cyclic strips are present at an iterate iff present initially; full monochromatic lanes have no hidden movement. | Mixed-cycle exclusion and the strip-crossing obstruction are proved in prose, not derived as Lean probability theorems. |
 | Jammed representatives of positive lane profiles | `BML/Profiles.lean` constructs a ringless actual-kernel jam with exact E-row and N-column counts whenever every count is positive and the two profile maxima sum to at most the square side. It also proves that every profile predicate soundly excluding jams rejects those profiles. | The [profile note](../docs/research/2026-11-18-lane-profile-obstruction.md) derives exact iid bounds and exponentially vanishing acceptance of such certificates at every fixed `0<p<1`. Those probability statements are prose proofs and do not measure basin probabilities. |
 | Disjoint-strip capacity | The [capacity note](../docs/research/2026-11-18-disjoint-strip-capacity.md) proves that `B` disjoint north-empty strips of width `k` exclude mixed cycles when `B > sum_y floor(r_y/k)`. Python validates supplied certificates and exact iid marginal laws. | The crossing and probability arguments remain prose mathematics. No Lean capacity theorem or fixed-positive-density bound is claimed. |
-| G0 local equivalence | Lean proves full-step fixed ⇔ local blockage ⇔ no movers in either phase, on the actual finite-torus kernel. Frozen states persist through every iterate. | General eventual periodicity and correctness of the orbit classifier are still separate obligations; the cycle-average formulation is explained in prose. |
+| G0 local equivalence | Lean proves full-step fixed ⇔ local blockage ⇔ no movers in either phase, on the actual finite-torus kernel. Frozen states persist through every iterate. | General eventual periodicity is proved in the Mathlib package (`torus_eventually_periodic`, `eventuallyJammed_iff_jam_at_horizon` in `formal/prob`). Correctness of the orbit classifier is still a separate obligation; the cycle-average formulation is explained in prose. |
 | Certified eventual-gridlock intervals | `BML/Absorption.lean` proves actual-kernel hit/safe soundness at every cutoff, all-time avoidance from nonjam recurrence, finite Nat-weight lower/upper bounds, nested intervals, and exactness at zero unresolved mass. Its data-valued board evaluator is proved equivalent to the original update. Actual Quint and Python counterparts are evaluated on explicit finite domains. | Initial iid normalization and analytic limits retain the scope in the [certificate note](../docs/research/2026-11-18-certified-absorption-bounds.md). No size-uniform unresolved-mass estimate, unrestricted source refinement or pointer-doubling correctness theorem is claimed. |
 | Relaxation obstructions | `BML/Delay.lean` proves an initial run of T+2 east cars blocks its original rear car through round T, regardless of exterior traffic. It also proves a specific winding vacant cut disappears into a nonempty jam after one round. | The [logarithmic iid consequence and late-defect criterion](../docs/research/2026-11-18-relaxation-obstructions.md) have prose proofs. HBK defect coercivity, probability integration and late expected-defect decay are not Lean theorems. |
 | Protected queues and early gridlock | `BML/GuardedQueue.lean` proves that a run of T+1 east cars followed by a hole, with T east guards in the row below, makes the original rear tag first move in round T. Its shrinking-queue induction uses the actual two-phase kernel and permits arbitrary exterior traffic. Any nonempty jam occurs strictly after T. | The [exact cyclic avoidance polynomial and logarithmic gridlock-time bound](../docs/research/2026-11-18-protected-queue-gridlock-delay.md) have prose proofs and exact finite Python checks. The companion bounded-local jam-completion construction is a prose theorem. These are not Lean probability theorems or bounds on the eventual jam probability. |
@@ -94,7 +136,7 @@ other suites.
 | Finite tagged waits and lap tests | `BML/Waiting.lean` gives a permanent blocker core within any `2^M`-snapshot wait by an original tag, where `M` is the conserved car count, and proves that the tag never moves again. Outside initial full lanes, this supplies a route cover. `BML/Locality.lean` proves short-rectangle projection injectivity for the smaller guarded probe. | The [tagged-wait note](../docs/research/2026-11-20-late-tagged-waits.md) proves improved finite-time probability bounds and a conditional lap formula in prose. Small-torus replay checks those reductions. The all-time conditional probability at fixed positive density remains open. |
 | Full-lane rigidity (thin tori, blueprint B10.1–B10.4) | `BML/ThinRigidity.lean` proves, on every positive torus: a jam with fewer than `w` east cars has a full north column, already present initially; a full north column with every north car in such a column forces eventual gridlock; east cars of a column set bounded by full north columns are conserved; and the gap-count bound `gap_east_count_lower_bound`. Two-row forms use `northColumnCount = 1` for a lone column. `tests/test_thin.py` checks the same statements on every state of 2×5, 5×2, 3×3, 3×4 and 4×3. | The non-monotonicity certificates (B10.6) and the limit in Theorem P (B10.7) are prose and exact arithmetic. The mirrored gap count for east rows is not stated. |
 | Gap independence and the exact thin-torus renewal (B10.5, B10.8) | `BML/GapIndependence.lean`: with a full north column, a configuration jams iff every gap after a full north column jams as a walled gap on its own torus of width `g + 1` (`eventuallyJammed_iff_gaps`). `formal/prob`: `P(plug ∧ jam)` equals the renewal sum of `bml/thin_exact.py` (`prob_plug_and_jam`), `q` lies between it and it plus `P(no plug ∧ #E ≥ w)` (`thin_exact_sandwich`), and `P(#E ≥ W) ≤ (p(2−p))^W` (`prob_speciesCount_east_ge_thin`). | The gap jam weights `J_g` (g ≤ 14), the plug-free classification and the 2×13–2×15 certificates are computed (`bml/native`, `scripts/thin_exact.py`), not kernel-checked. |
-| Exact iid bounds (Mathlib package [`formal/prob`](prob/README.md)) | Rational iid weight `prob p A` on a finite torus; product formula for cell-by-cell and column-by-column events; `prob_plug_no_lone`; the lower bound `jamProb_lower_bound`, which for two rows is `L_W(p) ≤ q_W(p)`; and the coarse upper bound `jamProb_upper_bound`. `ProbAudit.lean` restricts these theorems to the three standard axioms. `tests/test_thin.py::test_iid_bounds_any_height` enumerates 2×3, 2×4, 3×2 and 3×3 exactly. | Depends on Mathlib; the kernel package and `Audit.lean` do not. No limits, real numbers or measure theory. Theorem A's upper bound and Theorem P are not proved. |
+| Exact iid bounds (Mathlib package [`formal/prob`](prob/README.md)) | Rational iid weight `prob p A` on a finite torus; product formula for cell-by-cell and column-by-column events; `prob_plug_no_lone`; the lower bound `jamProb_lower_bound`, which for two rows is `L_W(p) ≤ q_W(p)`; Theorem A's upper bound in event form `jamProb_gap_upper_bound` (gridlock needs `w` east cars or `GapCondition`); the binomial law of the east count (`prob_east_count_ge`); the coarse closed form `jamProb_upper_bound`; eventual periodicity within `3^(wh)` rounds and the decision horizon `eventuallyJammed_iff_jam_at_horizon`; the Chernoff bound `prob_speciesCount_east_ge_thin`. `ProbAudit.lean` restricts these theorems to the three standard axioms. `tests/test_thin.py::test_iid_bounds_any_height` enumerates 2×3, 2×4, 3×2 and 3×3 exactly. | Depends on Mathlib; the kernel package and `Audit.lean` do not. No limits, real numbers or measure theory. The limit in Theorem P is not proved. |
 | Capture from a core meeting every row and column | `RouteCover.jammed_by_movementBudget` proves a nonempty jam by `M = n_E*(W-1) + n_N*(H-1)` full rounds from explicit core obstacles on every row/column. `total_moves_le` bounds every finite prefix of actual tagged moves; rank decrease is derived from kernel transport. | Construct the row/column witnesses from mixed winding in Lean. Tagged movement has a proved car bijection but no separate equality with the Eulerian `moveCount` sum. No probability of forming a core is proved. |
 | Tagged fixation and global gridlock | `BML/Fixation.lean` proves `hasEventuallyStoppedCar_iff_jam_or_full_lane` for every positive rectangle, using actual original-car traces. A permanently stopped car produces a future nonempty `BlockingCore`; a core without full lanes supplies `RouteCover` directly, without cycle extraction. Outside eventual jam and initial full lanes, every tag moves and every site is empty arbitrarily late. | The Palm probability identities, covariance bound, and limiting comparison in the [fixation note](../docs/research/2026-11-18-tagged-fixation-and-gridlock.md) have prose proofs. No fixed-density transition or infinite-volume limit interchange is proved. No new Quint fixation theorem is asserted. |
 | Maximal core and late path mass | `BML/PathCore.lean` proves maximality, persistence, the exact `carCount`-edge test, and eventual permanent-site equality. `BML/StoppedCore.lean` proves actual-tag/core cardinality equality at every checkpoint, eventual equality with the stopped original-car count, and the pointwise jam/full-lane count sandwich. `BML/CoreMass.lean` proves the exact finite initial-Nat-weight comparison with constructed positive common denominator and uniform eventual core-mass equality. | The rational probability interpretation, iid lane-error estimate, weaker late-time `o(1)` criterion, population envelope, and asymptotic implications retain the scope in the [count/mass note](../docs/research/2026-11-21-stopped-core-counts.md). No vanishing late-time mass estimate, size-uniform stabilization deadline, or fixed-positive-density nonjamming interval is proved. |

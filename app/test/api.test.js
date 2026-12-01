@@ -139,3 +139,15 @@ test('analyze: dynamics-free structure of the fake grid (2×2 boxes give jam gir
   const code = await get(api, '/api/analyze?lat=0&lon=0&law=CITY%20CODE');
   assert.ok(code.body.girth.jam === null || code.body.girth.jam >= 4);
 });
+
+test('analyze: real-traffic bounds R1–R4 (R1′ only under the box rule, R2 safe cells only without it)', async () => {
+  const api = makeApi({ fetch: fakeOsm().fetch, userAgent: 't', ...clock() });
+  const { real } = (await get(api, '/api/analyze?lat=0&lon=0&law=BML%20LIGHTS')).body;
+  assert.deepEqual([real.R1.cells, real.R1.loopMetres, real.R1.vehicles, real.R1.keptClear], [4, 30, 4, null]);
+  assert.equal(real.R1.loop.length, 4);
+  assert.ok(real.R2.verified && real.R2.safe <= real.R2.roadCells);
+  assert.ok(real.R3.seconds > 0 && real.R4.carsPerStep > 0);
+  const code = (await get(api, '/api/analyze?lat=0&lon=0&law=CITY%20CODE')).body.real;
+  assert.equal(code.R2, null);
+  if (code.R1) assert.equal(code.R1.keptClear, Math.max(0, Math.ceil((code.R1.loopMetres - code.R1.boxMetres) / 7.5 - 1e-9)));
+});

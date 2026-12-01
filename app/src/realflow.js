@@ -4,9 +4,12 @@
 //   trapSet          R2: permanent gridlock when drivers may re-route (OR-model deadlock)
 //   safeCells        R2: rank certificates for freely re-routing cars, with no box rule
 //   jamGirthMetres   R1: minimum gridlock size from physical loop length and jam spacing
+//   keptClearVehicles R1′: the same with kept-clear junction boxes subtracted (SUMO test)
 //   closureTimeBound R3: earliest time a loop can lock, from mass conservation
 //   mfdEnvelope      R5: Little's law + speed limit + cut capacity bound network flow
+//   realBounds       R1–R4 for one map and law, as the app and /api/analyze show them
 import { turnOptions, EXIT, aheadOf, CLASSIC, DEFAULTS } from './sim.js';
+import { jamGraph, shortestCycle, throughputBound } from './structure.js';
 
 /** Options of car k, each as the list of cells that must be free for that move. Re-routing drivers
  * may take any legal option from their current lane, unless committed through a junction box;
@@ -117,17 +120,63 @@ export const safeCells = (net, opts) => {
 
 /** R1. Fewest vehicles in a gridlock around a committed loop of physical length L (m), with jam
  * spacing sJam (m, front-to-front at standstill): ⌈L / sJam⌉. */
-export const minGridlockVehicles = (loopMetres, sJam = 7.5) => Math.ceil(loopMetres / sJam - 1e-9);
+export const minGridlockVehicles = (loopMetres, sJam = 7.5) => Math.max(0, Math.ceil(loopMetres / sJam - 1e-9));
+
+/** R1′. Where junction boxes are kept clear, a car at a stop line is held across the box, so a
+ * loop of length L containing boxes of total length B needs at least ⌈(L − B) / sJam⌉ vehicles.
+ * SUMO: the plain bound failed on 20/20 gridlock loops, this one held on 16/20 (short by ≤ 2.5). */
+export const keptClearVehicles = (loopMetres, boxMetres, sJam = 7.5) => {
+  if (!(loopMetres >= 0 && boxMetres >= 0)) throw new RangeError('keptClearVehicles: lengths must be non-negative');
+  return minGridlockVehicles(Math.max(0, loopMetres - boxMetres), sJam);
+};
 
 /** R1 on a lane graph: girth in cells × cell length = the shortest committed loop in metres. */
 export const jamGirthMetres = (girthCells, cellMetres) => girthCells * cellMetres;
 
-/** R3. A loop of length L (m) holding n0 vehicles cannot lock before
- * (L / sJam − n0) / inflowCapacity, where inflowCapacity (veh/s) bounds the net inflow into it. */
-export const closureTimeBound = ({ loopMetres, n0, inflowCapacity, sJam = 7.5 }) =>
-  Math.max(0, (loopMetres / sJam - n0) / inflowCapacity);
+/** R3. Earliest time a loop of length L (m) holding n0 vehicles can be in gridlock. Entries are
+ * [{ s, lambda = 1, green = 0 }]: saturation flow s (veh/s), green fraction λ and green duration g (s).
+ * Over any window of length t an entry is green at most λt + g, so its inflow is at most
+ * min(s·t, s·(λt + g)). Gridlock needs L/sJam vehicles on the loop (R1), hence
+ * t ≥ max(need / Σs, (need − Σ s·g) / Σ s·λ) with need = L/sJam − n0. */
+export const closureTimeBound = ({ loopMetres, n0, entries, sJam = 7.5 }) => {
+  const need = loopMetres / sJam - n0;
+  if (need <= 0) return 0;
+  const sum = (f) => entries.reduce((a, e) => a + f({ lambda: 1, green: 0, ...e }), 0);
+  const pointwise = need / sum((e) => e.s);
+  const phased = (need - sum((e) => e.s * e.green)) / sum((e) => e.s * e.lambda);
+  return Math.max(pointwise, phased, 0);
+};
 
 /** R5. Upper envelope of the network flow (trips completed per unit time) at mean accumulation N:
  * min(N · vFree / meanTrip, cutCapacity). */
 export const mfdEnvelope = ({ accumulation, vFree, meanTrip, cutCapacity }) =>
   Math.min((accumulation * vFree) / meanTrip, cutCapacity);
+
+/** R1–R4 for one map and law, without simulation. Physical units: cells of cellMetres, jam spacing
+ * sJam, and for R3 every entry to the loop discharging satFlow veh/s with greens of half a
+ * cycleSeconds cycle (the simulator's two-phase signals). R2 (safe cells) needs CLASSIC and no box
+ * rule, and is null otherwise; its rank certificate is re-checked. R1/R3 are null on an acyclic map. */
+export const realBounds = (net, opts, { cellMetres = 7.5, sJam = 7.5, satFlow = 0.5, cycleSeconds = 90 } = {}) => {
+  const rules = { ...DEFAULTS, ...opts };
+  const J = jamGraph(net, rules);
+  const loop = shortestCycle(J).map((u) => J.head[u]);
+  const R2 = rules.box || rules.rule !== CLASSIC ? null : (() => {
+    const table = safeCellTurnTable(net, rules);
+    const ranks = safeCellRanks(table);
+    return { safe: ranks.filter((r) => r !== null).length, roadCells: net.roadCells, verified: checkSafeCellRanks(table, ranks) };
+  })();
+  const R4 = { carsPerStep: throughputBound(net, rules.rule) };
+  if (!loop.length) return { loop, R1: null, R2, R3: null, R4 };
+  const on = new Set(loop);
+  const loopMetres = loop.length * cellMetres;
+  const boxMetres = loop.filter((c) => net.junction[c]).length * cellMetres;
+  const entries = loop.filter((c) => net.inList.subarray(net.inStart[c], net.inStart[c + 1]).some((a) => !on.has(a))).length;
+  const params = Array.from({ length: entries }, () => ({ s: satFlow, lambda: 0.5, green: cycleSeconds / 2 }));
+  return {
+    loop,
+    R1: { cells: loop.length, loopMetres, boxMetres, vehicles: minGridlockVehicles(loopMetres, sJam), keptClear: rules.box ? keptClearVehicles(loopMetres, boxMetres, sJam) : null },
+    R2,
+    R3: { entries, params, seconds: closureTimeBound({ loopMetres, n0: 0, entries: params, sJam }) },
+    R4,
+  };
+};

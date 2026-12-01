@@ -10,6 +10,7 @@
 // remove moves, so they cannot break a certificate. A direct β-cycle is a directed cycle of the
 // lane graph on distinct cars, hence has ≥ girth cars.
 import { TRAIN, DEFAULTS, aheadOf } from './sim.js';
+import { trapSet } from './realflow.js';
 
 /** [blocker, direct?] for car k, or [−1, false] if k is not blocked by a car. */
 export const blockerOf = (net, s, k, box) => {
@@ -63,8 +64,23 @@ export const onStreet = (s) => s.pos.reduce((a, p) => a + (p >= 0), 0);
  * v is hops per car per full step. It is at most 1 on axis-aligned lanes but reaches
  * 1 + min(|tan θ|, |cot θ|) on a straight street at bearing θ (structure.freeSpeed), so it is
  * not capped. */
-export const snapshot = (net, s, opts, fullStepMoves) => {
+/** The cars proved never to move again, with proved = whether a theorem covers this rule set.
+ * Committed drivers: the β-certificate (CLASSIC or TRAIN). Re-routing drivers (opts.reroute)
+ * under CLASSIC: the greatest R2 trap, which the β-certificate would overstate; its cores are
+ * the β-cycles lying wholly inside the trap. Re-routing under TRAIN: R2 is a CLASSIC theorem
+ * (a full same-axis ring rotates), so nothing is claimed. Same shape as certificate(). */
+export const frozenCars = (net, s, opts = DEFAULTS) => {
   const cert = certificate(net, s, opts);
+  if (!opts.reroute) return { ...cert, proved: true };
+  if (opts.rule === TRAIN) return { frozen: new Uint8Array(s.pos.length), cores: [], count: 0, proved: false };
+  const trap = trapSet(net, s, opts, { reroute: true });
+  const cores = cert.cores.filter((c) => c.every((k) => trap[k]));
+  const core = new Set(cores.flat());
+  const frozen = Uint8Array.from(trap, (t, k) => (t ? (core.has(k) ? 2 : 1) : 0));
+  return { frozen, cores, count: trap.reduce((a, t) => a + t, 0), proved: true };
+};
+
+export const snapshot = (net, s, opts, fullStepMoves, cert = frozenCars(net, s, opts)) => {
   const on = onStreet(s);
   const rho = on / net.roadCells;
   const v = on ? fullStepMoves / on : 0;
