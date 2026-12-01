@@ -9,7 +9,7 @@
     "build": "node build.mjs"
   },
   "devDependencies": {
-    "katex": "0.16.11",
+    "katex": "0.18.2",
     "playwright": "1.63.0"
   }
 }
