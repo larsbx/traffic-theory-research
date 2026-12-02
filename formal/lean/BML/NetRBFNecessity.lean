@@ -332,7 +332,7 @@ variable {w h : Nat} {hw : 0 < w} {hh : 0 < h} {s : Config (Grid w h) Species}
 private theorem rbf_species_witness (hx : Valid (mixed (rtorus hw hh)) s)
     (hf : Free (mixed (rtorus hw hh)) s) (k : Species) (anchor : Nat)
     (hcut : ∀ c, s c = some k → ¬ ((2*Nat.gcd w h : Nat) : Int) ∣
-      (((if k = .east then classE c else classN c) : Nat) : Int) - (anchor : Int)) :
+      ((((if k = .east then classE c else classN c) : Nat) : Int) - (anchor : Int))) :
     ∃ I : List (Grid w h), I.Nodup ∧ (∀ c ∈ I, s c = some k) ∧
       RBFIndependent (2*Nat.gcd w h) (if k = .east then classE else classN) I ∧
       count (allSites w h) s k ≤ (w*h/Nat.gcd w h)*I.length := by
