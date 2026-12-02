@@ -36,7 +36,7 @@ private theorem rbf_maximum {α : Type} (l : List α) (f : α → Nat) (hn : l �
         · exact Nat.le_refl _
         · exact Nat.le_trans (hmax b hb) (by omega)
 
-private theorem rbf_small_multiple {D : Nat} (hD : 0 < D) {z : Int}
+private theorem rbf_small_multiple {D : Nat} (_hD : 0 < D) {z : Int}
     (hl : -(D : Int) < z) (hu : z < D) (hd : (D : Int) ∣ z) : z = 0 := by
   by_cases hz : 0 ≤ z
   · have he := Int.emod_eq_of_lt hz hu
@@ -191,7 +191,7 @@ theorem rbf_species_counting {α : Type} (cars : List α) (hn : cars.Nodup)
       rwa [he'] at hh
     rcases (show δ = -1 ∨ δ = 0 ∨ δ = 1 by omega) with rfl | rfl | rfl
     · exact (hadj a ha' b hb'' hl (congrRot a b 1 (by omega) (by decide))).elim
-    · exact ⟨hsame a ha' b hb'' hl (by simpa using congrRot a b 0 (by omega) (by decide)), rfl⟩
+    · exact ⟨hsame a ha' b hb'' hl (by simpa [P] using congrRot a b 0 (by omega) (by decide)), rfl⟩
     · exact (hadj b hb'' a ha' hl.symm (congrRot b a 1 (by omega) (by decide))).elim
   · have hsum := sum_fibres cars layer (L*q) hlayer
     have hbound := rbf_sum_bound (List.range (L*q)) (fun t => (F t).length) (F t).length hmax
@@ -313,7 +313,8 @@ theorem rbf_interval_packing {α β : Type} {g : Nat} (hg : 0 < g)
 private theorem rbf_ceil_le {n m i : Nat} (hm : 0 < m) (hn : n ≤ m*i) :
     (n+m-1)/m ≤ i := by
   have h := Nat.div_add_mod (n+m-1) m
-  by_contra hn'
+  apply Classical.byContradiction
+  intro hn'
   have hmul := Nat.mul_le_mul_left m (show i+1 ≤ (n+m-1)/m by omega)
   rw [Nat.mul_succ] at hmul
   omega
@@ -332,7 +333,7 @@ variable {w h : Nat} {hw : 0 < w} {hh : 0 < h} {s : Config (Grid w h) Species}
 private theorem rbf_species_witness (hx : Valid (mixed (rtorus hw hh)) s)
     (hf : Free (mixed (rtorus hw hh)) s) (k : Species) (anchor : Nat)
     (hcut : ∀ c, s c = some k → ¬ ((2*Nat.gcd w h : Nat) : Int) ∣
-      ((((if k = .east then classE c else classN c) : Nat) : Int) - (anchor : Int))) :
+      ((((if k = .east then classE else classN) c : Nat) : Int) - (anchor : Int))) :
     ∃ I : List (Grid w h), I.Nodup ∧ (∀ c ∈ I, s c = some k) ∧
       RBFIndependent (2*Nat.gcd w h) (if k = .east then classE else classN) I ∧
       count (allSites w h) s k ≤ (w*h/Nat.gcd w h)*I.length := by
@@ -345,10 +346,10 @@ private theorem rbf_species_witness (hx : Valid (mixed (rtorus hw hh)) s)
     have hc : ∀ c ∈ C, s c = some .east := fun c hc => of_decide_eq_true (List.mem_filter.mp hc).2
     have hwg : g * (w/g) = w := Nat.mul_div_cancel' (Nat.gcd_dvd_left w h)
     have hq : 0 < w/g := by
-      apply Classical.byContradiction
-      intro hz
-      have he : w/g = 0 := by omega
-      rw [he, Nat.mul_zero] at hwg; omega
+      rcases Nat.eq_zero_or_pos (w/g) with hz | hp
+      · rw [hz, Nat.mul_zero] at hwg
+        exact (Nat.ne_of_gt hw hwg.symm).elim
+      · exact hp
     have hp : 2*g*(w/g) = 2*w := by rw [Nat.mul_assoc, hwg]
     have hm : h*(w/g) = w*h/g := by
       have hd : g * (w*h/g) = w*h := Nat.mul_div_cancel' (Nat.dvd_trans (Nat.gcd_dvd_left w h) (Nat.dvd_mul_right w h))
@@ -388,10 +389,10 @@ private theorem rbf_species_witness (hx : Valid (mixed (rtorus hw hh)) s)
     have hc : ∀ c ∈ C, s c = some .north := fun c hc => of_decide_eq_true (List.mem_filter.mp hc).2
     have hhg : g * (h/g) = h := Nat.mul_div_cancel' (Nat.gcd_dvd_right w h)
     have hq : 0 < h/g := by
-      apply Classical.byContradiction
-      intro hz
-      have he : h/g = 0 := by omega
-      rw [he, Nat.mul_zero] at hhg; omega
+      rcases Nat.eq_zero_or_pos (h/g) with hz | hp
+      · rw [hz, Nat.mul_zero] at hhg
+        exact (Nat.ne_of_gt hh hhg.symm).elim
+      · exact hp
     have hp : 2*g*(h/g) = 2*h := by rw [Nat.mul_assoc, hhg]
     have hm : w*(h/g) = w*h/g := by
       have hd : g * (w*h/g) = w*h := Nat.mul_div_cancel' (Nat.dvd_trans (Nat.gcd_dvd_left w h) (Nat.dvd_mul_right w h))
@@ -469,11 +470,10 @@ theorem frontier_necessary (hx : Valid (mixed (rtorus hw hh)) s)
   have hg : 0 < g := Nat.gcd_pos_of_pos_left h hw
   have hm : g*m = w*h := Nat.mul_div_cancel' (Nat.dvd_trans (Nat.gcd_dvd_left w h) (Nat.dvd_mul_right w h))
   have hmpos : 0 < m := by
-    apply Classical.byContradiction
-    intro hz
-    have he : m = 0 := by omega
-    rw [he, Nat.mul_zero] at hm
-    have := Nat.mul_pos hw hh; omega
+    rcases Nat.eq_zero_or_pos m with hz | hp
+    · rw [hz, Nat.mul_zero] at hm
+      exact (Nat.ne_of_gt (Nat.mul_pos hw hh) hm.symm).elim
+    · exact hp
   obtain ⟨I, hi, hI, hIind, hIc⟩ := rbf_species_independence hx hf .east
   obtain ⟨J, hj, hJ, hJind, hJc⟩ := rbf_species_independence hx hf .north
   have hok := free_classOK hf hx
