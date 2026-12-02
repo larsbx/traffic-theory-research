@@ -11,6 +11,7 @@ import BML.NetRingCoords
 import BML.NetRBR
 import BML.NetPulse
 import BML.NetRBF
+import BML.NetRBFNecessity
 
 open Lean Elab Command
 
@@ -38,6 +39,8 @@ elab "audit_net" : command => do
     ``BML.Net.free_classOK, ``BML.Net.classOK_free, ``BML.Net.rbr, ``BML.Net.pulse,
     ``BML.Net.unison, ``BML.Net.no_mixed_free_of_coprime, ``BML.Net.diagonals_free,
     ``BML.Net.diagSize_eq, ``BML.Net.trim, ``BML.Net.frontier_attained,
+    ``BML.Net.rbf_species_counting, ``BML.Net.rbf_species_independence,
+    ``BML.Net.rbf_interval_packing, ``BML.Net.frontier_necessary, ``BML.Net.frontier_iff,
     ``BML.NetExport.emit, ``main]
   for name in required do
     if (env.find? name).isNone then
