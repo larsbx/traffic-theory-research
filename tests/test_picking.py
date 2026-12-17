@@ -4,7 +4,7 @@ import numpy as np
 
 import pytest
 
-from warehouse.picking import _bfs, hex_floor, simulate, square_floor
+from warehouse.picking import _bfs, _bfs_avoiding, hex_floor, simulate, square_floor
 
 FLOORS = {f.name: f for f in [square_floor("comb", k, 20, 20) for k in (1, 2, 4)]
           + [square_floor("basketweave", k, 20, 20) for k in (2, 4)] + [hex_floor(16, 18)]}
@@ -95,6 +95,7 @@ def test_cross_aisle_width():
 
 ONE_WAY = {f"{kind} {mode}": make for mode in ("rows", "loop") for kind, make in (
     ("comb", lambda m=mode: square_floor("comb", 2, 20, 21, ports=4, sides=2, oneway=m)),
+    ("comb bays", lambda m=mode: square_floor("comb", 2, 20, 21, ports=4, sides=2, oneway=m, bays=6)),
     ("hex", lambda m=mode: hex_floor(16, 18, ports=4, sides=2, oneway=m)))}
 
 
@@ -134,3 +135,83 @@ def test_one_way_robots_respect_headings(name):
     for a, b in zip(frames, frames[1:]):
         for u, v in zip(a, b):
             assert u == v or v in f.succ[u]               # stay, or one legal step
+
+
+H = lambda k: 3 * (2 * k + 1) + 1                 # ends in a bar row, so the top edge is clean
+BAYS = {(k, mode): square_floor("comb", k, 26, H(k), ports=4, sides=2, oneway=mode, bays=8)
+        for k in (1, 2, 4) for mode in ("", "loop")}
+PLAIN = {(k, mode): square_floor("comb", k, 26, H(k), ports=4, sides=2, oneway=mode) for k, mode in BAYS}
+
+
+def _bay_units(f):
+    """Aisle units that are storage in the same comb without bays."""
+    k = int(f.name.split("×")[1])
+    plain = PLAIN[(k, "loop" if f.heading is not None else "")]
+    return [int(u) for u in np.flatnonzero(f.aisle & ~plain.aisle)]
+
+
+@pytest.mark.parametrize("key", BAYS)
+def test_bays_are_three_wide_windows_beside_every_bar(key):
+    k, mode = key
+    f, plain = BAYS[key], PLAIN[key]
+    bays = _bay_units(f)
+    W = 26
+    rows = {u // W for u in bays}
+    assert rows == {y + 1 for y in range(0, H(k) - 1, 2 * k + 1)}          # one bay row above each bar but the top
+    for y in rows:                                     # windows of 3 consecutive columns
+        xs = sorted(u % W for u in bays if u // W == y)
+        assert len(xs) % 3 == 0 and all(xs[i + 2] - xs[i] == 2 for i in range(0, len(xs), 3))
+        assert all(f.aisle[u - W] for u in bays if u // W == y)           # beside a bar unit
+    assert len(f.bins()) == len(plain.bins()) - len(bays)                  # each bay costs one bin
+
+
+@pytest.mark.parametrize("k", (2, 4))
+def test_lanes_behind_a_bay_are_dug_from_the_bay_and_one_shallower(k):
+    f = BAYS[(k, "")]
+    bays = set(_bay_units(f))
+    behind = [(a, d) for _, a, d in f.bins() if a in bays]
+    assert behind and max(d for _, d in behind) == k - 1
+
+
+def test_a_robot_blocked_by_a_digger_detours_through_the_bay_for_two_extra_steps():
+    f = BAYS[(4, "loop")]
+    W, bays = 26, set(_bay_units(f))
+    window = sorted(u for u in bays if u // W == 1)[:3]       # first window above the bottom bar
+    mid = window[1] - W                                       # bar unit beside the middle of the window
+    east = f.heading[mid][0] > 0
+    before, after = (mid - 1, mid + 1) if east else (mid + 1, mid - 1)
+    d, dB = _bfs(f, after), _bfs_avoiding(f, after, {mid})
+    assert d[before] == 2 and dB[before] == 4
+
+
+def test_bays_with_detours_help_deep_lanes_when_passing_is_cheap():
+    """Simulation, not proof: on the 1×4 comb, where diggers block the aisle for up to 61 ticks,
+    long bays plus detours beat the plain comb, in two-way aisles and in the one-way loop."""
+    for mode in ("", "loop"):
+        kw = dict(ports=8, sides=2, oneway=mode)
+        f0, f1 = square_floor("comb", 4, **kw), square_floor("comb", 4, bays=12, bay_len=10, **kw)
+        run = lambda f, det: simulate(f, 48, 3000, 500, 10, 0, slotting="abc", passing=2, detour=det)
+        plain, bay = run(f0, False), run(f1, True)
+        assert bay["throughput"] > 1.1 * plain["throughput"] and bay["detours"] > 0
+
+
+def test_detours_change_nothing_without_a_short_way_round():
+    f = square_floor("comb", 4, ports=8, sides=2, oneway="loop")
+    run = lambda det: simulate(f, 32, 1500, 300, 10, 0, slotting="abc", detour=det)
+    assert run(True)["throughput"] == run(False)["throughput"]
+
+
+@pytest.mark.parametrize("k", (1, 2, 4))
+@pytest.mark.parametrize("bays", (0, 6, 8, 12))
+def test_full_size_loop_floors_with_bays_are_strongly_connected(k, bays):
+    f = square_floor("comb", k, ports=8, sides=2, oneway="loop", bays=bays)
+    aisle = set(np.flatnonzero(f.aisle))
+    assert _reach_from(f, f.ports[0]) >= aisle and all(_bfs(f, f.ports[0])[u] < 1 << 29 for u in aisle)
+    W = 40
+    assert not any(f.aisle[u] and u % W in (1, W - 2) and not f.aisle[u - W] and f.aisle[u + 1 if u % W == 1 else u - 1]
+                   for u in _bay_units_of(f, k))           # no bay touches a cross aisle
+
+
+def _bay_units_of(f, k):
+    plain = square_floor("comb", k, ports=8, sides=2, oneway="loop")
+    return [int(u) for u in np.flatnonzero(f.aisle & ~plain.aisle)]

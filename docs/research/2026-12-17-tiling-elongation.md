@@ -275,3 +275,37 @@ steps at 64 robots:
 
 So one-way traffic is a choice about robots, not floors: if robots cannot pass in an aisle, run
 the full loop with single-depth or shallow lanes; if they can, keep aisles two-way.
+
+**Passing bays.** A robot digging out a bin at depth 4 holds its aisle unit for up to 61 steps.
+A *passing bay* turns a run of storage units directly beside the aisle row into a second lane, so
+robots can go round; a robot blocked by a busy one re-plans round it when the extra distance is
+less than the busy robot's remaining time (`bays`, `bay_len` and `detour` in
+[`warehouse/picking.py`](../../warehouse/picking.py)). Each bay unit costs one bin, and the lanes
+behind it become one bin shallower, dug from the bay. A bay of length L lets robots pass a busy
+robot at any of the L − 2 bar units inside it.
+[`scripts/warehouse_bays.py`](../../scripts/warehouse_bays.py) sweeps combs 1×2 to 1×4, the three
+traffic rules, bays every 8 columns (3 or 6 long) or every 12 (10 long), passing costs 2, 10, 30,
+and 32 or 64 robots. Data: [`data/2026-12-17-warehouse-bays.json`](data/2026-12-17-warehouse-bays.json).
+
+Picks per 1000 steps (bins), 64 robots, head-on passing cost 2:
+
+| layout | two-way | one-way rows | one-way loop |
+|---|---|---|---|
+| comb 1×2 (1142) | 962 | 687 | 541 |
+| comb 1×3 (1253) | 831 | 544 | 394 |
+| comb 1×4 (1330) | 665 | 403 | 333 |
+| comb 1×4, bays every 12, 10 long (1180) | 782 | 561 | 480 |
+
+- **Bays work where diggers are the bottleneck.** On the 1×4 comb they lift picks by 18% in
+  two-way aisles, 39% with one-way rows and 44% in the loop, for 11% of the bins.
+- **A shallower comb does the same.** The 1×4 comb with long bays stores 1180 bins; the 1×2 comb
+  stores 1142 and picks more under every traffic rule. Across all settings, bays fill in Pareto
+  points between lane depths but never lift the frontier above the line joining them.
+- **When passing is costly, bays do nothing.** At cost 30 the loss comes from head-on meetings,
+  not digging. In the loop they sit on the short two-way ends of the cross aisles beside the
+  outermost ports (for the 1×4 comb, about 100 swaps per run, all at x = 0, y = 5 to 8). In
+  two-way aisles bays can even hurt: at cost 10, 64 robots on the 1×4 comb fall from 242 to
+  between 91 and 176, because robots going round meet head-on inside the bay.
+
+So bays are a fine-tuning knob, not a design lever. The open lever for robots that cannot pass is
+the loop's two-way ends by the outer ports.

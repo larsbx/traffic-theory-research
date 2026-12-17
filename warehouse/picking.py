@@ -20,6 +20,13 @@ robots ever meet head-on in an aisle; the cross aisles are one-way only strictly
 westbound row and the top eastbound row, and two-way from those rows outwards, which keeps every aisle unit reachable
 from every other.
 
+With ``bays`` = m (comb only), every m columns each aisle row gets a *passing bay*: ``bay_len``
+(default 3) storage units directly above the bar become aisle, a short second lane beside it. A
+robot can pass a busy one at any bar unit strictly inside the bay. Each costs one
+bin; the lanes behind it are dug from the bay, one bin shallower. With ``detour``, a robot blocked
+by a busy robot (digging or dropping) re-plans its route around that unit if the extra distance is
+less than the busy robot's remaining time, and keeps the new route until it reaches its goal.
+
 A robot: leaves a port, drives to the aisle unit at the face of the chosen bin, picks (1 tick
 plus digging), drives to the nearest port, drops (1 tick), repeats. Each tick a robot moves to a
 neighbouring unit one step closer to its goal if that unit is free; two robots facing each other
@@ -29,7 +36,7 @@ Ports hold any number of robots. Time is in units of one square step; hexagon st
 """
 from __future__ import annotations
 
-from collections import deque
+from collections import Counter, deque
 from dataclasses import dataclass
 from functools import cached_property
 from math import sqrt
@@ -123,8 +130,9 @@ def _finish(name, nbrs, tile, aisle_tile, pos, ports, step=1.0, row=None, side=N
         rd = np.array([row(u) if aisle[u] else 0 for u in range(n)])
         head[:, 0] = rd
         if loop:
-            top_east = pos[rd > 0][:, 1].max()
-            bottom_west = pos[rd < 0][:, 1].min()
+            ends = np.array([any(side(v) for v in nbrs[u]) for u in range(n)])   # rows meeting a cross aisle
+            top_east = pos[(rd > 0) & ends][:, 1].max()
+            bottom_west = pos[(rd < 0) & ends][:, 1].min()
             for u in range(n):
                 if aisle[u] and side(u) and bottom_west + 1e-9 < pos[u][1] < top_east - 1e-9:
                     head[u] = (0, 1) if side(u) == "L" else (0, -1)
@@ -139,15 +147,24 @@ def _port_units(idx, W: int, H: int, ports: int, sides: int) -> list[int]:
 
 
 def square_floor(pattern: str, k: int, W: int = 40, H: int = 40, ports: int = 4, sides: int = 1,
-                 cross: int = 1, oneway: str = "") -> Floor:
+                 cross: int = 1, oneway: str = "", bays: int = 0, bay_len: int = 3) -> Floor:
     """``comb`` (k = 1 is aisle rows with two storage rows on unit squares) or ``basketweave``, with a
     cross aisle ``cross`` units wide on the left (and on the right if ``sides`` = 2) holding the
     ports."""
+    lo, hi = cross, W - cross if sides == 2 else W                       # interior columns
+    def bay(x):                    # x lies in a whole window of ``bay_len`` columns centred in its block of ``bays``
+        if not bays or not lo <= x < hi:
+            return False
+        r, start, first = (x - lo) % bays, x - (x - lo) % bays, (bays - bay_len) // 2
+        return first <= r < first + bay_len and start + first + bay_len < hi      # clear of the cross aisle
+
     def key(x, y):
         if x < cross or (sides == 2 and x >= W - cross):
             return ("cross", x, y)                                        # cross aisle units
         if pattern == "comb":
             r = y % (2 * k + 1)
+            if r == 1 and bay(x):
+                return ("bay", x, y)
             return ("bar", x // k, y // (2 * k + 1)) if r == 0 else ("brick", x, y // (2 * k + 1), (r - 1) // k)
         bx, by = x // k, y // k
         return ("h", bx, by, y % k) if (bx + by) % 2 == 0 else ("v", bx, by, x % k)
@@ -160,7 +177,7 @@ def square_floor(pattern: str, k: int, W: int = 40, H: int = 40, ports: int = 4,
         first[t] = kk
     def aisle_tile(t):
         kk = first[t]
-        return kk[0] in ("cross", "bar") or (kk[0] == "h" and kk[3] == 0) or (kk[0] == "v" and kk[3] == 0)
+        return kk[0] in ("cross", "bar", "bay") or (kk[0] == "h" and kk[3] == 0) or (kk[0] == "v" and kk[3] == 0)
     idx = lambda x, y: y * W + x
     nbrs = [[idx(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
              if 0 <= x + dx < W and 0 <= y + dy < H] for y in range(H) for x in range(W)]
@@ -168,7 +185,7 @@ def square_floor(pattern: str, k: int, W: int = 40, H: int = 40, ports: int = 4,
     row = side = None
     if oneway:                     # "rows" or "loop": comb bar rows alternate east and west
         assert pattern == "comb" and sides == 2 and oneway in ("rows", "loop")
-        row = lambda u: (0 if first[tile[u]][0] != "bar" else 1 if (u // W) // (2 * k + 1) % 2 == 0 else -1)
+        row = lambda u: (0 if first[tile[u]][0] not in ("bar", "bay") else 1 if (u // W) // (2 * k + 1) % 2 == 0 else -1)
         side = lambda u: "L" if u % W < cross else "R" if u % W >= W - cross else None
     return _finish(f"{pattern} 1×{k}", nbrs, tile, aisle_tile, pos, _port_units(idx, W, H, ports, sides),
                    row=row, side=side, loop=oneway == "loop")
@@ -199,13 +216,18 @@ def hex_floor(W: int = 38, H: int = 43, ports: int = 4, sides: int = 1, cross: i
 
 
 def _bfs(f: Floor, goal: int) -> np.ndarray:
+    return _bfs_avoiding(f, goal, ())
+
+
+def _bfs_avoiding(f: Floor, goal: int, blocked) -> np.ndarray:
+    """Steps to ``goal`` from every unit, along legal moves, never passing through ``blocked``."""
     dist = np.full(f.n, 1 << 30)
     dist[goal] = 0
     queue = deque([goal])
     while queue:
         u = queue.popleft()
         for v in f.pred[u]:
-            if dist[v] > dist[u] + 1:
+            if v not in blocked and dist[v] > dist[u] + 1:
                 dist[v] = dist[u] + 1
                 queue.append(v)
     return dist
@@ -234,7 +256,8 @@ def slot(f: Floor, bins: list[tuple[int, int, int]], policy: str, handling: int,
 
 
 def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handling: int = 1,
-             seed: int = 0, record: int = 0, slotting: str = "random", abc=ABC, passing: int = 2) -> dict:
+             seed: int = 0, record: int = 0, slotting: str = "random", abc=ABC, passing: int = 2,
+             detour: bool = False) -> dict:
     """Returns picks per 1000 time units, mean cycle time, and (if ``record``) the first
     ``record`` ticks of robot positions."""
     rng = np.random.default_rng(seed)
@@ -249,7 +272,11 @@ def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handli
     occ: dict[int, int] = {}
     goal, phase, timer, wait, depth, started = [0] * robots, ["go"] * robots, [i % 7 for i in range(robots)], [0] * robots, [1] * robots, [0] * robots
 
+    via: list[np.ndarray | None] = [None] * robots     # a detour route, kept until the goal changes
+    detours: dict[tuple, np.ndarray] = {}
+
     def new_task(i, t):
+        via[i] = None
         m = members[rng.choice(len(share), p=share)]
         b, acc, d = bins[m[rng.integers(len(m))]]
         goal[i], depth[i], phase[i], started[i] = acc, d, "go", t
@@ -257,9 +284,10 @@ def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handli
     for i in range(robots):
         new_task(i, 0)
     picks, cycles, frames = 0, [], []
+    swaps, behind_busy, detoured = Counter(), 0, 0                  # diagnostics, after warmup
 
     def preferred(i):
-        dg = dist(goal[i])
+        dg = dist(goal[i]) if via[i] is None else via[i]
         return [v for v in f.succ[pos[i]] if dg[v] == dg[pos[i]] - 1]
 
     for t in range(ticks):
@@ -271,6 +299,7 @@ def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handli
             if pos[i] == goal[i]:
                 if phase[i] == "go":
                     phase[i], timer[i] = "back", 1 + 2 * handling * (depth[i] - 1)
+                    via[i] = None
                     goal[i] = min(f.ports, key=lambda p: dist(p)[pos[i]])
                 else:                                   # at the port: drop and start again
                     if t >= warmup:
@@ -291,7 +320,20 @@ def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handli
                     if b not in port_set: occ[b] = i
                     timer[i] = timer[j] = passing
                     moved |= {i, j}
+                    if t >= warmup:
+                        swaps[min(a, b)] += 1
                     continue
+                busy = frozenset(v for v in options if v in occ and timer[occ[v]] > 0 and v != goal[i])
+                if busy and not free and t >= warmup:
+                    behind_busy += 1
+                if detour and busy:                     # go round a busy robot if that is quicker
+                    key = (goal[i], busy)
+                    dB = detours[key] if key in detours else detours.setdefault(key, _bfs_avoiding(f, goal[i], busy))
+                    if dB[pos[i]] - dist(goal[i])[pos[i]] < min(timer[occ[v]] for v in busy):
+                        via[i] = dB
+                        detoured += t >= warmup
+                        free = [v for v in preferred(i) if v in port_set or v not in occ]
+            if not free:
                 wait[i] += 1
                 if wait[i] < 15:
                     continue
@@ -308,4 +350,5 @@ def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handli
             frames.append(list(pos))
     span = (ticks - warmup) * f.step
     return {"throughput": 1000 * picks / span, "cycle": float(np.mean(cycles)) * f.step if cycles else None,
-            "frames": frames}
+            "frames": frames, "swaps": sum(swaps.values()), "swap_units": swaps, "behind_busy": behind_busy,
+            "detours": detoured}
