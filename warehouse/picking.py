@@ -1,0 +1,208 @@
+"""Robots picking on a bounded floor: storage capacity against throughput (a simulation, not a proof).
+
+A floor is a set of *units* of area 1 (unit squares, or hexagons of area 1) grouped into *tiles*.
+Aisle tiles carry robots, one robot per unit; storage tiles hold one bin per unit. A bin in a storage
+tile is reached through a *face* unit of its tile (a unit touching an aisle unit); a bin at depth d
+(1 + distance inside the tile to the nearest face) costs 2·handling·(d − 1) extra ticks, for moving
+the bins in front of it out and back. The first column is a cross aisle holding the ports.
+
+A robot: leaves a port, drives to the aisle unit at the face of a uniformly random bin, picks (1 tick
+plus digging), drives to the nearest port, drops (1 tick), repeats. Each tick a robot moves to a
+neighbouring unit one step closer to its goal if that unit is free; two robots facing each other
+swap at a cost of 2 ticks each (passing); a robot blocked for 15 ticks takes any free neighbour.
+Ports hold any number of robots. Time is in units of one square step; hexagon steps are longer
+(centre distance √(2/√3) ≈ 1.075 at area 1), which ``Floor.step`` scales.
+"""
+from __future__ import annotations
+
+from collections import deque
+from dataclasses import dataclass
+from math import sqrt
+from types import SimpleNamespace
+
+import numpy as np
+
+from warehouse.polyominoes import bridged
+
+
+@dataclass(frozen=True)
+class Floor:
+    name: str
+    nbrs: tuple[tuple[int, ...], ...]     # unit adjacency
+    tile: tuple[int, ...]                  # unit -> tile
+    aisle: np.ndarray                      # per unit
+    pos: np.ndarray                        # unit centres, for drawing
+    ports: tuple[int, ...]
+    step: float = 1.0                      # length of one move
+
+    @property
+    def n(self) -> int:
+        return len(self.nbrs)
+
+    def bins(self) -> list[tuple[int, int, int]]:
+        """(bin unit, access aisle unit, depth) for every storage unit."""
+        out = []
+        members: dict[int, list[int]] = {}
+        for u, t in enumerate(self.tile):
+            if not self.aisle[u]:
+                members.setdefault(t, []).append(u)
+        for units in members.values():
+            inside = set(units)
+            faces = [u for u in units if any(self.aisle[v] for v in self.nbrs[u])]
+            dist, near = {u: 0 for u in faces}, {u: u for u in faces}
+            queue = deque(faces)
+            while queue:
+                u = queue.popleft()
+                for v in self.nbrs[u]:
+                    if v in inside and v not in dist:
+                        dist[v], near[v] = dist[u] + 1, near[u]
+                        queue.append(v)
+            for u in units:
+                f = near[u]
+                out.append((u, min(v for v in self.nbrs[f] if self.aisle[v]), dist[u] + 1))
+        return out
+
+
+def _finish(name, nbrs, tile, aisle_tile, pos, ports, step=1.0) -> Floor:
+    """Make undominated storage tiles aisle, then join the aisle tiles into one component (whole
+    tiles become bridges), both at tile level."""
+    ntiles = max(tile) + 1
+    tn = [set() for _ in range(ntiles)]
+    for u, vs in enumerate(nbrs):
+        for v in vs:
+            if tile[u] != tile[v]:
+                tn[tile[u]].add(tile[v])
+    tf = SimpleNamespace(n=ntiles, nbrs=[sorted(s) for s in tn])
+    a = np.array([aisle_tile(t) for t in range(ntiles)])
+    a |= np.array([not a[t] and not any(a[s] for s in tn[t]) for t in range(ntiles)])
+    a = bridged(tf, a)
+    return Floor(name, tuple(tuple(v) for v in nbrs), tuple(tile), a[list(tile)], pos,
+                 tuple(ports), step)
+
+
+def square_floor(pattern: str, k: int, W: int = 40, H: int = 40, ports: int = 4) -> Floor:
+    """``comb`` (k = 1 is aisle rows with two storage rows on unit squares) or ``basketweave``."""
+    def key(x, y):
+        if x == 0:
+            return ("cross", y)                                        # cross aisle units
+        if pattern == "comb":
+            r = y % (2 * k + 1)
+            return ("bar", x // k, y // (2 * k + 1)) if r == 0 else ("brick", x, y // (2 * k + 1), (r - 1) // k)
+        bx, by = x // k, y // k
+        return ("h", bx, by, y % k) if (bx + by) % 2 == 0 else ("v", bx, by, x % k)
+
+    keys = [key(x, y) for y in range(H) for x in range(W)]
+    ids = {kk: i for i, kk in enumerate(dict.fromkeys(keys))}
+    tile = [ids[kk] for kk in keys]
+    first = {}
+    for kk, t in ids.items():
+        first[t] = kk
+    def aisle_tile(t):
+        kk = first[t]
+        return kk[0] in ("cross", "bar") or (kk[0] == "h" and kk[3] == 0) or (kk[0] == "v" and kk[3] == 0)
+    idx = lambda x, y: y * W + x
+    nbrs = [[idx(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+             if 0 <= x + dx < W and 0 <= y + dy < H] for y in range(H) for x in range(W)]
+    pos = np.array([(x + 0.5, y + 0.5) for y in range(H) for x in range(W)])
+    port_units = [idx(0, round((i + 0.5) * H / ports)) for i in range(ports)]
+    return _finish(f"{pattern} 1×{k}", nbrs, tile, aisle_tile, pos, port_units)
+
+
+def hex_floor(W: int = 38, H: int = 43, ports: int = 4) -> Floor:
+    """Hexagons of area 1 in offset rows; every third row aisle, first column a cross aisle."""
+    s = sqrt(2 / sqrt(3))                                              # centre spacing at area 1
+    idx = lambda q, r: r * W + q
+    nbrs = []
+    for r in range(H):
+        for q in range(W):
+            o = r % 2
+            cand = [(q - 1, r), (q + 1, r), (q - 1 + o, r - 1), (q + o, r - 1), (q - 1 + o, r + 1), (q + o, r + 1)]
+            nbrs.append([idx(a, b) for a, b in cand if 0 <= a < W and 0 <= b < H])
+    tile = list(range(W * H))
+    pos = np.array([((q + 0.5 * (r % 2) + 0.5) * s, (r * sqrt(3) / 2 + 0.5) * s) for r in range(H) for q in range(W)])
+    port_units = [idx(0, round((i + 0.5) * H / ports)) for i in range(ports)]
+    return _finish("hexagons", nbrs, tile, lambda u: u % W == 0 or (u // W) % 3 == 0, pos, port_units, s)
+
+
+def _bfs(f: Floor, goal: int) -> np.ndarray:
+    dist = np.full(f.n, 1 << 30)
+    dist[goal] = 0
+    queue = deque([goal])
+    while queue:
+        u = queue.popleft()
+        for v in f.nbrs[u]:
+            if f.aisle[v] and dist[v] > dist[u] + 1:
+                dist[v] = dist[u] + 1
+                queue.append(v)
+    return dist
+
+
+def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handling: int = 1,
+             seed: int = 0, record: int = 0) -> dict:
+    """Returns picks per 1000 time units, mean cycle time, and (if ``record``) the first
+    ``record`` ticks of robot positions."""
+    rng = np.random.default_rng(seed)
+    bins = f.bins()
+    maps: dict[int, np.ndarray] = {}
+    dist = lambda g: maps[g] if g in maps else maps.setdefault(g, _bfs(f, g))
+    port_set = set(f.ports)
+    pos = [f.ports[i % len(f.ports)] for i in range(robots)]
+    occ: dict[int, int] = {}
+    goal, phase, timer, wait, depth, started = [0] * robots, ["go"] * robots, [i % 7 for i in range(robots)], [0] * robots, [1] * robots, [0] * robots
+
+    def new_task(i, t):
+        b, acc, d = bins[rng.integers(len(bins))]
+        goal[i], depth[i], phase[i], started[i] = acc, d, "go", t
+
+    for i in range(robots):
+        new_task(i, 0)
+    picks, cycles, frames = 0, [], []
+
+    def preferred(i):
+        dg = dist(goal[i])
+        return [v for v in f.nbrs[pos[i]] if f.aisle[v] and dg[v] == dg[pos[i]] - 1]
+
+    for t in range(ticks):
+        for i in rng.permutation(robots):
+            if timer[i] > 0:
+                timer[i] -= 1
+                continue
+            if pos[i] == goal[i]:
+                if phase[i] == "go":
+                    phase[i], timer[i] = "back", 1 + 2 * handling * (depth[i] - 1)
+                    goal[i] = min(f.ports, key=lambda p: dist(p)[pos[i]])
+                else:                                   # at the port: drop and start again
+                    if t >= warmup:
+                        picks += 1
+                        cycles.append(t - started[i])
+                    timer[i] = 1
+                    new_task(i, t)
+                continue
+            options = preferred(i)
+            free = [v for v in options if v in port_set or v not in occ]
+            if not free:
+                j = next((occ[v] for v in options if v in occ and timer[occ[v]] == 0
+                          and pos[i] in preferred(occ[v])), None)
+                if j is not None:                       # head-on: pass at a cost
+                    a, b = pos[i], pos[j]
+                    pos[i], pos[j] = b, a
+                    if a not in port_set: occ[a] = j
+                    if b not in port_set: occ[b] = i
+                    timer[i] = timer[j] = 2
+                    continue
+                wait[i] += 1
+                if wait[i] < 15:
+                    continue
+                free = [v for v in f.nbrs[pos[i]] if f.aisle[v] and (v in port_set or v not in occ)]
+                if not free:
+                    continue
+            v = free[rng.integers(len(free))]
+            occ.pop(pos[i], None)
+            pos[i], wait[i] = v, 0
+            if v not in port_set:
+                occ[v] = i
+        if t < record:
+            frames.append(list(pos))
+    span = (ticks - warmup) * f.step
+    return {"throughput": 1000 * picks / span, "cycle": float(np.mean(cycles)) * f.step if cycles else None,
+            "frames": frames}

@@ -1,0 +1,47 @@
+from collections import Counter
+
+import pytest
+
+from warehouse.picking import _bfs, hex_floor, simulate, square_floor
+
+FLOORS = {f.name: f for f in [square_floor("comb", k, 20, 20) for k in (1, 2, 4)]
+          + [square_floor("basketweave", k, 20, 20) for k in (2, 4)] + [hex_floor(16, 18)]}
+
+
+@pytest.mark.parametrize("name", FLOORS)
+def test_aisles_are_connected_and_every_bin_has_an_aisle_face(name):
+    f = FLOORS[name]
+    dist = _bfs(f, f.ports[0])
+    assert all(dist[u] < 1 << 29 for u in range(f.n) if f.aisle[u])
+    bins = f.bins()
+    assert len(bins) == (~f.aisle).sum() > 0
+    for b, acc, depth in bins:
+        assert f.aisle[acc] and not f.aisle[b] and depth >= 1
+        assert depth > 1 or acc in f.nbrs[b]
+
+
+@pytest.mark.parametrize("k", (1, 2, 3, 4))
+def test_comb_lanes_have_depths_one_to_k(k):
+    f = square_floor("comb", k, 24, 24)
+    assert max(d for _, _, d in f.bins()) == k
+    assert Counter(d for _, _, d in f.bins())[1] >= Counter(d for _, _, d in f.bins())[k]
+
+
+@pytest.mark.parametrize("name", FLOORS)
+def test_no_two_robots_share_a_unit_outside_the_ports(name):
+    f = FLOORS[name]
+    r = simulate(f, 12, ticks=400, warmup=0, record=400)
+    for frame in r["frames"]:
+        inside = [u for u in frame if u not in f.ports]
+        assert len(inside) == len(set(inside)) and all(f.aisle[u] for u in frame)
+
+
+def test_simulation_is_deterministic_and_picks():
+    f = FLOORS["comb 1×2"]
+    a, b = simulate(f, 4, 1500, 200, seed=3), simulate(f, 4, 1500, 200, seed=3)
+    assert a["throughput"] == b["throughput"] > 0
+
+
+def test_digging_costs_time():
+    f = FLOORS["comb 1×4"]
+    assert simulate(f, 1, 4000, 500, handling=10)["cycle"] > simulate(f, 1, 4000, 500, handling=1)["cycle"]
