@@ -1,0 +1,2876 @@
+[
+ {
+  "job": [
+   "puzzle",
+   16,
+   4,
+   false,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "single moves",
+  "escorts": 16,
+  "movers": 32,
+  "bins": 1584,
+  "throughput": 102.0,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   16,
+   4,
+   true,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "chained",
+  "escorts": 16,
+  "movers": 32,
+  "bins": 1584,
+  "throughput": 240.5,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   16,
+   8,
+   false,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "single moves",
+  "escorts": 16,
+  "movers": 64,
+  "bins": 1584,
+  "throughput": 98.0,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   16,
+   8,
+   true,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "chained",
+  "escorts": 16,
+  "movers": 64,
+  "bins": 1584,
+  "throughput": 258.5,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   160,
+   4,
+   false,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "single moves",
+  "escorts": 160,
+  "movers": 32,
+  "bins": 1440,
+  "throughput": 272.0,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   160,
+   4,
+   true,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "chained",
+  "escorts": 160,
+  "movers": 32,
+  "bins": 1440,
+  "throughput": 459.5,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   160,
+   8,
+   false,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "single moves",
+  "escorts": 160,
+  "movers": 64,
+  "bins": 1440,
+  "throughput": 499.5,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   160,
+   8,
+   true,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "chained",
+  "escorts": 160,
+  "movers": 64,
+  "bins": 1440,
+  "throughput": 808.5,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   320,
+   4,
+   false,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "single moves",
+  "escorts": 320,
+  "movers": 32,
+  "bins": 1280,
+  "throughput": 325.5,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   320,
+   4,
+   true,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "chained",
+  "escorts": 320,
+  "movers": 32,
+  "bins": 1280,
+  "throughput": 459.0,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   320,
+   8,
+   false,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "single moves",
+  "escorts": 320,
+  "movers": 64,
+  "bins": 1280,
+  "throughput": 586.5,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   320,
+   8,
+   true,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "chained",
+  "escorts": 320,
+  "movers": 64,
+  "bins": 1280,
+  "throughput": 828.5,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   40,
+   4,
+   false,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "single moves",
+  "escorts": 40,
+  "movers": 32,
+  "bins": 1560,
+  "throughput": 219.5,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   40,
+   4,
+   true,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "chained",
+  "escorts": 40,
+  "movers": 32,
+  "bins": 1560,
+  "throughput": 427.0,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   40,
+   8,
+   false,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "single moves",
+  "escorts": 40,
+  "movers": 64,
+  "bins": 1560,
+  "throughput": 256.5,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   40,
+   8,
+   true,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "chained",
+  "escorts": 40,
+  "movers": 64,
+  "bins": 1560,
+  "throughput": 599.5,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   80,
+   4,
+   false,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "single moves",
+  "escorts": 80,
+  "movers": 32,
+  "bins": 1520,
+  "throughput": 234.0,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   80,
+   4,
+   true,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "chained",
+  "escorts": 80,
+  "movers": 32,
+  "bins": 1520,
+  "throughput": 444.0,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   80,
+   8,
+   false,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "single moves",
+  "escorts": 80,
+  "movers": 64,
+  "bins": 1520,
+  "throughput": 423.5,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   80,
+   8,
+   true,
+   0
+  ],
+  "design": "puzzle",
+  "variant": "chained",
+  "escorts": 80,
+  "movers": 64,
+  "bins": 1520,
+  "throughput": 814.0,
+  "actuators": "1600 conveyor modules",
+  "seed": 0
+ },
+ {
+  "job": [
+   "puzzle",
+   80,
+   8,
+   true,
+   1
+  ],
+  "design": "puzzle",
+  "seed": 1,
+  "variant": "chained",
+  "escorts": 80,
+  "movers": 64,
+  "bins": 1520,
+  "throughput": 800.5,
+  "actuators": "1600 conveyor modules"
+ },
+ {
+  "job": [
+   "puzzle",
+   80,
+   8,
+   true,
+   2
+  ],
+  "design": "puzzle",
+  "seed": 2,
+  "variant": "chained",
+  "escorts": 80,
+  "movers": 64,
+  "bins": 1520,
+  "throughput": 808.5,
+  "actuators": "1600 conveyor modules"
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   1,
+   0,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 1,
+  "lift": 0,
+  "movers": 32,
+  "bins": 988,
+  "throughput": 653.5,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   1,
+   0,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 1,
+  "lift": 0,
+  "movers": 64,
+  "bins": 988,
+  "throughput": 990.0,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   1,
+   0,
+   64,
+   1
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 1,
+  "lift": 0,
+  "seed": 1,
+  "movers": 64,
+  "bins": 988,
+  "throughput": 973.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   1,
+   0,
+   64,
+   2
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 1,
+  "lift": 0,
+  "seed": 2,
+  "movers": 64,
+  "bins": 988,
+  "throughput": 959.0,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   1,
+   2,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 1,
+  "lift": 2,
+  "movers": 32,
+  "bins": 988,
+  "throughput": 588.5,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   1,
+   2,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 1,
+  "lift": 2,
+  "movers": 64,
+  "bins": 988,
+  "throughput": 920.0,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   1,
+   2,
+   64,
+   1
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 1,
+  "lift": 2,
+  "seed": 1,
+  "movers": 64,
+  "bins": 988,
+  "throughput": 910.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   1,
+   2,
+   64,
+   2
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 1,
+  "lift": 2,
+  "seed": 2,
+  "movers": 64,
+  "bins": 988,
+  "throughput": 892.0,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   4,
+   0,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 4,
+  "lift": 0,
+  "movers": 32,
+  "bins": 3952,
+  "throughput": 637.5,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   4,
+   0,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 4,
+  "lift": 0,
+  "movers": 64,
+  "bins": 3952,
+  "throughput": 982.0,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   4,
+   0,
+   64,
+   1
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 4,
+  "lift": 0,
+  "seed": 1,
+  "movers": 64,
+  "bins": 3952,
+  "throughput": 1006.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   4,
+   0,
+   64,
+   2
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 4,
+  "lift": 0,
+  "seed": 2,
+  "movers": 64,
+  "bins": 3952,
+  "throughput": 999.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   4,
+   2,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 4,
+  "lift": 2,
+  "movers": 32,
+  "bins": 3952,
+  "throughput": 533.0,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   4,
+   2,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 4,
+  "lift": 2,
+  "movers": 64,
+  "bins": 3952,
+  "throughput": 811.5,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   4,
+   2,
+   64,
+   1
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 4,
+  "lift": 2,
+  "seed": 1,
+  "movers": 64,
+  "bins": 3952,
+  "throughput": 796.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   4,
+   2,
+   64,
+   2
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 4,
+  "lift": 2,
+  "seed": 2,
+  "movers": 64,
+  "bins": 3952,
+  "throughput": 807.0,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   8,
+   0,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 8,
+  "lift": 0,
+  "movers": 32,
+  "bins": 7904,
+  "throughput": 660.5,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   8,
+   0,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 8,
+  "lift": 0,
+  "movers": 64,
+  "bins": 7904,
+  "throughput": 977.0,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   8,
+   0,
+   64,
+   1
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 8,
+  "lift": 0,
+  "seed": 1,
+  "movers": 64,
+  "bins": 7904,
+  "throughput": 994.0,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   8,
+   0,
+   64,
+   2
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 8,
+  "lift": 0,
+  "seed": 2,
+  "movers": 64,
+  "bins": 7904,
+  "throughput": 994.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   8,
+   2,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 8,
+  "lift": 2,
+  "movers": 32,
+  "bins": 7904,
+  "throughput": 476.0,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   8,
+   2,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 8,
+  "lift": 2,
+  "movers": 64,
+  "bins": 7904,
+  "throughput": 716.0,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   8,
+   2,
+   64,
+   1
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 8,
+  "lift": 2,
+  "seed": 1,
+  "movers": 64,
+  "bins": 7904,
+  "throughput": 722.0,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "racks",
+   1,
+   8,
+   2,
+   64,
+   2
+  ],
+  "design": "racks",
+  "depth": 1,
+  "levels": 8,
+  "lift": 2,
+  "seed": 2,
+  "movers": 64,
+  "bins": 7904,
+  "throughput": 717.0,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "racks",
+   2,
+   1,
+   0,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 2,
+  "levels": 1,
+  "lift": 0,
+  "movers": 32,
+  "bins": 1142,
+  "throughput": 573.0,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   2,
+   1,
+   0,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 2,
+  "levels": 1,
+  "lift": 0,
+  "movers": 64,
+  "bins": 1142,
+  "throughput": 810.0,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   2,
+   1,
+   0,
+   64,
+   1
+  ],
+  "design": "racks",
+  "depth": 2,
+  "levels": 1,
+  "lift": 0,
+  "seed": 1,
+  "movers": 64,
+  "bins": 1142,
+  "throughput": 808.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "racks",
+   2,
+   1,
+   0,
+   64,
+   2
+  ],
+  "design": "racks",
+  "depth": 2,
+  "levels": 1,
+  "lift": 0,
+  "seed": 2,
+  "movers": 64,
+  "bins": 1142,
+  "throughput": 814.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "racks",
+   2,
+   1,
+   2,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 2,
+  "levels": 1,
+  "lift": 2,
+  "movers": 32,
+  "bins": 1142,
+  "throughput": 513.0,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   2,
+   1,
+   2,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 2,
+  "levels": 1,
+  "lift": 2,
+  "movers": 64,
+  "bins": 1142,
+  "throughput": 762.0,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   2,
+   4,
+   0,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 2,
+  "levels": 4,
+  "lift": 0,
+  "movers": 32,
+  "bins": 4568,
+  "throughput": 563.0,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   2,
+   4,
+   0,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 2,
+  "levels": 4,
+  "lift": 0,
+  "movers": 64,
+  "bins": 4568,
+  "throughput": 805.5,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   2,
+   4,
+   2,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 2,
+  "levels": 4,
+  "lift": 2,
+  "movers": 32,
+  "bins": 4568,
+  "throughput": 449.0,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   2,
+   4,
+   2,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 2,
+  "levels": 4,
+  "lift": 2,
+  "movers": 64,
+  "bins": 4568,
+  "throughput": 627.0,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   2,
+   8,
+   0,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 2,
+  "levels": 8,
+  "lift": 0,
+  "movers": 32,
+  "bins": 9136,
+  "throughput": 563.0,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   2,
+   8,
+   0,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 2,
+  "levels": 8,
+  "lift": 0,
+  "movers": 64,
+  "bins": 9136,
+  "throughput": 833.0,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   2,
+   8,
+   2,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 2,
+  "levels": 8,
+  "lift": 2,
+  "movers": 32,
+  "bins": 9136,
+  "throughput": 389.0,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   2,
+   8,
+   2,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 2,
+  "levels": 8,
+  "lift": 2,
+  "movers": 64,
+  "bins": 9136,
+  "throughput": 525.5,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   1,
+   0,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 4,
+  "levels": 1,
+  "lift": 0,
+  "movers": 32,
+  "bins": 1330,
+  "throughput": 400.5,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   1,
+   0,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 4,
+  "levels": 1,
+  "lift": 0,
+  "movers": 64,
+  "bins": 1330,
+  "throughput": 485.5,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   1,
+   0,
+   64,
+   1
+  ],
+  "design": "racks",
+  "depth": 4,
+  "levels": 1,
+  "lift": 0,
+  "seed": 1,
+  "movers": 64,
+  "bins": 1330,
+  "throughput": 458.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   1,
+   0,
+   64,
+   2
+  ],
+  "design": "racks",
+  "depth": 4,
+  "levels": 1,
+  "lift": 0,
+  "seed": 2,
+  "movers": 64,
+  "bins": 1330,
+  "throughput": 500.0,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   1,
+   2,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 4,
+  "levels": 1,
+  "lift": 2,
+  "movers": 32,
+  "bins": 1330,
+  "throughput": 348.5,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   1,
+   2,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 4,
+  "levels": 1,
+  "lift": 2,
+  "movers": 64,
+  "bins": 1330,
+  "throughput": 432.5,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   4,
+   0,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 4,
+  "levels": 4,
+  "lift": 0,
+  "movers": 32,
+  "bins": 5320,
+  "throughput": 400.5,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   4,
+   0,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 4,
+  "levels": 4,
+  "lift": 0,
+  "movers": 64,
+  "bins": 5320,
+  "throughput": 485.5,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   4,
+   2,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 4,
+  "levels": 4,
+  "lift": 2,
+  "movers": 32,
+  "bins": 5320,
+  "throughput": 306.5,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   4,
+   2,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 4,
+  "levels": 4,
+  "lift": 2,
+  "movers": 64,
+  "bins": 5320,
+  "throughput": 366.5,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   8,
+   0,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 4,
+  "levels": 8,
+  "lift": 0,
+  "movers": 32,
+  "bins": 10640,
+  "throughput": 400.5,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   8,
+   0,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 4,
+  "levels": 8,
+  "lift": 0,
+  "movers": 64,
+  "bins": 10640,
+  "throughput": 485.5,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   8,
+   2,
+   32,
+   0
+  ],
+  "design": "racks",
+  "depth": 4,
+  "levels": 8,
+  "lift": 2,
+  "movers": 32,
+  "bins": 10640,
+  "throughput": 265.5,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   8,
+   2,
+   64,
+   0
+  ],
+  "design": "racks",
+  "depth": 4,
+  "levels": 8,
+  "lift": 2,
+  "movers": 64,
+  "bins": 10640,
+  "throughput": 305.5,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   1,
+   0,
+   "oneway",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 1,
+  "lift": 0,
+  "lanes": "oneway",
+  "movers": 32,
+  "bins": 1626,
+  "throughput": 823.1,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   1,
+   0,
+   "oneway",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 1,
+  "lift": 0,
+  "lanes": "oneway",
+  "movers": 64,
+  "bins": 1626,
+  "throughput": 1636.0,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   1,
+   0,
+   "open",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 1,
+  "lift": 0,
+  "lanes": "open",
+  "movers": 32,
+  "bins": 1626,
+  "throughput": 871.0,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   1,
+   0,
+   "open",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 1,
+  "lift": 0,
+  "lanes": "open",
+  "movers": 64,
+  "bins": 1626,
+  "throughput": 1722.1,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   1,
+   0,
+   "open",
+   64,
+   1
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 1,
+  "lift": 0,
+  "lanes": "open",
+  "seed": 1,
+  "movers": 64,
+  "bins": 1626,
+  "throughput": 1724.9,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   1,
+   0,
+   "open",
+   64,
+   2
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 1,
+  "lift": 0,
+  "lanes": "open",
+  "seed": 2,
+  "movers": 64,
+  "bins": 1626,
+  "throughput": 1686.3,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   1,
+   2,
+   "oneway",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 1,
+  "lift": 2,
+  "lanes": "oneway",
+  "movers": 32,
+  "bins": 1626,
+  "throughput": 735.2,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   1,
+   2,
+   "oneway",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 1,
+  "lift": 2,
+  "lanes": "oneway",
+  "movers": 64,
+  "bins": 1626,
+  "throughput": 1449.9,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   1,
+   2,
+   "open",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 1,
+  "lift": 2,
+  "lanes": "open",
+  "movers": 32,
+  "bins": 1626,
+  "throughput": 762.2,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   1,
+   2,
+   "open",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 1,
+  "lift": 2,
+  "lanes": "open",
+  "movers": 64,
+  "bins": 1626,
+  "throughput": 1520.1,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   1,
+   2,
+   "open",
+   64,
+   1
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 1,
+  "lift": 2,
+  "lanes": "open",
+  "seed": 1,
+  "movers": 64,
+  "bins": 1626,
+  "throughput": 1525.7,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   1,
+   2,
+   "open",
+   64,
+   2
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 1,
+  "lift": 2,
+  "lanes": "open",
+  "seed": 2,
+  "movers": 64,
+  "bins": 1626,
+  "throughput": 1495.9,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   4,
+   0,
+   "oneway",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 4,
+  "lift": 0,
+  "lanes": "oneway",
+  "movers": 32,
+  "bins": 6504,
+  "throughput": 647.2,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   4,
+   0,
+   "oneway",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 4,
+  "lift": 0,
+  "lanes": "oneway",
+  "movers": 64,
+  "bins": 6504,
+  "throughput": 1276.3,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   4,
+   0,
+   "open",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 4,
+  "lift": 0,
+  "lanes": "open",
+  "movers": 32,
+  "bins": 6504,
+  "throughput": 669.1,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   4,
+   0,
+   "open",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 4,
+  "lift": 0,
+  "lanes": "open",
+  "movers": 64,
+  "bins": 6504,
+  "throughput": 1332.2,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   4,
+   0,
+   "open",
+   64,
+   1
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 4,
+  "lift": 0,
+  "lanes": "open",
+  "seed": 1,
+  "movers": 64,
+  "bins": 6504,
+  "throughput": 1319.1,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   4,
+   0,
+   "open",
+   64,
+   2
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 4,
+  "lift": 0,
+  "lanes": "open",
+  "seed": 2,
+  "movers": 64,
+  "bins": 6504,
+  "throughput": 1301.9,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   4,
+   2,
+   "oneway",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 4,
+  "lift": 2,
+  "lanes": "oneway",
+  "movers": 32,
+  "bins": 6504,
+  "throughput": 560.7,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   4,
+   2,
+   "oneway",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 4,
+  "lift": 2,
+  "lanes": "oneway",
+  "movers": 64,
+  "bins": 6504,
+  "throughput": 1088.3,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   4,
+   2,
+   "open",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 4,
+  "lift": 2,
+  "lanes": "open",
+  "movers": 32,
+  "bins": 6504,
+  "throughput": 590.9,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   4,
+   2,
+   "open",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 4,
+  "lift": 2,
+  "lanes": "open",
+  "movers": 64,
+  "bins": 6504,
+  "throughput": 1116.3,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   4,
+   2,
+   "open",
+   64,
+   1
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 4,
+  "lift": 2,
+  "lanes": "open",
+  "seed": 1,
+  "movers": 64,
+  "bins": 6504,
+  "throughput": 1126.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   4,
+   2,
+   "open",
+   64,
+   2
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 4,
+  "lift": 2,
+  "lanes": "open",
+  "seed": 2,
+  "movers": 64,
+  "bins": 6504,
+  "throughput": 1147.9,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   8,
+   0,
+   "oneway",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 8,
+  "lift": 0,
+  "lanes": "oneway",
+  "movers": 32,
+  "bins": 13008,
+  "throughput": 506.7,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   8,
+   0,
+   "oneway",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 8,
+  "lift": 0,
+  "lanes": "oneway",
+  "movers": 64,
+  "bins": 13008,
+  "throughput": 998.1,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   8,
+   0,
+   "open",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 8,
+  "lift": 0,
+  "lanes": "open",
+  "movers": 32,
+  "bins": 13008,
+  "throughput": 513.2,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   8,
+   0,
+   "open",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 8,
+  "lift": 0,
+  "lanes": "open",
+  "movers": 64,
+  "bins": 13008,
+  "throughput": 1023.7,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   8,
+   0,
+   "open",
+   64,
+   1
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 8,
+  "lift": 0,
+  "lanes": "open",
+  "seed": 1,
+  "movers": 64,
+  "bins": 13008,
+  "throughput": 996.7,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   8,
+   0,
+   "open",
+   64,
+   2
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 8,
+  "lift": 0,
+  "lanes": "open",
+  "seed": 2,
+  "movers": 64,
+  "bins": 13008,
+  "throughput": 1041.3,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   8,
+   2,
+   "oneway",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 8,
+  "lift": 2,
+  "lanes": "oneway",
+  "movers": 32,
+  "bins": 13008,
+  "throughput": 368.5,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   8,
+   2,
+   "oneway",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 8,
+  "lift": 2,
+  "lanes": "oneway",
+  "movers": 64,
+  "bins": 13008,
+  "throughput": 735.2,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   8,
+   2,
+   "open",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 8,
+  "lift": 2,
+  "lanes": "open",
+  "movers": 32,
+  "bins": 13008,
+  "throughput": 374.6,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   8,
+   2,
+   "open",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 8,
+  "lift": 2,
+  "lanes": "open",
+  "movers": 64,
+  "bins": 13008,
+  "throughput": 727.3,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   8,
+   2,
+   "open",
+   64,
+   1
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 8,
+  "lift": 2,
+  "lanes": "open",
+  "seed": 1,
+  "movers": 64,
+  "bins": 13008,
+  "throughput": 701.2,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "hexagonal",
+   8,
+   2,
+   "open",
+   64,
+   2
+  ],
+  "design": "stack grid",
+  "shape": "hexagonal",
+  "stack": 8,
+  "lift": 2,
+  "lanes": "open",
+  "seed": 2,
+  "movers": 64,
+  "bins": 13008,
+  "throughput": 737.0,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   1,
+   0,
+   "oneway",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 1,
+  "lift": 0,
+  "lanes": "oneway",
+  "movers": 32,
+  "bins": 1592,
+  "throughput": 770.0,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   1,
+   0,
+   "oneway",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 1,
+  "lift": 0,
+  "lanes": "oneway",
+  "movers": 64,
+  "bins": 1592,
+  "throughput": 1508.0,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   1,
+   0,
+   "open",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 1,
+  "lift": 0,
+  "lanes": "open",
+  "movers": 32,
+  "bins": 1592,
+  "throughput": 789.5,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   1,
+   0,
+   "open",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 1,
+  "lift": 0,
+  "lanes": "open",
+  "movers": 64,
+  "bins": 1592,
+  "throughput": 1583.0,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   1,
+   0,
+   "open",
+   64,
+   1
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 1,
+  "lift": 0,
+  "lanes": "open",
+  "seed": 1,
+  "movers": 64,
+  "bins": 1592,
+  "throughput": 1586.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   1,
+   0,
+   "open",
+   64,
+   2
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 1,
+  "lift": 0,
+  "lanes": "open",
+  "seed": 2,
+  "movers": 64,
+  "bins": 1592,
+  "throughput": 1582.0,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   1,
+   2,
+   "oneway",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 1,
+  "lift": 2,
+  "lanes": "oneway",
+  "movers": 32,
+  "bins": 1592,
+  "throughput": 681.0,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   1,
+   2,
+   "oneway",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 1,
+  "lift": 2,
+  "lanes": "oneway",
+  "movers": 64,
+  "bins": 1592,
+  "throughput": 1366.0,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   1,
+   2,
+   "open",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 1,
+  "lift": 2,
+  "lanes": "open",
+  "movers": 32,
+  "bins": 1592,
+  "throughput": 733.5,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   1,
+   2,
+   "open",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 1,
+  "lift": 2,
+  "lanes": "open",
+  "movers": 64,
+  "bins": 1592,
+  "throughput": 1435.5,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   1,
+   2,
+   "open",
+   64,
+   1
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 1,
+  "lift": 2,
+  "lanes": "open",
+  "seed": 1,
+  "movers": 64,
+  "bins": 1592,
+  "throughput": 1421.0,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   1,
+   2,
+   "open",
+   64,
+   2
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 1,
+  "lift": 2,
+  "lanes": "open",
+  "seed": 2,
+  "movers": 64,
+  "bins": 1592,
+  "throughput": 1434.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   4,
+   0,
+   "oneway",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 4,
+  "lift": 0,
+  "lanes": "oneway",
+  "movers": 32,
+  "bins": 6368,
+  "throughput": 591.0,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   4,
+   0,
+   "oneway",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 4,
+  "lift": 0,
+  "lanes": "oneway",
+  "movers": 64,
+  "bins": 6368,
+  "throughput": 1151.5,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   4,
+   0,
+   "open",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 4,
+  "lift": 0,
+  "lanes": "open",
+  "movers": 32,
+  "bins": 6368,
+  "throughput": 622.0,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   4,
+   0,
+   "open",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 4,
+  "lift": 0,
+  "lanes": "open",
+  "movers": 64,
+  "bins": 6368,
+  "throughput": 1227.0,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   4,
+   0,
+   "open",
+   64,
+   1
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 4,
+  "lift": 0,
+  "lanes": "open",
+  "seed": 1,
+  "movers": 64,
+  "bins": 6368,
+  "throughput": 1212.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   4,
+   0,
+   "open",
+   64,
+   2
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 4,
+  "lift": 0,
+  "lanes": "open",
+  "seed": 2,
+  "movers": 64,
+  "bins": 6368,
+  "throughput": 1189.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   4,
+   2,
+   "oneway",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 4,
+  "lift": 2,
+  "lanes": "oneway",
+  "movers": 32,
+  "bins": 6368,
+  "throughput": 524.5,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   4,
+   2,
+   "oneway",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 4,
+  "lift": 2,
+  "lanes": "oneway",
+  "movers": 64,
+  "bins": 6368,
+  "throughput": 1014.0,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   4,
+   2,
+   "open",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 4,
+  "lift": 2,
+  "lanes": "open",
+  "movers": 32,
+  "bins": 6368,
+  "throughput": 555.5,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   4,
+   2,
+   "open",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 4,
+  "lift": 2,
+  "lanes": "open",
+  "movers": 64,
+  "bins": 6368,
+  "throughput": 1075.5,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   4,
+   2,
+   "open",
+   64,
+   1
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 4,
+  "lift": 2,
+  "lanes": "open",
+  "seed": 1,
+  "movers": 64,
+  "bins": 6368,
+  "throughput": 1050.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   4,
+   2,
+   "open",
+   64,
+   2
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 4,
+  "lift": 2,
+  "lanes": "open",
+  "seed": 2,
+  "movers": 64,
+  "bins": 6368,
+  "throughput": 1067.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   8,
+   0,
+   "oneway",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 8,
+  "lift": 0,
+  "lanes": "oneway",
+  "movers": 32,
+  "bins": 12736,
+  "throughput": 472.0,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   8,
+   0,
+   "oneway",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 8,
+  "lift": 0,
+  "lanes": "oneway",
+  "movers": 64,
+  "bins": 12736,
+  "throughput": 922.5,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   8,
+   0,
+   "open",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 8,
+  "lift": 0,
+  "lanes": "open",
+  "movers": 32,
+  "bins": 12736,
+  "throughput": 506.5,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   8,
+   0,
+   "open",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 8,
+  "lift": 0,
+  "lanes": "open",
+  "movers": 64,
+  "bins": 12736,
+  "throughput": 991.5,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   8,
+   0,
+   "open",
+   64,
+   1
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 8,
+  "lift": 0,
+  "lanes": "open",
+  "seed": 1,
+  "movers": 64,
+  "bins": 12736,
+  "throughput": 965.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   8,
+   0,
+   "open",
+   64,
+   2
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 8,
+  "lift": 0,
+  "lanes": "open",
+  "seed": 2,
+  "movers": 64,
+  "bins": 12736,
+  "throughput": 952.0,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   8,
+   2,
+   "oneway",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 8,
+  "lift": 2,
+  "lanes": "oneway",
+  "movers": 32,
+  "bins": 12736,
+  "throughput": 357.0,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   8,
+   2,
+   "oneway",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 8,
+  "lift": 2,
+  "lanes": "oneway",
+  "movers": 64,
+  "bins": 12736,
+  "throughput": 685.5,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   8,
+   2,
+   "open",
+   32,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 8,
+  "lift": 2,
+  "lanes": "open",
+  "movers": 32,
+  "bins": 12736,
+  "throughput": 359.0,
+  "actuators": "32 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   8,
+   2,
+   "open",
+   64,
+   0
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 8,
+  "lift": 2,
+  "lanes": "open",
+  "movers": 64,
+  "bins": 12736,
+  "throughput": 690.0,
+  "actuators": "64 robots",
+  "seed": 0
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   8,
+   2,
+   "open",
+   64,
+   1
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 8,
+  "lift": 2,
+  "lanes": "open",
+  "seed": 1,
+  "movers": 64,
+  "bins": 12736,
+  "throughput": 687.5,
+  "actuators": "64 robots"
+ },
+ {
+  "job": [
+   "stack grid",
+   "square",
+   8,
+   2,
+   "open",
+   64,
+   2
+  ],
+  "design": "stack grid",
+  "shape": "square",
+  "stack": 8,
+  "lift": 2,
+  "lanes": "open",
+  "seed": 2,
+  "movers": 64,
+  "bins": 12736,
+  "throughput": 718.0,
+  "actuators": "64 robots"
+ }
+]

@@ -156,6 +156,11 @@ connections to tiling and dynamical-systems theory.
   area A and diameter ≤ D, c = (aisle share)·D²/A ≥ 4/(7π + 2) ≈ 0.171 (and ≥ 1/(2 + π) for thin
   tiles), via W5, Steiner and per ≤ 2D + 4A/D; a comb of 1×4 bricks has c = 17/36, settled
   exactly by W5. Prose proofs; constructions checked exactly.
+- [Challengers to aisle racks, on one footprint](docs/research/2026-12-17-warehouse-challengers.md)
+  (2026-12-17): stack grids (robots on top, hexagonal or square) and puzzle storage against
+  single-depth racks of the same height, same fleet and lift speed. Simulated: stack grids store
+  1.65× the bins and pick faster up to 8 high, where picks tie; hexagons pick 3–9% faster than
+  squares; puzzle storage beats one-level racks on bins but loses to the stack grid on both counts.
 - [Traffic nets](docs/research/2026-11-24-traffic-nets.md) (2026-11-24): one executable Lean
   object, with routes, entry gates and a merge order, of which BML and the signal/roundabout
   grids are instances. Lean proves for every net that a state is stuck iff no tick of one gate
@@ -255,6 +260,8 @@ connections to tiling and dynamical-systems theory.
   an exact CP-SAT optimiser (`pip install -r requirements-warehouse.txt`); `warehouse/tilings.py`
   builds the 11 Archimedean tilings and their Laves duals as periodic floors. `warehouse/polyominoes.py`
   builds periodic tilings by unit-square tiles that need not meet edge to edge, such as the basketweave.
+  `warehouse/picking.py` simulates robots picking on aisle floors (with rack levels), and hexagonal
+  and square stack grids; `warehouse/puzzle.py` simulates puzzle-based storage.
 - `bml/mixed.py` — signals and roundabouts on one grid: the tick kernel, the least-gridlock
   formula with its blocker-graph check, extremal and random placements, and the junction budget.
 - `bml/roundabout.py` — the roundabout variant: synchronous yield kernel, static free-flow

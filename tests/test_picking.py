@@ -395,3 +395,17 @@ def test_square_stack_grid_lanes_point_four_ways():
 def test_open_lanes_are_two_way_everywhere(make):
     f = make(12, 10, stack=1, ports=4, lanes="open")
     assert all(u in f.succ[v] for u in range(f.n) for v in f.succ[u])
+
+
+def test_rack_levels_multiply_bins_and_climb_linearly_without_digging():
+    from dataclasses import replace
+    f = square_floor("comb", 1, ports=4)
+    tall = replace(f, levels=3)
+    flat, s = f.bins(), tall.slots()
+    assert len(s) == 3 * len(flat) and {h for *_, h in s} == {1, 2, 3}
+    assert {d for _, _, d, _ in s} == {d for _, _, d in flat} == {1}          # single depth: no digging
+    assert dig_time(1, 10, 2, 3) == 12 and dig_time(3, 10, 2) == 2 * 10 * 2 + 2 * 2 * 9
+
+
+def test_stack_slots_climb_depth_squared():
+    assert all(c == d * d for _, _, d, c in STACKS[4].slots())

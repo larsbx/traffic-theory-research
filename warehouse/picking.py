@@ -81,6 +81,7 @@ class Floor:
     heading: np.ndarray | None = None      # per unit: allowed direction (n×2), zero for two-way
     arcs: tuple[tuple[int, ...], ...] | None = None   # explicit one-way links (stack grids)
     stack: int = 0                         # bins per stack, if every non-port unit is a stack
+    levels: int = 1                        # rack levels above every storage unit (aisle floors)
     ring_cells: frozenset = frozenset()
 
     @property
@@ -112,9 +113,19 @@ class Floor:
                     out[v].append(u)
         return tuple(map(tuple, out))
 
+    def slots(self) -> list[tuple[int, int, int, int]]:
+        """(bin, access unit, depth, climb) for every bin. Depth counts the bins to move aside plus
+        one; climb counts the levels the gripper travels, each way. Digging a stack's bin at depth d
+        lifts it and the d − 1 bins above it, about d² levels; a rack bin on level l (1 = floor)
+        is the only one lifted, l levels, and digging along its lane happens on that level."""
+        if self.stack:
+            return [(b, a, d, d * d) for b, a, d in self.bins()]
+        L = self.levels
+        return [(b * L + l, a, d, l + 1) for b, a, d in self.bins() for l in range(L)]
+
     def bins(self) -> list[tuple[int, int, int]]:
         """(bin unit, access aisle unit, depth) for every storage unit; on a stack grid, (bin id, its
-        cell, depth from the top) for every bin."""
+        cell, depth from the top) for every bin. Rack levels are in ``slots``."""
         if self.stack:
             ports = set(self.ports)
             return [(c * self.stack + j, c, j + 1) for c in range(self.n) if c not in ports for j in range(self.stack)]
@@ -358,13 +369,13 @@ def _bfs_avoiding(f: Floor, goal: int, blocked) -> np.ndarray:
 ABC = ((0.2, 0.8), (0.3, 0.15), (0.5, 0.05))       # (share of SKUs, share of picks) per class
 
 
-def dig_time(depth: int, handling: int, lift: float = 0) -> float:
+def dig_time(depth: int, handling: int, lift: float = 0, climb: int | None = None) -> float:
     """Extra ticks to dig out a bin at ``depth`` (1 = top or face): move the bins above it out and
-    back, and lift each one, and the bin itself, through the stack."""
-    return 2 * handling * (depth - 1) + 2 * lift * depth * depth
+    back, and drive the gripper ``climb`` levels up and down (depth², as in a stack, by default)."""
+    return 2 * handling * (depth - 1) + 2 * lift * (depth * depth if climb is None else climb)
 
 
-def slot(f: Floor, bins: list[tuple[int, int, int]], policy: str, handling: int, rng,
+def slot(f: Floor, bins: list[tuple[int, ...]], policy: str, handling: int, rng,
          abc=ABC, lift: float = 0) -> np.ndarray:
     """Class index (0 = A, 1 = B, 2 = C) of every bin, in ``bins`` order."""
     counts = np.diff(np.round(np.cumsum([0] + [s for s, _ in abc]) * len(bins)).astype(int))
@@ -372,10 +383,10 @@ def slot(f: Floor, bins: list[tuple[int, int, int]], policy: str, handling: int,
     if policy == "random":
         return rng.permutation(labels)
     each = np.array([_bfs(f, p) for p in f.ports])
-    cost = np.array([2 * each[:, a].min() * f.step + dig_time(d, handling, lift) for _, a, d in bins])
+    cost = np.array([2 * each[:, b[1]].min() * f.step + dig_time(b[2], handling, lift, *b[3:4]) for b in bins])
     order = np.argsort(cost, kind="stable")
     if policy == "balanced":       # equal shares of every class per port: deal each port's bins in turn
-        home = np.array([each[:, a].argmin() for _, a, _ in bins])
+        home = np.array([each[:, b[1]].argmin() for b in bins])
         queues = [[b for b in order if home[b] == q] for q in range(len(f.ports))]
         order = [q[i] for i in range(max(map(len, queues))) for q in queues if i < len(q)]
     out = np.empty(len(bins), int)
@@ -384,16 +395,17 @@ def slot(f: Floor, bins: list[tuple[int, int, int]], policy: str, handling: int,
 
 
 def _tasks(f: Floor, handling: int, slotting: str, abc, lift: float, rng):
-    """A draw() of the next pick, (access unit, depth), by class share, then uniformly in the class."""
-    bins = f.bins()
+    """A draw() of the next pick, (access unit, ticks spent there), by class share, then uniformly in
+    the class."""
+    bins = f.slots()
     cls = slot(f, bins, slotting, handling, rng, abc, lift)
     members = [np.flatnonzero(cls == c) for c in range(len(abc))]
     share = np.array([p for _, p in abc])
 
     def draw():
         m = members[rng.choice(len(share), p=share)]
-        _, acc, d = bins[m[rng.integers(len(m))]]
-        return acc, d
+        _, acc, d, h = bins[m[rng.integers(len(m))]]
+        return acc, 1 + round(dig_time(d, handling, lift, h))
     return draw
 
 
@@ -437,7 +449,7 @@ def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handli
                 continue
             if pos[i] == goal[i]:
                 if phase[i] == "go":
-                    phase[i], timer[i] = "back", 1 + round(dig_time(depth[i], handling, lift))
+                    phase[i], timer[i] = "back", depth[i]
                     via[i] = None
                     goal[i] = min(f.ports, key=lambda p: dist(p)[pos[i]])
                 else:                                   # at the port: drop and start again
@@ -563,7 +575,7 @@ def simulate_reserved(f: Floor, robots: int, ticks: int = 3000, warmup: int = 50
             if task[i] is None:
                 task[i], started[i] = draw(), t
             goal, d = task[i]
-            cells = plan(i, at[i], t, goal, 1 + round(dig_time(d, handling, lift)))
+            cells = plan(i, at[i], t, goal, d)
             if cells is None:
                 continue                                                # wait at the port, try again
             for j, c in enumerate(cells, t + 1):

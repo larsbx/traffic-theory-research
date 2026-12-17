@@ -369,6 +369,9 @@ are deep.
 
 ## 7. The hexagonal stack grid, simulated
 
+> **Superseded.** This section and §8 compare the stack grid with hexagon aisle rows one level high, which is not a
+> warehouse design. The [challengers note](2026-12-17-warehouse-challengers.md) compares it with racks of the same height.
+
 Everything above, including the "hexagons" floor, keeps robots on the floor: `hex_floor` is
 *hexagon aisle rows*, every third row of hexagons an aisle, the rows between storage. The
 hexagonal stack grid of the earlier note (W3, W4) is a different system, and until now it had not
