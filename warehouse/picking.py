@@ -38,6 +38,16 @@ neighbouring lines alternate, and a one-way ring road runs round the edge, so ev
 neighbouring cells is one-way. The ports sit on the ring and hold no stack; a bin at depth d in its
 stack (1 = top) costs 2·handling·(d − 1) ticks of digging, like a lane.
 
+With ``lift`` = λ steps per bin height, a stack-grid robot's gripper takes 2λj steps to bring up the
+bin at depth j. Digging out a bin at depth d lifts off the d − 1 bins above it and puts them back,
+and lifts the bin itself: ``dig_time`` = 2·handling·(d − 1) + 2λd² in all (λ = 0 for lanes).
+
+``fallback`` = n lets a robot blocked for n ticks take any free legal move (default 15); ``None``
+turns that escape off. ``simulate_reserved`` replaces local rules by a reservation controller: before
+leaving the port a robot books its whole trip in a space-time table (route to the bin, the cell
+while it digs, route back to a port), avoiding every cell-tick and every swap already booked. Each
+plan ends at a port, which holds any number of robots, so robots never meet and never gridlock.
+
 A robot: leaves a port, drives to the aisle unit at the face of the chosen bin, picks (1 tick
 plus digging), drives to the nearest port, drops (1 tick), repeats. Each tick a robot moves to a
 neighbouring unit one step closer to its goal if that unit is free; two robots facing each other
@@ -47,6 +57,7 @@ Ports hold any number of robots. Time is in units of one square step; hexagon st
 """
 from __future__ import annotations
 
+import heapq
 from collections import Counter, deque
 from dataclasses import dataclass
 from functools import cached_property
@@ -310,15 +321,21 @@ def _bfs_avoiding(f: Floor, goal: int, blocked) -> np.ndarray:
 ABC = ((0.2, 0.8), (0.3, 0.15), (0.5, 0.05))       # (share of SKUs, share of picks) per class
 
 
+def dig_time(depth: int, handling: int, lift: float = 0) -> float:
+    """Extra ticks to dig out a bin at ``depth`` (1 = top or face): move the bins above it out and
+    back, and lift each one, and the bin itself, through the stack."""
+    return 2 * handling * (depth - 1) + 2 * lift * depth * depth
+
+
 def slot(f: Floor, bins: list[tuple[int, int, int]], policy: str, handling: int, rng,
-         abc=ABC) -> np.ndarray:
+         abc=ABC, lift: float = 0) -> np.ndarray:
     """Class index (0 = A, 1 = B, 2 = C) of every bin, in ``bins`` order."""
     counts = np.diff(np.round(np.cumsum([0] + [s for s, _ in abc]) * len(bins)).astype(int))
     labels = np.repeat(np.arange(len(abc)), counts)
     if policy == "random":
         return rng.permutation(labels)
     each = np.array([_bfs(f, p) for p in f.ports])
-    cost = np.array([2 * each[:, a].min() * f.step + 2 * handling * (d - 1) for _, a, d in bins])
+    cost = np.array([2 * each[:, a].min() * f.step + dig_time(d, handling, lift) for _, a, d in bins])
     order = np.argsort(cost, kind="stable")
     if policy == "balanced":       # equal shares of every class per port: deal each port's bins in turn
         home = np.array([each[:, a].argmin() for _, a, _ in bins])
@@ -329,16 +346,27 @@ def slot(f: Floor, bins: list[tuple[int, int, int]], policy: str, handling: int,
     return out
 
 
+def _tasks(f: Floor, handling: int, slotting: str, abc, lift: float, rng):
+    """A draw() of the next pick, (access unit, depth), by class share, then uniformly in the class."""
+    bins = f.bins()
+    cls = slot(f, bins, slotting, handling, rng, abc, lift)
+    members = [np.flatnonzero(cls == c) for c in range(len(abc))]
+    share = np.array([p for _, p in abc])
+
+    def draw():
+        m = members[rng.choice(len(share), p=share)]
+        _, acc, d = bins[m[rng.integers(len(m))]]
+        return acc, d
+    return draw
+
+
 def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handling: int = 1,
              seed: int = 0, record: int = 0, slotting: str = "random", abc=ABC, passing: int = 2,
-             detour: bool = False) -> dict:
+             detour: bool = False, lift: float = 0, fallback: int | None = 15) -> dict:
     """Returns picks per 1000 time units, mean cycle time, and (if ``record``) the first
     ``record`` ticks of robot positions."""
     rng = np.random.default_rng(seed)
-    bins = f.bins()
-    cls = slot(f, bins, slotting, handling, rng, abc)
-    members = [np.flatnonzero(cls == c) for c in range(len(abc))]
-    share = np.array([p for _, p in abc])
+    draw = _tasks(f, handling, slotting, abc, lift, rng)
     maps: dict[int, np.ndarray] = {}
     dist = lambda g: maps[g] if g in maps else maps.setdefault(g, _bfs(f, g))
     port_set = set(f.ports)
@@ -351,14 +379,14 @@ def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handli
 
     def new_task(i, t):
         via[i] = None
-        m = members[rng.choice(len(share), p=share)]
-        b, acc, d = bins[m[rng.integers(len(m))]]
+        acc, d = draw()
         goal[i], depth[i], phase[i], started[i] = acc, d, "go", t
 
     for i in range(robots):
         new_task(i, 0)
     picks, cycles, frames = 0, [], []
     swaps, behind_busy, detoured = Counter(), 0, 0                  # diagnostics, after warmup
+    escapes, late = 0, 0                                            # late: picks in the last quarter
 
     def preferred(i):
         dg = dist(goal[i]) if via[i] is None else via[i]
@@ -372,13 +400,14 @@ def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handli
                 continue
             if pos[i] == goal[i]:
                 if phase[i] == "go":
-                    phase[i], timer[i] = "back", 1 + 2 * handling * (depth[i] - 1)
+                    phase[i], timer[i] = "back", 1 + round(dig_time(depth[i], handling, lift))
                     via[i] = None
                     goal[i] = min(f.ports, key=lambda p: dist(p)[pos[i]])
                 else:                                   # at the port: drop and start again
                     if t >= warmup:
                         picks += 1
                         cycles.append(t - started[i])
+                    late += t >= ticks - (ticks - warmup) // 4
                     timer[i] = 1
                     new_task(i, t)
                 continue
@@ -409,11 +438,12 @@ def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handli
                         free = [v for v in preferred(i) if v in port_set or v not in occ]
             if not free:
                 wait[i] += 1
-                if wait[i] < 15:
+                if fallback is None or wait[i] < fallback:
                     continue
                 free = [v for v in f.succ[pos[i]] if v in port_set or v not in occ]
-                if not free:
-                    continue
+                escapes += bool(free) and t >= warmup
+            if not free:
+                continue
             v = free[rng.integers(len(free))]
             occ.pop(pos[i], None)
             pos[i], wait[i] = v, 0
@@ -425,4 +455,98 @@ def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handli
     span = (ticks - warmup) * f.step
     return {"throughput": 1000 * picks / span, "cycle": float(np.mean(cycles)) * f.step if cycles else None,
             "frames": frames, "swaps": sum(swaps.values()), "swap_units": swaps, "behind_busy": behind_busy,
-            "detours": detoured}
+            "detours": detoured, "escapes": escapes, "late_picks": late}
+
+
+def simulate_reserved(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handling: int = 1,
+                      seed: int = 0, record: int = 0, slotting: str = "random", abc=ABC,
+                      lift: float = 0) -> dict:
+    """Robots under a reservation controller. Each robot, idle at a port, books a whole trip in a
+    space-time table: earliest route to its bin (A* over cell and tick), the bin's cell for the dig,
+    and a route back to the nearest reachable port, never using a cell-tick or a swap already
+    booked. A robot that cannot book now tries again next tick. Same returns as ``simulate``."""
+    rng = np.random.default_rng(seed)
+    draw = _tasks(f, handling, slotting, abc, lift, rng)
+    maps: dict[int, np.ndarray] = {}
+    dist = lambda g: maps[g] if g in maps else maps.setdefault(g, _bfs(f, g))
+    ports = set(f.ports)
+    home = np.min([dist(p) for p in f.ports], axis=0)                 # steps to the nearest port
+    booked: dict[tuple[int, int], int] = {}                           # (cell, tick) -> robot
+
+    def free(i, u, v, t):                       # may robot i step u -> v, arriving at tick t?
+        if v in ports:
+            return True
+        k = booked.get((v, t))
+        return (k is None or k == i) and not (booked.get((v, t - 1), -1) == booked.get((u, t), -2) != i)
+
+    def plan(i, start, t0, goal, dwell):
+        """Cells from tick t0 + 1 to a port, or None."""
+        h = lambda c, ph: home[c] if ph else dist(goal)[c] + dwell + home[goal]
+        limit = t0 + 4 * h(start, 0) + 200
+        heap, seen, back = [(h(start, 0), 0, start, t0, 0)], set(), {}
+        n = 0
+        while heap:
+            _, _, c, t, ph = heapq.heappop(heap)
+            if (c, t, ph) in seen or t > limit:
+                continue
+            seen.add((c, t, ph))
+            if ph and c in ports and t > t0:
+                return _unroll(back, (c, t, ph), t0)
+            nxt = []
+            if not ph and c == goal and all(free(i, c, c, t + j) for j in range(1, dwell + 1)):
+                nxt.append((c, t + dwell, 1))                          # dig here, then head home
+            if c not in ports and free(i, c, c, t + 1):
+                nxt.append((c, t + 1, ph))                             # wait
+            nxt += [(v, t + 1, ph) for v in f.succ[c] if free(i, c, v, t + 1)]
+            for key in nxt:
+                if key not in seen and key not in back:
+                    back[key] = (c, t, ph)
+                    n += 1
+                    heapq.heappush(heap, (key[1] + h(key[0], key[2]), n, *key))
+        return None
+
+    def _unroll(back, key, t0):
+        cells = {}
+        while key in back:
+            prev = back[key]
+            for tt in range(prev[1] + 1, key[1] + 1):                  # a dig spans several ticks
+                cells[tt] = key[0]
+            key = prev
+        return [cells[t] for t in range(t0 + 1, max(cells) + 1)]
+
+    at = [f.ports[i % len(f.ports)] for i in range(robots)]
+    route: list[list[int]] = [[] for _ in range(robots)]               # cells from the next tick on
+    task = [None] * robots
+    started, ready = [0] * robots, [i % 7 for i in range(robots)]
+    picks, cycles, frames, late = 0, [], [], 0
+    for t in range(ticks):
+        for i in rng.permutation(robots):
+            if route[i] or t < ready[i]:
+                continue
+            if task[i] is None:
+                task[i], started[i] = draw(), t
+            goal, d = task[i]
+            cells = plan(i, at[i], t, goal, 1 + round(dig_time(d, handling, lift)))
+            if cells is None:
+                continue                                                # wait at the port, try again
+            for j, c in enumerate(cells, t + 1):
+                if c not in ports:
+                    booked[(c, j)] = i
+            route[i] = cells
+        for i in range(robots):
+            if route[i]:
+                at[i] = route[i].pop(0)
+                if not route[i]:                                        # home: drop (1 tick) and start again
+                    if t >= warmup:
+                        picks += 1
+                        cycles.append(t + 1 - started[i])
+                    late += t >= ticks - (ticks - warmup) // 4
+                    task[i], ready[i] = None, t + 2
+        if t % 200 == 0:
+            for key in [k for k in booked if k[1] < t]:
+                del booked[key]
+        if t < record:
+            frames.append(list(at))
+    span = (ticks - warmup) * f.step
+    return {"throughput": 1000 * picks / span, "cycle": float(np.mean(cycles)) * f.step if cycles else None,
+            "frames": frames, "late_picks": late}

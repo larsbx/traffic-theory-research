@@ -310,3 +310,59 @@ def test_stack_grid_robots_never_meet_head_on_and_take_legal_steps():
 def test_deeper_stacks_cost_digging_time():
     run = lambda H: simulate(hex_stack_grid(20, 17, stack=H, ports=4), 12, 2000, 300, 10, 0, slotting="random")["throughput"]
     assert run(1) > run(8)
+
+
+from warehouse.picking import dig_time, simulate_reserved  # noqa: E402
+
+
+def test_dig_time_adds_lifting_through_the_stack():
+    assert [dig_time(d, 10) for d in (1, 2, 5)] == [0, 20, 80]                # lanes: no lift
+    assert dig_time(3, 10, lift=1) == 2 * 10 * 2 + 2 * 9                       # 2h(d − 1) + 2λd²
+
+
+def test_lift_time_slows_deep_stacks_and_pushes_fast_movers_to_the_top():
+    f = hex_stack_grid(20, 17, stack=8, ports=4)
+    run = lambda lam: simulate(f, 12, 2000, 300, 10, 0, slotting="abc", lift=lam, detour=True)["throughput"]
+    assert run(0) > run(2)
+    from warehouse.picking import slot
+    b = f.bins()
+    depth = np.array([d for _, _, d in b])
+    a0, a2 = (slot(f, b, "abc", 10, np.random.default_rng(0), lift=lam) == 0 for lam in (0, 4))
+    assert depth[a2].mean() <= depth[a0].mean()
+
+
+DENSE = hex_stack_grid(12, 10, stack=2, ports=4)
+
+
+def test_without_any_escape_a_dense_fleet_gridlocks():
+    r = simulate(DENSE, 40, 3000, 500, 10, 0, slotting="abc", fallback=None)
+    assert r["late_picks"] == 0
+
+
+@pytest.mark.parametrize("robots", (8, 40))
+def test_reservations_keep_robots_apart_on_legal_moves_and_never_gridlock(robots):
+    r = simulate_reserved(DENSE, robots, 3000, 500, 10, 0, slotting="abc", record=3000)
+    assert r["late_picks"] > 0
+    ports = set(DENSE.ports)
+    for a, b in zip(r["frames"], r["frames"][1:]):
+        on = [u for u in b if u not in ports]
+        assert len(on) == len(set(on))                                        # never two robots in a cell
+        for u, v in zip(a, b):
+            assert u == v or v in DENSE.succ[u]                               # wait or one legal step
+        swapped = {(u, v) for u, v in zip(a, b) if u != v}
+        assert not any((v, u) in swapped for u, v in swapped)                 # no head-on swaps
+
+
+def test_reservations_work_on_two_way_aisle_floors_too():
+    f = square_floor("comb", 2, 20, 21, ports=4, sides=2)
+    r = simulate_reserved(f, 16, 2000, 300, 10, 0, slotting="abc", record=2000)
+    assert r["late_picks"] > 0
+    ports = set(f.ports)                                   # a port holds any number: passing there is fine
+    for a, b in zip(r["frames"], r["frames"][1:]):
+        swapped = {(u, v) for u, v in zip(a, b) if u != v and u not in ports and v not in ports}
+        assert not any((v, u) in swapped for u, v in swapped)
+
+
+def test_reserved_simulation_is_deterministic():
+    run = lambda: simulate_reserved(DENSE, 10, 800, 100, 10, 3, slotting="abc")["throughput"]
+    assert run() == run() > 0
