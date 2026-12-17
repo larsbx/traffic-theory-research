@@ -180,10 +180,11 @@ Closing the gap needs a global argument, or a tiling that packs end-fans with li
 on ten layouts of one 40 × 40 floor ([`warehouse/picking.py`](../../warehouse/picking.py), data in
 [`data/2026-12-17-warehouse-picking.json`](data/2026-12-17-warehouse-picking.json)). These are
 simulations, not proofs. Robots occupy one aisle unit each and pass head-on at a cost. A bin at
-depth d costs 2h(d − 1) extra steps of digging, where h is the time to move one bin.
+depth d costs 2h(d − 1) extra steps of digging, where h is the time to move one bin. Demand
+follows an ABC curve, under random or ABC slotting (below).
 
-- **The fleet, not congestion, sets throughput.** Picks grow nearly in proportion to robots up to
-  32 on every layout.
+- **Under random slotting the fleet, not congestion, sets throughput.** Picks grow nearly in
+  proportion to robots up to 32 on every layout.
 - **Digging cost decides the depth.**
   - At h = 1, the 1×6 comb stores 38% more than single-depth rows and loses 22% of throughput at
     32 robots.
@@ -192,7 +193,22 @@ depth d costs 2h(d − 1) extra steps of digging, where h is the time to move on
     shrinks.
 - **Hexagons tie with squares in aisle rows.** They store 1036 bins against 1014 and pick within
   4%.
-- **Every basketweave is dominated.** Its aisles are diagonal staircases joined through bridges.
+- **Every basketweave is dominated.** In every setting tried, under both slotting policies, some
+  comb or row layout stores at least as much and picks at least as fast. Its aisles are diagonal
+  staircases joined through bridges.
+
+**ABC slotting.** In these runs, 20% of SKUs draw 80% of picks, 30% draw 15% and 50% draw 5%.
+ABC slotting gives class A the bins that are cheapest to reach: round trip from the nearest port,
+plus digging. That also puts fast movers at the front of deep lanes.
+
+- **It beats any change of layout.** One robot on rows of squares picks 29.0 per 1000 steps
+  instead of 16.9, a 72% gain.
+- **It allows deeper lanes.** Take 16 robots, a 10-step cost to move one bin and a demand of 200:
+  - random slotting allows at most the 1×2 comb (1170 bins);
+  - ABC allows the 1×4 comb (1365 bins).
+- **The ports become the bottleneck.** Under ABC, 32 robots pick only 1.42 times what 16 do,
+  because fast movers crowd the ports. More ports, or A items spread across them, is the next
+  lever.
 
 The comb is no longer only the extremal tiling of Theorem E: it is the family to choose from, and
 its depth k is set by the digging cost and the fleet.

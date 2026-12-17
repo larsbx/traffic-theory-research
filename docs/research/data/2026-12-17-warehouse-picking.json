@@ -8,74 +8,170 @@
    {
     "robots": 1,
     "handling": 1,
-    "throughput": 16.23,
-    "cycle": 61.6
+    "slotting": "random",
+    "throughput": 16.86,
+    "cycle": 59.2
+   },
+   {
+    "robots": 1,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 29.0,
+    "cycle": 34.4
    },
    {
     "robots": 1,
     "handling": 10,
-    "throughput": 16.23,
+    "slotting": "random",
+    "throughput": 16.86,
+    "cycle": 59.2
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 29.0,
+    "cycle": 34.4
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "slotting": "random",
+    "throughput": 33.95,
+    "cycle": 59.0
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 57.91,
+    "cycle": 34.5
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "slotting": "random",
+    "throughput": 33.95,
+    "cycle": 59.0
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 57.91,
+    "cycle": 34.5
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "slotting": "random",
+    "throughput": 66.55,
+    "cycle": 60.2
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 114.41,
+    "cycle": 35.0
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "slotting": "random",
+    "throughput": 66.55,
+    "cycle": 60.2
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 114.41,
+    "cycle": 35.0
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "slotting": "random",
+    "throughput": 129.82,
     "cycle": 61.6
    },
    {
-    "robots": 2,
-    "handling": 1,
-    "throughput": 34.55,
-    "cycle": 58.0
-   },
-   {
-    "robots": 2,
-    "handling": 10,
-    "throughput": 34.55,
-    "cycle": 58.0
-   },
-   {
-    "robots": 4,
-    "handling": 1,
-    "throughput": 67.09,
-    "cycle": 59.6
-   },
-   {
-    "robots": 4,
-    "handling": 10,
-    "throughput": 67.09,
-    "cycle": 59.6
-   },
-   {
     "robots": 8,
     "handling": 1,
-    "throughput": 131.0,
-    "cycle": 61.1
+    "slotting": "abc",
+    "throughput": 219.55,
+    "cycle": 36.4
    },
    {
     "robots": 8,
     "handling": 10,
-    "throughput": 131.0,
-    "cycle": 61.1
+    "slotting": "random",
+    "throughput": 129.82,
+    "cycle": 61.6
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 219.55,
+    "cycle": 36.4
    },
    {
     "robots": 16,
     "handling": 1,
-    "throughput": 247.86,
-    "cycle": 64.5
+    "slotting": "random",
+    "throughput": 246.14,
+    "cycle": 65.1
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 394.32,
+    "cycle": 40.6
    },
    {
     "robots": 16,
     "handling": 10,
-    "throughput": 247.86,
-    "cycle": 64.5
+    "slotting": "random",
+    "throughput": 246.14,
+    "cycle": 65.1
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 394.32,
+    "cycle": 40.6
    },
    {
     "robots": 32,
     "handling": 1,
-    "throughput": 446.55,
-    "cycle": 71.7
+    "slotting": "random",
+    "throughput": 439.45,
+    "cycle": 72.8
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 560.05,
+    "cycle": 57.1
    },
    {
     "robots": 32,
     "handling": 10,
-    "throughput": 446.55,
-    "cycle": 71.7
+    "slotting": "random",
+    "throughput": 439.45,
+    "cycle": 72.8
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 560.05,
+    "cycle": 57.1
    }
   ]
  },
@@ -88,74 +184,170 @@
    {
     "robots": 1,
     "handling": 1,
-    "throughput": 16.59,
-    "cycle": 60.2
+    "slotting": "random",
+    "throughput": 16.45,
+    "cycle": 60.7
+   },
+   {
+    "robots": 1,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 28.68,
+    "cycle": 34.8
    },
    {
     "robots": 1,
     "handling": 10,
-    "throughput": 14.68,
-    "cycle": 68.1
+    "slotting": "random",
+    "throughput": 14.27,
+    "cycle": 70.0
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 25.0,
+    "cycle": 40.1
    },
    {
     "robots": 2,
     "handling": 1,
-    "throughput": 33.23,
-    "cycle": 60.1
+    "slotting": "random",
+    "throughput": 32.32,
+    "cycle": 61.8
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 58.95,
+    "cycle": 33.9
    },
    {
     "robots": 2,
     "handling": 10,
-    "throughput": 29.55,
-    "cycle": 67.7
-   },
-   {
-    "robots": 4,
-    "handling": 1,
-    "throughput": 64.82,
-    "cycle": 61.7
-   },
-   {
-    "robots": 4,
-    "handling": 10,
-    "throughput": 57.09,
+    "slotting": "random",
+    "throughput": 28.5,
     "cycle": 70.1
    },
    {
+    "robots": 2,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 51.14,
+    "cycle": 39.1
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "slotting": "random",
+    "throughput": 65.86,
+    "cycle": 60.8
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 116.86,
+    "cycle": 34.2
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "slotting": "random",
+    "throughput": 57.82,
+    "cycle": 69.3
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 99.32,
+    "cycle": 40.2
+   },
+   {
     "robots": 8,
     "handling": 1,
-    "throughput": 127.05,
-    "cycle": 63.0
+    "slotting": "random",
+    "throughput": 126.05,
+    "cycle": 63.4
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 216.5,
+    "cycle": 37.0
    },
    {
     "robots": 8,
     "handling": 10,
-    "throughput": 111.68,
-    "cycle": 71.7
+    "slotting": "random",
+    "throughput": 110.86,
+    "cycle": 72.2
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 183.68,
+    "cycle": 43.6
    },
    {
     "robots": 16,
     "handling": 1,
-    "throughput": 244.27,
-    "cycle": 65.5
+    "slotting": "random",
+    "throughput": 239.73,
+    "cycle": 66.8
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 381.73,
+    "cycle": 41.9
    },
    {
     "robots": 16,
     "handling": 10,
-    "throughput": 207.91,
-    "cycle": 77.0
+    "slotting": "random",
+    "throughput": 207.09,
+    "cycle": 77.2
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 329.95,
+    "cycle": 48.5
    },
    {
     "robots": 32,
     "handling": 1,
-    "throughput": 429.05,
-    "cycle": 74.6
+    "slotting": "random",
+    "throughput": 421.59,
+    "cycle": 75.9
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 575.18,
+    "cycle": 55.6
    },
    {
     "robots": 32,
     "handling": 10,
-    "throughput": 366.45,
-    "cycle": 87.4
+    "slotting": "random",
+    "throughput": 360.05,
+    "cycle": 88.9
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 512.09,
+    "cycle": 62.5
    }
   ]
  },
@@ -168,74 +360,170 @@
    {
     "robots": 1,
     "handling": 1,
-    "throughput": 16.27,
-    "cycle": 61.7
+    "slotting": "random",
+    "throughput": 16.59,
+    "cycle": 60.2
+   },
+   {
+    "robots": 1,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 28.05,
+    "cycle": 35.6
    },
    {
     "robots": 1,
     "handling": 10,
-    "throughput": 12.77,
-    "cycle": 78.5
+    "slotting": "random",
+    "throughput": 12.59,
+    "cycle": 79.2
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 21.59,
+    "cycle": 46.4
    },
    {
     "robots": 2,
     "handling": 1,
-    "throughput": 32.55,
-    "cycle": 61.5
+    "slotting": "random",
+    "throughput": 33.32,
+    "cycle": 60.1
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 55.73,
+    "cycle": 35.8
    },
    {
     "robots": 2,
     "handling": 10,
-    "throughput": 25.5,
-    "cycle": 78.4
+    "slotting": "random",
+    "throughput": 25.41,
+    "cycle": 78.9
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 44.14,
+    "cycle": 45.3
    },
    {
     "robots": 4,
     "handling": 1,
-    "throughput": 64.64,
-    "cycle": 62.0
+    "slotting": "random",
+    "throughput": 65.73,
+    "cycle": 60.8
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 109.5,
+    "cycle": 36.5
    },
    {
     "robots": 4,
     "handling": 10,
-    "throughput": 49.23,
-    "cycle": 81.3
+    "slotting": "random",
+    "throughput": 49.41,
+    "cycle": 81.0
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 84.41,
+    "cycle": 47.4
    },
    {
     "robots": 8,
     "handling": 1,
-    "throughput": 124.55,
-    "cycle": 64.3
+    "slotting": "random",
+    "throughput": 126.91,
+    "cycle": 63.1
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 207.5,
+    "cycle": 38.6
    },
    {
     "robots": 8,
     "handling": 10,
-    "throughput": 93.14,
-    "cycle": 85.9
+    "slotting": "random",
+    "throughput": 92.68,
+    "cycle": 86.4
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 159.77,
+    "cycle": 50.0
    },
    {
     "robots": 16,
     "handling": 1,
-    "throughput": 233.95,
-    "cycle": 68.4
+    "slotting": "random",
+    "throughput": 236.5,
+    "cycle": 67.7
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 358.95,
+    "cycle": 44.6
    },
    {
     "robots": 16,
     "handling": 10,
-    "throughput": 170.41,
-    "cycle": 93.9
+    "slotting": "random",
+    "throughput": 168.23,
+    "cycle": 95.1
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 271.32,
+    "cycle": 58.9
    },
    {
     "robots": 32,
     "handling": 1,
-    "throughput": 407.0,
-    "cycle": 78.6
+    "slotting": "random",
+    "throughput": 408.68,
+    "cycle": 78.3
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 517.18,
+    "cycle": 61.8
    },
    {
     "robots": 32,
     "handling": 10,
-    "throughput": 278.82,
-    "cycle": 114.9
+    "slotting": "random",
+    "throughput": 274.05,
+    "cycle": 116.7
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 414.55,
+    "cycle": 77.2
    }
   ]
  },
@@ -248,74 +536,170 @@
    {
     "robots": 1,
     "handling": 1,
-    "throughput": 16.0,
-    "cycle": 62.5
+    "slotting": "random",
+    "throughput": 15.55,
+    "cycle": 64.1
+   },
+   {
+    "robots": 1,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 26.41,
+    "cycle": 37.9
    },
    {
     "robots": 1,
     "handling": 10,
-    "throughput": 11.45,
-    "cycle": 87.7
+    "slotting": "random",
+    "throughput": 10.91,
+    "cycle": 91.6
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 18.86,
+    "cycle": 53.0
    },
    {
     "robots": 2,
     "handling": 1,
-    "throughput": 32.45,
-    "cycle": 61.7
+    "slotting": "random",
+    "throughput": 31.23,
+    "cycle": 64.1
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 53.91,
+    "cycle": 37.1
    },
    {
     "robots": 2,
     "handling": 10,
-    "throughput": 22.27,
-    "cycle": 89.6
+    "slotting": "random",
+    "throughput": 20.82,
+    "cycle": 96.0
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 38.73,
+    "cycle": 51.6
    },
    {
     "robots": 4,
     "handling": 1,
-    "throughput": 62.45,
-    "cycle": 64.0
+    "slotting": "random",
+    "throughput": 58.86,
+    "cycle": 68.0
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 102.23,
+    "cycle": 39.1
    },
    {
     "robots": 4,
     "handling": 10,
-    "throughput": 42.77,
-    "cycle": 93.5
+    "slotting": "random",
+    "throughput": 41.91,
+    "cycle": 95.9
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 74.23,
+    "cycle": 53.8
    },
    {
     "robots": 8,
     "handling": 1,
-    "throughput": 118.45,
-    "cycle": 67.6
+    "slotting": "random",
+    "throughput": 117.68,
+    "cycle": 67.9
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 194.05,
+    "cycle": 41.2
    },
    {
     "robots": 8,
     "handling": 10,
-    "throughput": 76.55,
-    "cycle": 104.4
+    "slotting": "random",
+    "throughput": 75.18,
+    "cycle": 106.3
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 136.82,
+    "cycle": 58.5
    },
    {
     "robots": 16,
     "handling": 1,
-    "throughput": 221.77,
-    "cycle": 72.1
+    "slotting": "random",
+    "throughput": 218.5,
+    "cycle": 73.2
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 338.23,
+    "cycle": 47.3
    },
    {
     "robots": 16,
     "handling": 10,
-    "throughput": 134.55,
-    "cycle": 119.3
+    "slotting": "random",
+    "throughput": 128.77,
+    "cycle": 124.2
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 233.23,
+    "cycle": 68.7
    },
    {
     "robots": 32,
     "handling": 1,
-    "throughput": 378.14,
-    "cycle": 84.7
+    "slotting": "random",
+    "throughput": 370.5,
+    "cycle": 86.3
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 468.55,
+    "cycle": 68.3
    },
    {
     "robots": 32,
     "handling": 10,
-    "throughput": 208.36,
-    "cycle": 153.8
+    "slotting": "random",
+    "throughput": 202.14,
+    "cycle": 157.9
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 341.14,
+    "cycle": 93.7
    }
   ]
  },
@@ -328,74 +712,170 @@
    {
     "robots": 1,
     "handling": 1,
-    "throughput": 15.41,
-    "cycle": 65.1
+    "slotting": "random",
+    "throughput": 15.59,
+    "cycle": 64.0
+   },
+   {
+    "robots": 1,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 26.09,
+    "cycle": 38.3
    },
    {
     "robots": 1,
     "handling": 10,
-    "throughput": 10.0,
-    "cycle": 99.9
+    "slotting": "random",
+    "throughput": 10.73,
+    "cycle": 93.3
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 18.32,
+    "cycle": 55.0
    },
    {
     "robots": 2,
     "handling": 1,
-    "throughput": 30.64,
+    "slotting": "random",
+    "throughput": 30.82,
+    "cycle": 64.9
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 52.27,
+    "cycle": 38.3
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "slotting": "random",
+    "throughput": 20.86,
+    "cycle": 95.8
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 36.5,
+    "cycle": 54.8
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "slotting": "random",
+    "throughput": 61.18,
     "cycle": 65.5
    },
    {
-    "robots": 2,
-    "handling": 10,
-    "throughput": 20.32,
-    "cycle": 98.3
-   },
-   {
     "robots": 4,
     "handling": 1,
-    "throughput": 60.55,
-    "cycle": 66.1
+    "slotting": "abc",
+    "throughput": 101.32,
+    "cycle": 39.5
    },
    {
     "robots": 4,
     "handling": 10,
-    "throughput": 38.91,
-    "cycle": 102.8
+    "slotting": "random",
+    "throughput": 37.27,
+    "cycle": 107.4
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 69.68,
+    "cycle": 57.4
    },
    {
     "robots": 8,
     "handling": 1,
-    "throughput": 116.64,
-    "cycle": 68.6
+    "slotting": "random",
+    "throughput": 118.68,
+    "cycle": 67.4
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 185.36,
+    "cycle": 43.2
    },
    {
     "robots": 8,
     "handling": 10,
-    "throughput": 67.23,
-    "cycle": 119.2
+    "slotting": "random",
+    "throughput": 68.32,
+    "cycle": 117.2
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 127.27,
+    "cycle": 62.8
    },
    {
     "robots": 16,
     "handling": 1,
-    "throughput": 211.0,
-    "cycle": 75.8
+    "slotting": "random",
+    "throughput": 214.68,
+    "cycle": 74.5
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 315.73,
+    "cycle": 50.7
    },
    {
     "robots": 16,
     "handling": 10,
-    "throughput": 113.41,
-    "cycle": 141.1
+    "slotting": "random",
+    "throughput": 114.36,
+    "cycle": 140.5
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 205.5,
+    "cycle": 77.8
    },
    {
     "robots": 32,
     "handling": 1,
-    "throughput": 354.36,
-    "cycle": 90.3
+    "slotting": "random",
+    "throughput": 352.95,
+    "cycle": 90.7
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 426.05,
+    "cycle": 75.1
    },
    {
     "robots": 32,
     "handling": 10,
-    "throughput": 167.59,
-    "cycle": 191.4
+    "slotting": "random",
+    "throughput": 163.27,
+    "cycle": 198.3
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 290.41,
+    "cycle": 110.1
    }
   ]
  },
@@ -408,74 +888,170 @@
    {
     "robots": 1,
     "handling": 1,
+    "slotting": "random",
     "throughput": 15.59,
-    "cycle": 64.2
+    "cycle": 64.4
+   },
+   {
+    "robots": 1,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 27.18,
+    "cycle": 36.8
    },
    {
     "robots": 1,
     "handling": 10,
-    "throughput": 9.32,
-    "cycle": 107.0
+    "slotting": "random",
+    "throughput": 9.18,
+    "cycle": 109.4
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 16.59,
+    "cycle": 60.6
    },
    {
     "robots": 2,
     "handling": 1,
-    "throughput": 30.27,
-    "cycle": 66.0
+    "slotting": "random",
+    "throughput": 31.95,
+    "cycle": 62.7
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 53.86,
+    "cycle": 37.1
    },
    {
     "robots": 2,
     "handling": 10,
-    "throughput": 18.41,
-    "cycle": 109.1
+    "slotting": "random",
+    "throughput": 17.73,
+    "cycle": 112.6
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 32.95,
+    "cycle": 60.8
    },
    {
     "robots": 4,
     "handling": 1,
-    "throughput": 60.32,
-    "cycle": 66.3
+    "slotting": "random",
+    "throughput": 62.05,
+    "cycle": 64.3
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 105.0,
+    "cycle": 38.1
    },
    {
     "robots": 4,
     "handling": 10,
-    "throughput": 32.32,
-    "cycle": 123.5
+    "slotting": "random",
+    "throughput": 33.14,
+    "cycle": 120.0
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 61.23,
+    "cycle": 65.4
    },
    {
     "robots": 8,
     "handling": 1,
-    "throughput": 114.32,
-    "cycle": 70.0
+    "slotting": "random",
+    "throughput": 119.18,
+    "cycle": 67.1
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 186.64,
+    "cycle": 42.9
    },
    {
     "robots": 8,
     "handling": 10,
-    "throughput": 58.41,
-    "cycle": 136.8
+    "slotting": "random",
+    "throughput": 55.23,
+    "cycle": 144.4
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 107.09,
+    "cycle": 74.9
    },
    {
     "robots": 16,
     "handling": 1,
-    "throughput": 209.82,
-    "cycle": 76.2
+    "slotting": "random",
+    "throughput": 211.77,
+    "cycle": 75.6
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 307.05,
+    "cycle": 52.1
    },
    {
     "robots": 16,
     "handling": 10,
-    "throughput": 90.5,
-    "cycle": 176.4
+    "slotting": "random",
+    "throughput": 88.27,
+    "cycle": 181.2
    },
    {
-    "robots": 32,
-    "handling": 1,
-    "throughput": 347.86,
+    "robots": 16,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 174.27,
     "cycle": 92.1
    },
    {
     "robots": 32,
+    "handling": 1,
+    "slotting": "random",
+    "throughput": 344.68,
+    "cycle": 92.8
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 391.95,
+    "cycle": 81.7
+   },
+   {
+    "robots": 32,
     "handling": 10,
-    "throughput": 133.73,
-    "cycle": 239.7
+    "slotting": "random",
+    "throughput": 122.45,
+    "cycle": 261.7
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 219.68,
+    "cycle": 145.3
    }
   ]
  },
@@ -488,74 +1064,170 @@
    {
     "robots": 1,
     "handling": 1,
-    "throughput": 11.86,
-    "cycle": 83.8
+    "slotting": "random",
+    "throughput": 12.73,
+    "cycle": 79.0
+   },
+   {
+    "robots": 1,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 23.5,
+    "cycle": 42.7
    },
    {
     "robots": 1,
     "handling": 10,
-    "throughput": 11.86,
-    "cycle": 83.8
+    "slotting": "random",
+    "throughput": 12.73,
+    "cycle": 79.0
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 23.5,
+    "cycle": 42.7
    },
    {
     "robots": 2,
     "handling": 1,
-    "throughput": 24.23,
-    "cycle": 82.3
+    "slotting": "random",
+    "throughput": 24.0,
+    "cycle": 83.1
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 47.27,
+    "cycle": 42.4
    },
    {
     "robots": 2,
     "handling": 10,
-    "throughput": 24.23,
-    "cycle": 82.3
+    "slotting": "random",
+    "throughput": 24.0,
+    "cycle": 83.1
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 47.27,
+    "cycle": 42.4
    },
    {
     "robots": 4,
     "handling": 1,
-    "throughput": 46.82,
-    "cycle": 85.2
+    "slotting": "random",
+    "throughput": 50.14,
+    "cycle": 79.7
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 96.23,
+    "cycle": 41.6
    },
    {
     "robots": 4,
     "handling": 10,
-    "throughput": 46.82,
-    "cycle": 85.2
+    "slotting": "random",
+    "throughput": 50.14,
+    "cycle": 79.7
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 96.23,
+    "cycle": 41.6
    },
    {
     "robots": 8,
     "handling": 1,
-    "throughput": 94.0,
-    "cycle": 85.1
+    "slotting": "random",
+    "throughput": 95.73,
+    "cycle": 83.5
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 180.91,
+    "cycle": 44.2
    },
    {
     "robots": 8,
     "handling": 10,
-    "throughput": 94.0,
-    "cycle": 85.1
+    "slotting": "random",
+    "throughput": 95.73,
+    "cycle": 83.5
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 180.91,
+    "cycle": 44.2
    },
    {
     "robots": 16,
     "handling": 1,
+    "slotting": "random",
     "throughput": 179.36,
-    "cycle": 89.2
+    "cycle": 89.3
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 328.68,
+    "cycle": 48.7
    },
    {
     "robots": 16,
     "handling": 10,
+    "slotting": "random",
     "throughput": 179.36,
-    "cycle": 89.2
+    "cycle": 89.3
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 328.68,
+    "cycle": 48.7
    },
    {
     "robots": 32,
     "handling": 1,
-    "throughput": 306.14,
-    "cycle": 104.6
+    "slotting": "random",
+    "throughput": 300.32,
+    "cycle": 106.7
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 523.59,
+    "cycle": 61.1
    },
    {
     "robots": 32,
     "handling": 10,
-    "throughput": 306.14,
-    "cycle": 104.6
+    "slotting": "random",
+    "throughput": 300.32,
+    "cycle": 106.7
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 523.59,
+    "cycle": 61.1
    }
   ]
  },
@@ -568,74 +1240,170 @@
    {
     "robots": 1,
     "handling": 1,
+    "slotting": "random",
     "throughput": 6.45,
-    "cycle": 154.1
+    "cycle": 155.6
+   },
+   {
+    "robots": 1,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 16.36,
+    "cycle": 62.2
    },
    {
     "robots": 1,
     "handling": 10,
-    "throughput": 6.55,
-    "cycle": 155.0
+    "slotting": "random",
+    "throughput": 6.36,
+    "cycle": 160.0
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 15.77,
+    "cycle": 63.0
    },
    {
     "robots": 2,
     "handling": 1,
-    "throughput": 11.09,
-    "cycle": 180.2
+    "slotting": "random",
+    "throughput": 12.45,
+    "cycle": 161.7
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 39.68,
+    "cycle": 50.6
    },
    {
     "robots": 2,
     "handling": 10,
-    "throughput": 11.14,
-    "cycle": 178.3
+    "slotting": "random",
+    "throughput": 10.77,
+    "cycle": 187.1
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 38.73,
+    "cycle": 51.7
    },
    {
     "robots": 4,
     "handling": 1,
-    "throughput": 22.45,
-    "cycle": 178.8
+    "slotting": "random",
+    "throughput": 22.23,
+    "cycle": 181.2
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 74.68,
+    "cycle": 53.7
    },
    {
     "robots": 4,
     "handling": 10,
-    "throughput": 23.77,
-    "cycle": 169.4
+    "slotting": "random",
+    "throughput": 23.82,
+    "cycle": 167.5
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 74.95,
+    "cycle": 53.6
    },
    {
     "robots": 8,
     "handling": 1,
-    "throughput": 42.55,
-    "cycle": 188.5
+    "slotting": "random",
+    "throughput": 47.05,
+    "cycle": 171.5
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 147.55,
+    "cycle": 54.2
    },
    {
     "robots": 8,
     "handling": 10,
-    "throughput": 43.14,
-    "cycle": 184.9
+    "slotting": "random",
+    "throughput": 44.0,
+    "cycle": 182.8
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 143.41,
+    "cycle": 55.7
    },
    {
     "robots": 16,
     "handling": 1,
-    "throughput": 85.32,
-    "cycle": 187.3
+    "slotting": "random",
+    "throughput": 88.59,
+    "cycle": 180.7
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 279.82,
+    "cycle": 57.1
    },
    {
     "robots": 16,
     "handling": 10,
-    "throughput": 86.86,
-    "cycle": 184.1
+    "slotting": "random",
+    "throughput": 83.36,
+    "cycle": 192.8
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 256.86,
+    "cycle": 62.7
    },
    {
     "robots": 32,
     "handling": 1,
-    "throughput": 157.91,
-    "cycle": 202.9
+    "slotting": "random",
+    "throughput": 157.95,
+    "cycle": 202.6
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 464.23,
+    "cycle": 68.9
    },
    {
     "robots": 32,
     "handling": 10,
-    "throughput": 152.45,
-    "cycle": 209.9
+    "slotting": "random",
+    "throughput": 152.14,
+    "cycle": 211.0
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 450.73,
+    "cycle": 70.9
    }
   ]
  },
@@ -648,74 +1416,170 @@
    {
     "robots": 1,
     "handling": 1,
-    "throughput": 10.95,
+    "slotting": "random",
+    "throughput": 11.0,
     "cycle": 91.2
    },
    {
     "robots": 1,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 22.23,
+    "cycle": 44.9
+   },
+   {
+    "robots": 1,
     "handling": 10,
-    "throughput": 9.64,
-    "cycle": 104.6
+    "slotting": "random",
+    "throughput": 10.09,
+    "cycle": 98.7
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 20.68,
+    "cycle": 48.6
    },
    {
     "robots": 2,
     "handling": 1,
-    "throughput": 22.45,
-    "cycle": 89.0
+    "slotting": "random",
+    "throughput": 21.73,
+    "cycle": 92.3
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 45.27,
+    "cycle": 44.3
    },
    {
     "robots": 2,
     "handling": 10,
-    "throughput": 19.82,
-    "cycle": 100.9
+    "slotting": "random",
+    "throughput": 20.41,
+    "cycle": 97.7
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 41.36,
+    "cycle": 48.4
    },
    {
     "robots": 4,
     "handling": 1,
-    "throughput": 43.95,
+    "slotting": "random",
+    "throughput": 44.05,
     "cycle": 91.2
    },
    {
     "robots": 4,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 90.0,
+    "cycle": 44.5
+   },
+   {
+    "robots": 4,
     "handling": 10,
-    "throughput": 40.5,
-    "cycle": 98.8
+    "slotting": "random",
+    "throughput": 39.86,
+    "cycle": 100.6
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 77.86,
+    "cycle": 51.3
    },
    {
     "robots": 8,
     "handling": 1,
-    "throughput": 84.73,
-    "cycle": 94.3
+    "slotting": "random",
+    "throughput": 86.5,
+    "cycle": 92.3
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 173.5,
+    "cycle": 46.1
    },
    {
     "robots": 8,
     "handling": 10,
-    "throughput": 75.86,
-    "cycle": 105.5
+    "slotting": "random",
+    "throughput": 77.14,
+    "cycle": 103.9
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 152.55,
+    "cycle": 52.5
    },
    {
     "robots": 16,
     "handling": 1,
-    "throughput": 161.27,
-    "cycle": 99.3
+    "slotting": "random",
+    "throughput": 163.64,
+    "cycle": 97.8
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 316.18,
+    "cycle": 50.6
    },
    {
     "robots": 16,
     "handling": 10,
-    "throughput": 144.18,
-    "cycle": 110.7
+    "slotting": "random",
+    "throughput": 145.59,
+    "cycle": 110.1
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 274.5,
+    "cycle": 58.3
    },
    {
     "robots": 32,
     "handling": 1,
-    "throughput": 292.18,
-    "cycle": 109.6
+    "slotting": "random",
+    "throughput": 295.73,
+    "cycle": 108.2
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 508.82,
+    "cycle": 62.9
    },
    {
     "robots": 32,
     "handling": 10,
-    "throughput": 254.14,
-    "cycle": 125.9
+    "slotting": "random",
+    "throughput": 257.59,
+    "cycle": 124.2
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 435.82,
+    "cycle": 73.4
    }
   ]
  },
@@ -728,74 +1592,170 @@
    {
     "robots": 1,
     "handling": 1,
-    "throughput": 16.75,
-    "cycle": 59.7
+    "slotting": "random",
+    "throughput": 15.9,
+    "cycle": 63.1
+   },
+   {
+    "robots": 1,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 28.68,
+    "cycle": 34.9
    },
    {
     "robots": 1,
     "handling": 10,
-    "throughput": 16.75,
-    "cycle": 59.7
+    "slotting": "random",
+    "throughput": 15.9,
+    "cycle": 63.1
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 28.68,
+    "cycle": 34.9
    },
    {
     "robots": 2,
     "handling": 1,
-    "throughput": 32.78,
-    "cycle": 61.0
+    "slotting": "random",
+    "throughput": 31.98,
+    "cycle": 62.6
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 57.95,
+    "cycle": 34.6
    },
    {
     "robots": 2,
     "handling": 10,
-    "throughput": 32.78,
-    "cycle": 61.0
+    "slotting": "random",
+    "throughput": 31.98,
+    "cycle": 62.6
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 57.95,
+    "cycle": 34.6
    },
    {
     "robots": 4,
     "handling": 1,
-    "throughput": 65.73,
-    "cycle": 60.8
+    "slotting": "random",
+    "throughput": 62.69,
+    "cycle": 63.8
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 112.52,
+    "cycle": 35.6
    },
    {
     "robots": 4,
     "handling": 10,
-    "throughput": 65.73,
-    "cycle": 60.8
+    "slotting": "random",
+    "throughput": 62.69,
+    "cycle": 63.8
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 112.52,
+    "cycle": 35.6
    },
    {
     "robots": 8,
     "handling": 1,
-    "throughput": 126.1,
-    "cycle": 63.4
+    "slotting": "random",
+    "throughput": 123.26,
+    "cycle": 64.9
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 213.02,
+    "cycle": 37.5
    },
    {
     "robots": 8,
     "handling": 10,
-    "throughput": 126.1,
-    "cycle": 63.4
+    "slotting": "random",
+    "throughput": 123.26,
+    "cycle": 64.9
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 213.02,
+    "cycle": 37.5
    },
    {
     "robots": 16,
     "handling": 1,
-    "throughput": 244.33,
-    "cycle": 65.5
+    "slotting": "random",
+    "throughput": 238.57,
+    "cycle": 67.1
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 379.48,
+    "cycle": 42.2
    },
    {
     "robots": 16,
     "handling": 10,
-    "throughput": 244.33,
-    "cycle": 65.5
+    "slotting": "random",
+    "throughput": 238.57,
+    "cycle": 67.1
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 379.48,
+    "cycle": 42.2
    },
    {
     "robots": 32,
     "handling": 1,
-    "throughput": 436.62,
-    "cycle": 73.3
+    "slotting": "random",
+    "throughput": 426.85,
+    "cycle": 75.0
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "slotting": "abc",
+    "throughput": 555.4,
+    "cycle": 57.6
    },
    {
     "robots": 32,
     "handling": 10,
-    "throughput": 436.62,
-    "cycle": 73.3
+    "slotting": "random",
+    "throughput": 426.85,
+    "cycle": 75.0
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "slotting": "abc",
+    "throughput": 555.4,
+    "cycle": 57.6
    }
   ]
  }
