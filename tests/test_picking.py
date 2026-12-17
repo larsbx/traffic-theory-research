@@ -268,3 +268,45 @@ def test_hex_perimeter_loop_never_meets_head_on():
     run = lambda p: simulate(HEX_PERIM[43], 48, 2000, 300, 10, 0, slotting="abc", passing=p)
     a, b = run(2), run(30)
     assert a["swaps"] == b["swaps"] == 0 and a["throughput"] == b["throughput"]
+
+
+from warehouse.picking import hex_stack_grid  # noqa: E402
+
+STACKS = {H: hex_stack_grid(20, 17, stack=H, ports=4) for H in (1, 4)}
+
+
+def test_stack_grid_lanes_are_one_way_and_strongly_connected():
+    f = STACKS[4]
+    cells = set(range(f.n))
+    for p in f.ports:
+        assert _reach_from(f, p) == cells and all(_bfs(f, p)[u] < 1 << 29 for u in cells)
+    assert all(len(f.succ[u]) <= 3 or u in f.ring_cells for u in cells)      # one lane per axis inside
+    assert not any(u in f.succ[v] for u in cells for v in f.succ[u])          # no pair linked both ways
+
+
+def test_stack_grid_lines_alternate_along_each_axis():
+    f = STACKS[1]
+    dirs = {tuple(np.round(f.pos[v] - f.pos[u], 6)) for u in range(f.n) if u not in f.ring_cells
+            for v in f.succ[u] if v not in f.ring_cells}
+    assert len(dirs) == 6                                                     # all six directions occur
+
+
+def test_stack_grid_stores_a_stack_in_every_cell_but_the_ports():
+    f = STACKS[4]
+    b = f.bins()
+    assert len(b) == (f.n - len(f.ports)) * 4
+    assert {d for _, _, d in b} == {1, 2, 3, 4}
+    assert all(a not in f.ports for _, a, _ in b)
+
+
+def test_stack_grid_robots_never_meet_head_on_and_take_legal_steps():
+    r = simulate(STACKS[4], 20, 1500, 300, 10, 0, slotting="abc", passing=30, record=1500, detour=True)
+    assert r["swaps"] == 0 and r["throughput"] > 0
+    for a, b in zip(r["frames"], r["frames"][1:]):
+        for u, v in zip(a, b):
+            assert u == v or v in STACKS[4].succ[u]
+
+
+def test_deeper_stacks_cost_digging_time():
+    run = lambda H: simulate(hex_stack_grid(20, 17, stack=H, ports=4), 12, 2000, 300, 10, 0, slotting="random")["throughput"]
+    assert run(1) > run(8)

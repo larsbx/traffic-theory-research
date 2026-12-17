@@ -364,3 +364,52 @@ Hexagon cells are single-depth, so no robot blocks an aisle for long, and the ol
 ends saw at most a few dozen head-on meetings per run. As with single-depth rows of squares, the
 perimeter is a guarantee (no head-on meetings at all) rather than a gain. It matters where lanes
 are deep.
+
+## 7. The hexagonal stack grid, simulated
+
+Everything above, including the "hexagons" floor, keeps robots on the floor: `hex_floor` is
+*hexagon aisle rows*, every third row of hexagons an aisle, the rows between storage. The
+hexagonal stack grid of the earlier note (W3, W4) is a different system, and until now it had not
+been simulated. `hex_stack_grid` in [`warehouse/picking.py`](../../warehouse/picking.py) models it
+in the same robot model:
+
+- every cell of a 38 × 43 grid of hexagons of area 1 is a stack of H bins, except the 8 ports;
+- robots drive on top, one per cell;
+- each line of cells along each of the three axes is one-way, neighbouring lines alternate, and a
+  one-way ring road runs round the edge;
+- a bin at depth d in its stack costs 2h(d − 1) ticks of digging, exactly like a lane.
+
+Tests check that the lanes reach every cell from every port and back, that no two cells are linked
+both ways (so robots never meet head-on), that all six directions occur, and that deeper stacks
+cost time. [`scripts/warehouse_stackgrid.py`](../../scripts/warehouse_stackgrid.py) runs it with
+ABC slotting, h = 10 and detours. Data:
+[`data/2026-12-17-warehouse-stackgrid.json`](data/2026-12-17-warehouse-stackgrid.json).
+
+| stack height H | bins | picks per 1000 steps, 32 robots | 64 robots |
+|---|---|---|---|
+| 1 | 1626 | 766 | 1480 |
+| 2 | 3252 | 716 | 1381 |
+| 4 | 6504 | 611 | 1178 |
+| 8 | 13008 | 482 | 937 |
+| 16 | 26016 | 332 | 640 |
+
+The best aisle floors on the same footprint, with 64 robots: round the perimeter loop when
+head-on meetings cost 30 steps, single-depth rows of squares pick 637 with 988 bins. With two-way
+aisles and meetings costing only 2, they pick 1034.
+
+- **Robots on top win on both counts.** One-bin stacks store 1.6 times as much as single-depth
+  aisle rows and pick 2.3 times as fast when robots cannot pass. Even 16-bin stacks, storing 26
+  times as much, pick as fast as the best aisle floor.
+- **Why:** robots move in six directions over every cell, so routes are nearly straight and fast
+  movers sit right by the ports; aisle robots must reach a bin's face through a narrow aisle and
+  queue there. Throughput stays nearly proportional to the fleet (766 → 1480 for 32 → 64 robots
+  at H = 1), so congestion barely bites.
+- **No head-on meetings, ever,** and no passing bays needed: a robot stopped behind one that is
+  digging goes round it through the neighbouring lanes (about 2000 detours per run at H = 4).
+
+Caveats. The comparison is generous to the stack grid in two ways the model leaves out: lifting a
+bin up the stack takes time that grows with H, and the bins dug out have to be put somewhere
+(other stack tops). Aisle floors could also be racked several levels high, which this model does
+not consider. The earlier note found that the smallest gridlock on these lanes is a loop of 3
+robots, so a real system needs a reservation controller; here a robot blocked for 15 steps simply
+takes any free legal move, which was enough to avoid gridlock in every run.

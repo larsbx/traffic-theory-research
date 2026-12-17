@@ -1,0 +1,152 @@
+[
+ {
+  "floor": "hex stack grid \u00d71",
+  "stack": 1,
+  "robots": 16,
+  "bins": 1626,
+  "throughput": 386.0,
+  "swaps": 0,
+  "behind_busy": 50,
+  "detours": 1
+ },
+ {
+  "floor": "hex stack grid \u00d71",
+  "stack": 1,
+  "robots": 32,
+  "bins": 1626,
+  "throughput": 766.0,
+  "swaps": 0,
+  "behind_busy": 220,
+  "detours": 2
+ },
+ {
+  "floor": "hex stack grid \u00d71",
+  "stack": 1,
+  "robots": 64,
+  "bins": 1626,
+  "throughput": 1480.3,
+  "swaps": 0,
+  "behind_busy": 854,
+  "detours": 24
+ },
+ {
+  "floor": "hex stack grid \u00d72",
+  "stack": 2,
+  "robots": 16,
+  "bins": 3252,
+  "throughput": 361.9,
+  "swaps": 0,
+  "behind_busy": 97,
+  "detours": 34
+ },
+ {
+  "floor": "hex stack grid \u00d72",
+  "stack": 2,
+  "robots": 32,
+  "bins": 3252,
+  "throughput": 716.3,
+  "swaps": 0,
+  "behind_busy": 436,
+  "detours": 177
+ },
+ {
+  "floor": "hex stack grid \u00d72",
+  "stack": 2,
+  "robots": 64,
+  "bins": 3252,
+  "throughput": 1381.0,
+  "swaps": 0,
+  "behind_busy": 1569,
+  "detours": 660
+ },
+ {
+  "floor": "hex stack grid \u00d74",
+  "stack": 4,
+  "robots": 16,
+  "bins": 6504,
+  "throughput": 309.3,
+  "swaps": 0,
+  "behind_busy": 314,
+  "detours": 130
+ },
+ {
+  "floor": "hex stack grid \u00d74",
+  "stack": 4,
+  "robots": 32,
+  "bins": 6504,
+  "throughput": 610.5,
+  "swaps": 0,
+  "behind_busy": 1128,
+  "detours": 513
+ },
+ {
+  "floor": "hex stack grid \u00d74",
+  "stack": 4,
+  "robots": 64,
+  "bins": 6504,
+  "throughput": 1177.8,
+  "swaps": 0,
+  "behind_busy": 4230,
+  "detours": 2189
+ },
+ {
+  "floor": "hex stack grid \u00d78",
+  "stack": 8,
+  "robots": 16,
+  "bins": 13008,
+  "throughput": 244.9,
+  "swaps": 0,
+  "behind_busy": 364,
+  "detours": 192
+ },
+ {
+  "floor": "hex stack grid \u00d78",
+  "stack": 8,
+  "robots": 32,
+  "bins": 13008,
+  "throughput": 481.9,
+  "swaps": 0,
+  "behind_busy": 1694,
+  "detours": 778
+ },
+ {
+  "floor": "hex stack grid \u00d78",
+  "stack": 8,
+  "robots": 64,
+  "bins": 13008,
+  "throughput": 936.9,
+  "swaps": 0,
+  "behind_busy": 5662,
+  "detours": 3334
+ },
+ {
+  "floor": "hex stack grid \u00d716",
+  "stack": 16,
+  "robots": 16,
+  "bins": 26016,
+  "throughput": 169.0,
+  "swaps": 0,
+  "behind_busy": 288,
+  "detours": 210
+ },
+ {
+  "floor": "hex stack grid \u00d716",
+  "stack": 16,
+  "robots": 32,
+  "bins": 26016,
+  "throughput": 332.4,
+  "swaps": 0,
+  "behind_busy": 1446,
+  "detours": 967
+ },
+ {
+  "floor": "hex stack grid \u00d716",
+  "stack": 16,
+  "robots": 64,
+  "bins": 26016,
+  "throughput": 640.1,
+  "swaps": 0,
+  "behind_busy": 7199,
+  "detours": 3871
+ }
+]

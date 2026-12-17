@@ -32,6 +32,12 @@ bin; the lanes behind it are dug from the bay, one bin shallower. With ``detour`
 by a busy robot (digging or dropping) re-plans its route around that unit if the extra distance is
 less than the busy robot's remaining time, and keeps the new route until it reaches its goal.
 
+``hex_stack_grid`` is a different system: every hexagonal cell is a stack of ``stack`` bins and
+robots drive on top of the stacks. Each line of cells along each of the three axes is one-way,
+neighbouring lines alternate, and a one-way ring road runs round the edge, so every link between
+neighbouring cells is one-way. The ports sit on the ring and hold no stack; a bin at depth d in its
+stack (1 = top) costs 2·handling·(d − 1) ticks of digging, like a lane.
+
 A robot: leaves a port, drives to the aisle unit at the face of the chosen bin, picks (1 tick
 plus digging), drives to the nearest port, drops (1 tick), repeats. Each tick a robot moves to a
 neighbouring unit one step closer to its goal if that unit is free; two robots facing each other
@@ -62,6 +68,9 @@ class Floor:
     ports: tuple[int, ...]
     step: float = 1.0                      # length of one move
     heading: np.ndarray | None = None      # per unit: allowed direction (n×2), zero for two-way
+    arcs: tuple[tuple[int, ...], ...] | None = None   # explicit one-way links (stack grids)
+    stack: int = 0                         # bins per stack, if every non-port unit is a stack
+    ring_cells: frozenset = frozenset()
 
     @property
     def n(self) -> int:
@@ -79,6 +88,8 @@ class Floor:
 
     @cached_property
     def succ(self) -> tuple[tuple[int, ...], ...]:
+        if self.arcs is not None:
+            return self.arcs
         return tuple(tuple(v for v in self.nbrs[u] if self.can(u, v)) for u in range(self.n))
 
     @cached_property
@@ -91,7 +102,11 @@ class Floor:
         return tuple(map(tuple, out))
 
     def bins(self) -> list[tuple[int, int, int]]:
-        """(bin unit, access aisle unit, depth) for every storage unit."""
+        """(bin unit, access aisle unit, depth) for every storage unit; on a stack grid, (bin id, its
+        cell, depth from the top) for every bin."""
+        if self.stack:
+            ports = set(self.ports)
+            return [(c * self.stack + j, c, j + 1) for c in range(self.n) if c not in ports for j in range(self.stack)]
         out = []
         members: dict[int, list[int]] = {}
         for u, t in enumerate(self.tile):
@@ -237,6 +252,41 @@ def hex_floor(W: int = 38, H: int = 43, ports: int = 4, sides: int = 1, cross: i
     return _finish("hexagons", nbrs, tile, lambda u: side(u) or aisle_row(u // W), pos,
                    _port_units(idx, W, H, ports, sides), s, row, lr,
                    oneway if oneway in ("loop", "perimeter") else "")
+
+
+def hex_stack_grid(W: int = 38, H: int = 43, stack: int = 4, ports: int = 8) -> Floor:
+    """Hexagonal cells of area 1 in offset rows, every one a stack of ``stack`` bins, robots on top:
+    alternating one-way lines along three axes and a one-way ring road; ports on the left and right
+    edges of the ring."""
+    s = sqrt(2 / sqrt(3))
+    idx = lambda q, r: r * W + q
+    inside = lambda q, r: 0 <= q < W and 0 <= r < H
+    pos = np.array([((q + 0.5 * (r % 2) + 0.5) * s, (r * sqrt(3) / 2 + 0.5) * s) for r in range(H) for q in range(W)])
+    axial = lambda x, r: (x - (r - (r & 1)) // 2, r)
+    offset = lambda a, r: (a + (r - (r & 1)) // 2, r)
+    ring = ([(x, 0) for x in range(W)] + [(W - 1, r) for r in range(1, H)]
+            + [(x, H - 1) for x in range(W - 2, -1, -1)] + [(0, r) for r in range(H - 2, 0, -1)])
+    on_ring = {idx(*c) for c in ring}
+    arcs = [set() for _ in range(W * H)]
+    for a, b in zip(ring, ring[1:] + ring[:1]):                      # the ring road, anticlockwise
+        arcs[idx(*a)].add(idx(*b))
+    for r in range(H):
+        for x in range(W):
+            a, _ = axial(x, r)
+            for dq, dr, line in ((1, 0, r), (0, 1, a), (-1, 1, a + r)):   # axes at 0°, 60°, 120°
+                sign = 1 if line % 2 == 0 else -1
+                nx, nr = offset(a + sign * dq, r + sign * dr)
+                u, v = idx(x, r), idx(nx, nr) if inside(nx, nr) else None
+                if v is not None and not (u in on_ring and v in on_ring):
+                    arcs[u].add(v)
+    back = [set() for _ in range(W * H)]
+    for u, vs in enumerate(arcs):
+        for v in vs:
+            back[v].add(u)
+    nbrs = tuple(tuple(sorted(arcs[u] | back[u])) for u in range(W * H))
+    return Floor(f"hex stack grid ×{stack}", nbrs, tuple(range(W * H)), np.ones(W * H, bool), pos,
+                 tuple(_port_units(idx, W, H, ports, 2)), s, None, tuple(tuple(sorted(a)) for a in arcs),
+                 stack, frozenset(on_ring))
 
 
 def _bfs(f: Floor, goal: int) -> np.ndarray:
