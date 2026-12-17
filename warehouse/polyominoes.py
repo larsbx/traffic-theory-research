@@ -84,14 +84,17 @@ def bridged(f, aisle: np.ndarray) -> np.ndarray:
             c = parent[c]
 
 
-def basketweave(k: int) -> PeriodicGraph:
-    """1×k bricks in k×k blocks, horizontal and vertical blocks in a checkerboard."""
+def basketweave_tiles(k: int) -> list[list[tuple[int, int]]]:
+    """1×k bricks in k×k blocks, horizontal and vertical blocks in a checkerboard; period 2k×2k."""
     def block(bx: int, by: int, horizontal: bool):
         x0, y0 = bx * k, by * k
         return [[(x0 + i, y0 + r) if horizontal else (x0 + r, y0 + i) for i in range(k)]
                 for r in range(k)]
-    tiles = [t for bx in (0, 1) for by in (0, 1) for t in block(bx, by, (bx + by) % 2 == 0)]
-    return polyomino_tiling(f"basketweave 1×{k}", (2 * k, 2 * k), tiles)
+    return [t for bx in (0, 1) for by in (0, 1) for t in block(bx, by, (bx + by) % 2 == 0)]
+
+
+def basketweave(k: int) -> PeriodicGraph:
+    return polyomino_tiling(f"basketweave 1×{k}", (2 * k, 2 * k), basketweave_tiles(k))
 
 
 def basketweave_layout(k: int, n: int):
@@ -105,11 +108,15 @@ def basketweave_layout(k: int, n: int):
     return f, bridged(f, np.array([(c % g.k) % k == 0 for c in range(f.n)]))
 
 
-def comb(k: int) -> PeriodicGraph:
-    """Rows of horizontal 1×k bars, each followed by two rows of vertical 1×k bricks."""
+def comb_tiles(k: int) -> list[list[tuple[int, int]]]:
+    """Rows of horizontal 1×k bars, each followed by two rows of vertical 1×k bricks; period
+    k × (2k + 1)."""
     bar = [[(i, 0) for i in range(k)]]
-    bricks = [[(i, y0 + j) for j in range(k)] for y0 in (1, k + 1) for i in range(k)]
-    return polyomino_tiling(f"comb 1×{k}", (k, 2 * k + 1), bar + bricks)
+    return bar + [[(i, y0 + j) for j in range(k)] for y0 in (1, k + 1) for i in range(k)]
+
+
+def comb(k: int) -> PeriodicGraph:
+    return polyomino_tiling(f"comb 1×{k}", (k, 2 * k + 1), comb_tiles(k))
 
 
 def comb_layout(k: int, n: int):
