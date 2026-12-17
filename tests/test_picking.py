@@ -45,3 +45,22 @@ def test_simulation_is_deterministic_and_picks():
 def test_digging_costs_time():
     f = FLOORS["comb 1×4"]
     assert simulate(f, 1, 4000, 500, handling=10)["cycle"] > simulate(f, 1, 4000, 500, handling=1)["cycle"]
+
+
+@pytest.mark.parametrize("name", FLOORS)
+def test_abc_slotting_gives_class_a_the_cheapest_bins(name):
+    import numpy as np
+    from warehouse.picking import ABC, slot
+    f = FLOORS[name]
+    bins = f.bins()
+    cls = slot(f, bins, "abc", 10, np.random.default_rng(0))
+    assert [round((cls == c).mean(), 2) for c in range(3)] == pytest.approx([s for s, _ in ABC], abs=0.01)
+    port = np.min([_bfs(f, p) for p in f.ports], axis=0)
+    cost = np.array([2 * port[a] * f.step + 20 * (d - 1) for _, a, d in bins])
+    assert cost[cls == 0].max() <= cost[cls == 1].min() and cost[cls == 1].max() <= cost[cls == 2].min()
+
+
+def test_abc_slotting_beats_random_slotting():
+    f = square_floor("comb", 3, 30, 30)
+    kw = dict(robots=4, ticks=6000, warmup=500, handling=10, seed=1)
+    assert simulate(f, slotting="abc", **kw)["throughput"] > 1.2 * simulate(f, slotting="random", **kw)["throughput"]

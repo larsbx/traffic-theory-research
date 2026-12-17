@@ -6,7 +6,13 @@ tile is reached through a *face* unit of its tile (a unit touching an aisle unit
 (1 + distance inside the tile to the nearest face) costs 2·handling·(d − 1) extra ticks, for moving
 the bins in front of it out and back. The first column is a cross aisle holding the ports.
 
-A robot: leaves a port, drives to the aisle unit at the face of a uniformly random bin, picks (1 tick
+Demand follows an ABC curve: each bin holds one SKU, and ``ABC`` gives each class its share of
+the SKUs and of the picks (by default 20% of SKUs draw 80% of picks, 30% draw 15%, 50% draw 5%).
+*Slotting* assigns SKUs to bins. ``random`` shuffles them; ``abc`` ranks bins by access cost (round
+trip from the nearest port plus digging) and gives the cheapest bins to class A, the next to B, the
+rest to C. A pick draws a class by its pick share, then a bin of that class uniformly.
+
+A robot: leaves a port, drives to the aisle unit at the face of the chosen bin, picks (1 tick
 plus digging), drives to the nearest port, drops (1 tick), repeats. Each tick a robot moves to a
 neighbouring unit one step closer to its goal if that unit is free; two robots facing each other
 swap at a cost of 2 ticks each (passing); a robot blocked for 15 ticks takes any free neighbour.
@@ -137,12 +143,32 @@ def _bfs(f: Floor, goal: int) -> np.ndarray:
     return dist
 
 
+ABC = ((0.2, 0.8), (0.3, 0.15), (0.5, 0.05))       # (share of SKUs, share of picks) per class
+
+
+def slot(f: Floor, bins: list[tuple[int, int, int]], policy: str, handling: int, rng,
+         abc=ABC) -> np.ndarray:
+    """Class index (0 = A, 1 = B, 2 = C) of every bin, in ``bins`` order."""
+    counts = np.diff(np.round(np.cumsum([0] + [s for s, _ in abc]) * len(bins)).astype(int))
+    labels = np.repeat(np.arange(len(abc)), counts)
+    if policy == "random":
+        return rng.permutation(labels)
+    port = np.min([_bfs(f, p) for p in f.ports], axis=0)
+    cost = np.array([2 * port[a] * f.step + 2 * handling * (d - 1) for _, a, d in bins])
+    out = np.empty(len(bins), int)
+    out[np.argsort(cost, kind="stable")] = labels
+    return out
+
+
 def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handling: int = 1,
-             seed: int = 0, record: int = 0) -> dict:
+             seed: int = 0, record: int = 0, slotting: str = "random", abc=ABC) -> dict:
     """Returns picks per 1000 time units, mean cycle time, and (if ``record``) the first
     ``record`` ticks of robot positions."""
     rng = np.random.default_rng(seed)
     bins = f.bins()
+    cls = slot(f, bins, slotting, handling, rng, abc)
+    members = [np.flatnonzero(cls == c) for c in range(len(abc))]
+    share = np.array([p for _, p in abc])
     maps: dict[int, np.ndarray] = {}
     dist = lambda g: maps[g] if g in maps else maps.setdefault(g, _bfs(f, g))
     port_set = set(f.ports)
@@ -151,7 +177,8 @@ def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handli
     goal, phase, timer, wait, depth, started = [0] * robots, ["go"] * robots, [i % 7 for i in range(robots)], [0] * robots, [1] * robots, [0] * robots
 
     def new_task(i, t):
-        b, acc, d = bins[rng.integers(len(bins))]
+        m = members[rng.choice(len(share), p=share)]
+        b, acc, d = bins[m[rng.integers(len(m))]]
         goal[i], depth[i], phase[i], started[i] = acc, d, "go", t
 
     for i in range(robots):
