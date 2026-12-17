@@ -1,0 +1,1154 @@
+[
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "two-way",
+  "passing": 2,
+  "robots": 16,
+  "bins": 988,
+  "throughput": 353.1
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "two-way",
+  "passing": 2,
+  "robots": 32,
+  "bins": 988,
+  "throughput": 638.6
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "two-way",
+  "passing": 2,
+  "robots": 64,
+  "bins": 988,
+  "throughput": 1034.0
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "two-way",
+  "passing": 5,
+  "robots": 16,
+  "bins": 988,
+  "throughput": 307.6
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "two-way",
+  "passing": 5,
+  "robots": 32,
+  "bins": 988,
+  "throughput": 475.5
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "two-way",
+  "passing": 5,
+  "robots": 64,
+  "bins": 988,
+  "throughput": 530.4
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "two-way",
+  "passing": 10,
+  "robots": 16,
+  "bins": 988,
+  "throughput": 245.2
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "two-way",
+  "passing": 10,
+  "robots": 32,
+  "bins": 988,
+  "throughput": 291.3
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "two-way",
+  "passing": 10,
+  "robots": 64,
+  "bins": 988,
+  "throughput": 281.8
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "two-way",
+  "passing": 30,
+  "robots": 16,
+  "bins": 988,
+  "throughput": 110.9
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "two-way",
+  "passing": 30,
+  "robots": 32,
+  "bins": 988,
+  "throughput": 102.1
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "two-way",
+  "passing": 30,
+  "robots": 64,
+  "bins": 988,
+  "throughput": 102.8
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "rows",
+  "passing": 2,
+  "robots": 16,
+  "bins": 988,
+  "throughput": 213.9
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "rows",
+  "passing": 2,
+  "robots": 32,
+  "bins": 988,
+  "throughput": 419.5
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "rows",
+  "passing": 2,
+  "robots": 64,
+  "bins": 988,
+  "throughput": 777.2
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "rows",
+  "passing": 5,
+  "robots": 16,
+  "bins": 988,
+  "throughput": 206.7
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "rows",
+  "passing": 5,
+  "robots": 32,
+  "bins": 988,
+  "throughput": 382.4
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "rows",
+  "passing": 5,
+  "robots": 64,
+  "bins": 988,
+  "throughput": 554.0
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "rows",
+  "passing": 10,
+  "robots": 16,
+  "bins": 988,
+  "throughput": 191.4
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "rows",
+  "passing": 10,
+  "robots": 32,
+  "bins": 988,
+  "throughput": 299.8
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "rows",
+  "passing": 10,
+  "robots": 64,
+  "bins": 988,
+  "throughput": 327.5
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "rows",
+  "passing": 30,
+  "robots": 16,
+  "bins": 988,
+  "throughput": 122.4
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "rows",
+  "passing": 30,
+  "robots": 32,
+  "bins": 988,
+  "throughput": 134.1
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "rows",
+  "passing": 30,
+  "robots": 64,
+  "bins": 988,
+  "throughput": 129.2
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "loop",
+  "passing": 2,
+  "robots": 16,
+  "bins": 988,
+  "throughput": 164.4
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "loop",
+  "passing": 2,
+  "robots": 32,
+  "bins": 988,
+  "throughput": 325.1
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "loop",
+  "passing": 2,
+  "robots": 64,
+  "bins": 988,
+  "throughput": 635.6
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "loop",
+  "passing": 5,
+  "robots": 16,
+  "bins": 988,
+  "throughput": 164.4
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "loop",
+  "passing": 5,
+  "robots": 32,
+  "bins": 988,
+  "throughput": 326.2
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "loop",
+  "passing": 5,
+  "robots": 64,
+  "bins": 988,
+  "throughput": 633.6
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "loop",
+  "passing": 10,
+  "robots": 16,
+  "bins": 988,
+  "throughput": 164.4
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "loop",
+  "passing": 10,
+  "robots": 32,
+  "bins": 988,
+  "throughput": 324.0
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "loop",
+  "passing": 10,
+  "robots": 64,
+  "bins": 988,
+  "throughput": 633.5
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "loop",
+  "passing": 30,
+  "robots": 16,
+  "bins": 988,
+  "throughput": 164.4
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "loop",
+  "passing": 30,
+  "robots": 32,
+  "bins": 988,
+  "throughput": 324.8
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "mode": "loop",
+  "passing": 30,
+  "robots": 64,
+  "bins": 988,
+  "throughput": 635.6
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "two-way",
+  "passing": 2,
+  "robots": 16,
+  "bins": 1142,
+  "throughput": 333.1
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "two-way",
+  "passing": 2,
+  "robots": 32,
+  "bins": 1142,
+  "throughput": 594.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "two-way",
+  "passing": 2,
+  "robots": 64,
+  "bins": 1142,
+  "throughput": 962.5
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "two-way",
+  "passing": 5,
+  "robots": 16,
+  "bins": 1142,
+  "throughput": 291.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "two-way",
+  "passing": 5,
+  "robots": 32,
+  "bins": 1142,
+  "throughput": 451.8
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "two-way",
+  "passing": 5,
+  "robots": 64,
+  "bins": 1142,
+  "throughput": 559.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "two-way",
+  "passing": 10,
+  "robots": 16,
+  "bins": 1142,
+  "throughput": 235.6
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "two-way",
+  "passing": 10,
+  "robots": 32,
+  "bins": 1142,
+  "throughput": 294.3
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "two-way",
+  "passing": 10,
+  "robots": 64,
+  "bins": 1142,
+  "throughput": 300.1
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "two-way",
+  "passing": 30,
+  "robots": 16,
+  "bins": 1142,
+  "throughput": 112.1
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "two-way",
+  "passing": 30,
+  "robots": 32,
+  "bins": 1142,
+  "throughput": 105.3
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "two-way",
+  "passing": 30,
+  "robots": 64,
+  "bins": 1142,
+  "throughput": 103.6
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "rows",
+  "passing": 2,
+  "robots": 16,
+  "bins": 1142,
+  "throughput": 200.7
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "rows",
+  "passing": 2,
+  "robots": 32,
+  "bins": 1142,
+  "throughput": 385.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "rows",
+  "passing": 2,
+  "robots": 64,
+  "bins": 1142,
+  "throughput": 686.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "rows",
+  "passing": 5,
+  "robots": 16,
+  "bins": 1142,
+  "throughput": 193.7
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "rows",
+  "passing": 5,
+  "robots": 32,
+  "bins": 1142,
+  "throughput": 355.1
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "rows",
+  "passing": 5,
+  "robots": 64,
+  "bins": 1142,
+  "throughput": 528.4
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "rows",
+  "passing": 10,
+  "robots": 16,
+  "bins": 1142,
+  "throughput": 181.4
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "rows",
+  "passing": 10,
+  "robots": 32,
+  "bins": 1142,
+  "throughput": 286.2
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "rows",
+  "passing": 10,
+  "robots": 64,
+  "bins": 1142,
+  "throughput": 323.3
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "rows",
+  "passing": 30,
+  "robots": 16,
+  "bins": 1142,
+  "throughput": 107.5
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "rows",
+  "passing": 30,
+  "robots": 32,
+  "bins": 1142,
+  "throughput": 125.5
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "rows",
+  "passing": 30,
+  "robots": 64,
+  "bins": 1142,
+  "throughput": 130.1
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "loop",
+  "passing": 2,
+  "robots": 16,
+  "bins": 1142,
+  "throughput": 156.8
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "loop",
+  "passing": 2,
+  "robots": 32,
+  "bins": 1142,
+  "throughput": 305.2
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "loop",
+  "passing": 2,
+  "robots": 64,
+  "bins": 1142,
+  "throughput": 541.0
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "loop",
+  "passing": 5,
+  "robots": 16,
+  "bins": 1142,
+  "throughput": 154.4
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "loop",
+  "passing": 5,
+  "robots": 32,
+  "bins": 1142,
+  "throughput": 303.0
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "loop",
+  "passing": 5,
+  "robots": 64,
+  "bins": 1142,
+  "throughput": 537.2
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "loop",
+  "passing": 10,
+  "robots": 16,
+  "bins": 1142,
+  "throughput": 156.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "loop",
+  "passing": 10,
+  "robots": 32,
+  "bins": 1142,
+  "throughput": 302.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "loop",
+  "passing": 10,
+  "robots": 64,
+  "bins": 1142,
+  "throughput": 527.1
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "loop",
+  "passing": 30,
+  "robots": 16,
+  "bins": 1142,
+  "throughput": 155.2
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "loop",
+  "passing": 30,
+  "robots": 32,
+  "bins": 1142,
+  "throughput": 269.3
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "mode": "loop",
+  "passing": 30,
+  "robots": 64,
+  "bins": 1142,
+  "throughput": 390.1
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "two-way",
+  "passing": 2,
+  "robots": 16,
+  "bins": 1330,
+  "throughput": 265.3
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "two-way",
+  "passing": 2,
+  "robots": 32,
+  "bins": 1330,
+  "throughput": 444.2
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "two-way",
+  "passing": 2,
+  "robots": 64,
+  "bins": 1330,
+  "throughput": 664.6
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "two-way",
+  "passing": 5,
+  "robots": 16,
+  "bins": 1330,
+  "throughput": 234.1
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "two-way",
+  "passing": 5,
+  "robots": 32,
+  "bins": 1330,
+  "throughput": 348.6
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "two-way",
+  "passing": 5,
+  "robots": 64,
+  "bins": 1330,
+  "throughput": 428.4
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "two-way",
+  "passing": 10,
+  "robots": 16,
+  "bins": 1330,
+  "throughput": 187.6
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "two-way",
+  "passing": 10,
+  "robots": 32,
+  "bins": 1330,
+  "throughput": 233.1
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "two-way",
+  "passing": 10,
+  "robots": 64,
+  "bins": 1330,
+  "throughput": 241.5
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "two-way",
+  "passing": 30,
+  "robots": 16,
+  "bins": 1330,
+  "throughput": 88.1
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "two-way",
+  "passing": 30,
+  "robots": 32,
+  "bins": 1330,
+  "throughput": 81.2
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "two-way",
+  "passing": 30,
+  "robots": 64,
+  "bins": 1330,
+  "throughput": 83.9
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "rows",
+  "passing": 2,
+  "robots": 16,
+  "bins": 1330,
+  "throughput": 169.9
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "rows",
+  "passing": 2,
+  "robots": 32,
+  "bins": 1330,
+  "throughput": 295.7
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "rows",
+  "passing": 2,
+  "robots": 64,
+  "bins": 1330,
+  "throughput": 403.4
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "rows",
+  "passing": 5,
+  "robots": 16,
+  "bins": 1330,
+  "throughput": 168.3
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "rows",
+  "passing": 5,
+  "robots": 32,
+  "bins": 1330,
+  "throughput": 283.6
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "rows",
+  "passing": 5,
+  "robots": 64,
+  "bins": 1330,
+  "throughput": 389.1
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "rows",
+  "passing": 10,
+  "robots": 16,
+  "bins": 1330,
+  "throughput": 157.9
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "rows",
+  "passing": 10,
+  "robots": 32,
+  "bins": 1330,
+  "throughput": 241.1
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "rows",
+  "passing": 10,
+  "robots": 64,
+  "bins": 1330,
+  "throughput": 267.7
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "rows",
+  "passing": 30,
+  "robots": 16,
+  "bins": 1330,
+  "throughput": 100.6
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "rows",
+  "passing": 30,
+  "robots": 32,
+  "bins": 1330,
+  "throughput": 103.6
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "rows",
+  "passing": 30,
+  "robots": 64,
+  "bins": 1330,
+  "throughput": 101.1
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "loop",
+  "passing": 2,
+  "robots": 16,
+  "bins": 1330,
+  "throughput": 141.1
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "loop",
+  "passing": 2,
+  "robots": 32,
+  "bins": 1330,
+  "throughput": 244.8
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "loop",
+  "passing": 2,
+  "robots": 64,
+  "bins": 1330,
+  "throughput": 332.8
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "loop",
+  "passing": 5,
+  "robots": 16,
+  "bins": 1330,
+  "throughput": 141.4
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "loop",
+  "passing": 5,
+  "robots": 32,
+  "bins": 1330,
+  "throughput": 241.4
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "loop",
+  "passing": 5,
+  "robots": 64,
+  "bins": 1330,
+  "throughput": 323.4
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "loop",
+  "passing": 10,
+  "robots": 16,
+  "bins": 1330,
+  "throughput": 136.6
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "loop",
+  "passing": 10,
+  "robots": 32,
+  "bins": 1330,
+  "throughput": 221.8
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "loop",
+  "passing": 10,
+  "robots": 64,
+  "bins": 1330,
+  "throughput": 261.9
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "loop",
+  "passing": 30,
+  "robots": 16,
+  "bins": 1330,
+  "throughput": 112.5
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "loop",
+  "passing": 30,
+  "robots": 32,
+  "bins": 1330,
+  "throughput": 107.1
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "mode": "loop",
+  "passing": 30,
+  "robots": 64,
+  "bins": 1330,
+  "throughput": 101.4
+ },
+ {
+  "floor": "hexagons",
+  "mode": "two-way",
+  "passing": 2,
+  "robots": 16,
+  "bins": 1008,
+  "throughput": 337.5
+ },
+ {
+  "floor": "hexagons",
+  "mode": "two-way",
+  "passing": 2,
+  "robots": 32,
+  "bins": 1008,
+  "throughput": 618.2
+ },
+ {
+  "floor": "hexagons",
+  "mode": "two-way",
+  "passing": 2,
+  "robots": 64,
+  "bins": 1008,
+  "throughput": 953.3
+ },
+ {
+  "floor": "hexagons",
+  "mode": "two-way",
+  "passing": 5,
+  "robots": 16,
+  "bins": 1008,
+  "throughput": 300.5
+ },
+ {
+  "floor": "hexagons",
+  "mode": "two-way",
+  "passing": 5,
+  "robots": 32,
+  "bins": 1008,
+  "throughput": 456.1
+ },
+ {
+  "floor": "hexagons",
+  "mode": "two-way",
+  "passing": 5,
+  "robots": 64,
+  "bins": 1008,
+  "throughput": 467.6
+ },
+ {
+  "floor": "hexagons",
+  "mode": "two-way",
+  "passing": 10,
+  "robots": 16,
+  "bins": 1008,
+  "throughput": 239.9
+ },
+ {
+  "floor": "hexagons",
+  "mode": "two-way",
+  "passing": 10,
+  "robots": 32,
+  "bins": 1008,
+  "throughput": 259.0
+ },
+ {
+  "floor": "hexagons",
+  "mode": "two-way",
+  "passing": 10,
+  "robots": 64,
+  "bins": 1008,
+  "throughput": 241.8
+ },
+ {
+  "floor": "hexagons",
+  "mode": "two-way",
+  "passing": 30,
+  "robots": 16,
+  "bins": 1008,
+  "throughput": 95.7
+ },
+ {
+  "floor": "hexagons",
+  "mode": "two-way",
+  "passing": 30,
+  "robots": 32,
+  "bins": 1008,
+  "throughput": 91.1
+ },
+ {
+  "floor": "hexagons",
+  "mode": "two-way",
+  "passing": 30,
+  "robots": 64,
+  "bins": 1008,
+  "throughput": 87.2
+ },
+ {
+  "floor": "hexagons",
+  "mode": "rows",
+  "passing": 2,
+  "robots": 16,
+  "bins": 1008,
+  "throughput": 207.9
+ },
+ {
+  "floor": "hexagons",
+  "mode": "rows",
+  "passing": 2,
+  "robots": 32,
+  "bins": 1008,
+  "throughput": 406.5
+ },
+ {
+  "floor": "hexagons",
+  "mode": "rows",
+  "passing": 2,
+  "robots": 64,
+  "bins": 1008,
+  "throughput": 753.7
+ },
+ {
+  "floor": "hexagons",
+  "mode": "rows",
+  "passing": 5,
+  "robots": 16,
+  "bins": 1008,
+  "throughput": 205.4
+ },
+ {
+  "floor": "hexagons",
+  "mode": "rows",
+  "passing": 5,
+  "robots": 32,
+  "bins": 1008,
+  "throughput": 365.5
+ },
+ {
+  "floor": "hexagons",
+  "mode": "rows",
+  "passing": 5,
+  "robots": 64,
+  "bins": 1008,
+  "throughput": 524.2
+ },
+ {
+  "floor": "hexagons",
+  "mode": "rows",
+  "passing": 10,
+  "robots": 16,
+  "bins": 1008,
+  "throughput": 184.1
+ },
+ {
+  "floor": "hexagons",
+  "mode": "rows",
+  "passing": 10,
+  "robots": 32,
+  "bins": 1008,
+  "throughput": 284.1
+ },
+ {
+  "floor": "hexagons",
+  "mode": "rows",
+  "passing": 10,
+  "robots": 64,
+  "bins": 1008,
+  "throughput": 315.7
+ },
+ {
+  "floor": "hexagons",
+  "mode": "rows",
+  "passing": 30,
+  "robots": 16,
+  "bins": 1008,
+  "throughput": 124.4
+ },
+ {
+  "floor": "hexagons",
+  "mode": "rows",
+  "passing": 30,
+  "robots": 32,
+  "bins": 1008,
+  "throughput": 134.7
+ },
+ {
+  "floor": "hexagons",
+  "mode": "rows",
+  "passing": 30,
+  "robots": 64,
+  "bins": 1008,
+  "throughput": 137.8
+ },
+ {
+  "floor": "hexagons",
+  "mode": "loop",
+  "passing": 2,
+  "robots": 16,
+  "bins": 1008,
+  "throughput": 160.3
+ },
+ {
+  "floor": "hexagons",
+  "mode": "loop",
+  "passing": 2,
+  "robots": 32,
+  "bins": 1008,
+  "throughput": 319.3
+ },
+ {
+  "floor": "hexagons",
+  "mode": "loop",
+  "passing": 2,
+  "robots": 64,
+  "bins": 1008,
+  "throughput": 622.6
+ },
+ {
+  "floor": "hexagons",
+  "mode": "loop",
+  "passing": 5,
+  "robots": 16,
+  "bins": 1008,
+  "throughput": 160.3
+ },
+ {
+  "floor": "hexagons",
+  "mode": "loop",
+  "passing": 5,
+  "robots": 32,
+  "bins": 1008,
+  "throughput": 319.3
+ },
+ {
+  "floor": "hexagons",
+  "mode": "loop",
+  "passing": 5,
+  "robots": 64,
+  "bins": 1008,
+  "throughput": 622.3
+ },
+ {
+  "floor": "hexagons",
+  "mode": "loop",
+  "passing": 10,
+  "robots": 16,
+  "bins": 1008,
+  "throughput": 160.3
+ },
+ {
+  "floor": "hexagons",
+  "mode": "loop",
+  "passing": 10,
+  "robots": 32,
+  "bins": 1008,
+  "throughput": 319.3
+ },
+ {
+  "floor": "hexagons",
+  "mode": "loop",
+  "passing": 10,
+  "robots": 64,
+  "bins": 1008,
+  "throughput": 622.4
+ },
+ {
+  "floor": "hexagons",
+  "mode": "loop",
+  "passing": 30,
+  "robots": 16,
+  "bins": 1008,
+  "throughput": 160.3
+ },
+ {
+  "floor": "hexagons",
+  "mode": "loop",
+  "passing": 30,
+  "robots": 32,
+  "bins": 1008,
+  "throughput": 319.3
+ },
+ {
+  "floor": "hexagons",
+  "mode": "loop",
+  "passing": 30,
+  "robots": 64,
+  "bins": 1008,
+  "throughput": 623.0
+ }
+]

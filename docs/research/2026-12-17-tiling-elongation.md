@@ -186,13 +186,13 @@ follows an ABC curve, under random or ABC slotting (below).
 - **Under random slotting the fleet, not congestion, sets throughput.** Picks grow nearly in
   proportion to robots up to 32 on every layout.
 - **Digging cost decides the depth.**
-  - At h = 1, the 1×6 comb stores 38% more than single-depth rows and loses 22% of throughput at
+  - At h = 1, the 1×6 comb stores 38% more than single-depth rows and loses 21% of throughput at
     32 robots.
-  - At h = 10 it loses 70%.
+  - At h = 10 it loses 71%.
   - The densest layout that meets a given demand moves to shallower combs as h grows or the fleet
     shrinks.
 - **Hexagons tie with squares in aisle rows.** They store 1036 bins against 1014 and pick within
-  4%.
+  6%.
 - **Every basketweave is dominated.** In every setting tried, under both slotting policies, some
   comb or row layout stores at least as much and picks at least as fast. Its aisles are diagonal
   staircases joined through bridges.
@@ -206,7 +206,7 @@ plus digging. That also puts fast movers at the front of deep lanes.
 - **It allows deeper lanes.** Take 16 robots, a 10-step cost to move one bin and a demand of 200:
   - random slotting allows at most the 1×2 comb (1170 bins);
   - ABC allows the 1×4 comb (1365 bins).
-- **The ports become the bottleneck.** Under ABC, 32 robots pick only 1.42 times what 16 do,
+- **The ports become the bottleneck.** Under ABC, 32 robots pick only 1.45 times what 16 do,
   because fast movers crowd the ports. More ports, or A items spread across them, is the next
   lever.
 
@@ -222,16 +222,56 @@ side, on five layouts with 16 to 64 robots. Data:
 - **The limit was the dead-end rows.** Each aisle row is one unit wide and open at one end only,
   so every robot enters and leaves through the same single lane. A second cross aisle makes the
   rows through-aisles. At 64 robots:
-  - the 1×4 comb goes from 389 to 663 picks per 1000 steps (+70%);
-  - rows of squares go from 569 to 1048 (+84%, with 8 ports).
+  - the 1×4 comb goes from 407 to 666 picks per 1000 steps (+63%);
+  - rows of squares go from 572 to 1037 (+81%, with 8 ports).
 
   It costs about 2.5% of the bins.
-- **More ports on one side help less.** On rows of squares at 64 robots, 16 ports give +26%. On
+- **More ports on one side help less.** On rows of squares at 64 robots, 16 ports give +25%. On
   the combs the gain is smaller and not monotone.
 - **Small fleets prefer more ports on one side.** At 16 robots, 16 ports on one side beat ports
   split between two sides. The crossover lies between 16 and 32 robots.
-- **Balancing A items across ports does nothing.** It stays within about 5% of plain ABC, because
+- **Balancing A items across ports does nothing.** It stays within 9% of plain ABC, because
   ranking bins by distance to the nearest port already spreads them.
 - **A wider single cross aisle helps hexagons but not squares.**
 - **Deep lanes become feasible.** With 64 robots and a demand of 600, no layout keeps up with 4
-  ports on one side. With 8 ports on two sides, the 1×4 comb does (663 picks, 1330 bins).
+  ports on one side. With 8 ports on two sides, the 1×4 comb does (666 picks, 1330 bins).
+
+**One-way aisles.** [`scripts/warehouse_oneway.py`](../../scripts/warehouse_oneway.py) compares three
+traffic rules on four layouts with cross aisles on both sides and 8 ports (ABC, h = 10):
+
+- two-way aisles;
+- one-way rows, alternating east and west, with two-way cross aisles;
+- a one-way loop: rows as above, the left cross aisle northbound and the right one southbound.
+
+The deciding parameter is the cost p of a head-on meeting, in steps. p = 2 models robots that
+slip past each other; p = 30 a robot that must back out of a one-unit aisle. Data:
+[`data/2026-12-17-warehouse-oneway.json`](data/2026-12-17-warehouse-oneway.json). Picks per 1000
+steps at 64 robots:
+
+| layout (bins) | rule | p = 2 | p = 5 | p = 10 | p = 30 |
+|---|---|---|---|---|---|
+| comb 1×1 (988) | two-way | **1034** | 530 | 282 | 103 |
+| | rows | 777 | 554 | 328 | 129 |
+| | loop | 636 | **634** | **634** | **636** |
+| comb 1×2 (1142) | two-way | **962** | **560** | 300 | 104 |
+| | rows | 687 | 528 | 323 | 130 |
+| | loop | 541 | 537 | **527** | **390** |
+| comb 1×4 (1330) | two-way | **665** | **428** | 242 | 84 |
+| | rows | 403 | 389 | **268** | 101 |
+| | loop | 333 | 323 | 262 | **101** |
+| hexagons (1008) | two-way | **953** | 468 | 242 | 87 |
+| | rows | 754 | 524 | 316 | 138 |
+| | loop | 623 | **622** | **622** | **623** |
+
+- **Two-way wins only when passing is nearly free.** At p = 2 it beats the loop by 53–100%.
+- **The loop is immune to p** on single-depth rows and hexagons, where no two robots ever meet
+  head-on. From p ≈ 5 it wins there; at p = 30 it picks six to seven times as much as two-way.
+- **One-way rows alone gain little.** Robots still meet in the two-way cross aisles: at p = 30,
+  rows give 129 against two-way's 103 on comb 1×1, and the loop 636.
+- **Deep lanes block one-way aisles.** A robot digging at depth 4 holds its aisle unit for up to
+  61 steps, and everyone behind it waits. On the 1×4 comb the loop never pulls clearly ahead.
+  In the deeper combs a few aisle units also stay two-way (cross-aisle ends beyond the outer rows,
+  filler at the top edge), which is why the 1×2 loop still drops at p = 30.
+
+So one-way traffic is a choice about robots, not floors: if robots cannot pass in an aisle, run
+the full loop with single-depth or shallow lanes; if they can, keep aisles two-way.
