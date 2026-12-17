@@ -151,6 +151,10 @@ connections to tiling and dynamical-systems theory.
   and W6 sharpens it to a linear program; strip layouts on tori give rigorous lower bounds. Among
   congruent cells none of the 11 floors stores more than 2/3 (square, hexagon and "house" pentagon
   attain it), and hexagons travel shortest; with mixed cells 4.6.12 stores ≥ 0.696, detour 1.03.
+- [Elongation, not polygon shape, sets the aisle share](docs/research/2026-12-17-tiling-elongation.md)
+  (2026-12-17): the 2/3 conjecture for congruent cells is false. Theorem E: with convex tiles of
+  area A and diameter ≤ D, every accessible layout has aisle share ≥ 1/(Δ − 1) > A/(2πD²), and
+  1×k bricks in a basketweave reach 1/k ≈ A/D². Prose proofs; constructions checked exactly.
 - [Traffic nets](docs/research/2026-11-24-traffic-nets.md) (2026-11-24): one executable Lean
   object, with routes, entry gates and a merge order, of which BML and the signal/roundabout
   grids are instances. Lean proves for every net that a state is stuck iff no tick of one gate
@@ -248,7 +252,8 @@ connections to tiling and dynamical-systems theory.
 - `warehouse/` — square, hexagonal and triangular floors of unit-area cells, accessible
   aisle/storage layouts, the W1 density bound, travel and cut measures, one-way orientations, and
   an exact CP-SAT optimiser (`pip install -r requirements-warehouse.txt`); `warehouse/tilings.py`
-  builds the 11 Archimedean tilings and their Laves duals as periodic floors.
+  builds the 11 Archimedean tilings and their Laves duals as periodic floors. `warehouse/polyominoes.py`
+  builds periodic tilings by unit-square tiles that need not meet edge to edge, such as the basketweave.
 - `bml/mixed.py` — signals and roundabouts on one grid: the tick kernel, the least-gridlock
   formula with its blocker-graph check, extremal and random placements, and the junction budget.
 - `bml/roundabout.py` — the roundabout variant: synchronous yield kernel, static free-flow

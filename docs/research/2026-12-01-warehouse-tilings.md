@@ -208,6 +208,10 @@ Cells are rescaled to mean area 1. Each column is defined as follows:
 
 ## 6. What this says
 
+*Superseded in part.* The claims below hold for these 19 floors only. Elongated congruent
+cells store more than 2/3 (see the [elongation note](2026-12-17-tiling-elongation.md)). Storage
+share without an access cost does not rank floors.
+
 - **Equal cells: none of the 11 floors stores more than 2/3, and the hexagon is the best
   compromise.**
   - The square, the hexagon and the prismatic ("house") pentagon store exactly 2/3. All but one
@@ -241,9 +245,9 @@ Cells are rescaled to mean area 1. Each column is defined as follows:
     and 200 cells, 60 s each. It raised the florets from 0.625 to 0.633 (a 5×2 torus) and left
     the Cairo pentagon (0.639) and the kites (0.611) where they were. The lower ends look stuck below W6, which suggests the LP, not
     the layouts, is loose.
-- **Is 2/3 the ceiling for every tiling by congruent cells?** It holds for all 11 tested
-  (Theorem W6 by computation, one LP each). A general proof would need to bound the charge of any
-  planar cell graph whose vertices all have degree at least 3.
+- **Is 2/3 the ceiling for every tiling by congruent cells?** No. Congruent 1×k bricks in a
+  basketweave store 1 − 1/k. See the [elongation note](2026-12-17-tiling-elongation.md) and its
+  Theorem E: the aisle share is governed by A/D², not by the polygon.
 - **The 15 pentagon families** have free parameters. W5 and W6 depend only on the cell graph and
   the areas, so a family with one cell graph shares one interval for every parameter value.
 - **Gridlock and throughput.** Measure W3 quantities on each floor: the directed girth of
