@@ -215,3 +215,31 @@ def test_full_size_loop_floors_with_bays_are_strongly_connected(k, bays):
 def _bay_units_of(f, k):
     plain = square_floor("comb", k, ports=8, sides=2, oneway="loop")
     return [int(u) for u in np.flatnonzero(f.aisle & ~plain.aisle)]
+
+
+PERIM = {(k, bays): square_floor("comb", k, ports=8, sides=2, oneway="perimeter", bays=bays, bay_len=10)
+         for k in (1, 2, 4) for bays in (0, 12)}
+
+
+@pytest.mark.parametrize("key", PERIM)
+def test_perimeter_loop_is_strongly_connected_and_has_no_two_way_unit(key):
+    f = PERIM[key]
+    aisle = set(np.flatnonzero(f.aisle))
+    assert _reach_from(f, f.ports[0]) >= aisle and all(_bfs(f, f.ports[0])[u] < 1 << 29 for u in aisle)
+    assert all(np.any(f.heading[u]) for u in aisle)           # every aisle unit is one-way
+
+
+@pytest.mark.parametrize("k", (1, 2, 4))
+def test_perimeter_loop_circulates_round_the_edge(k):
+    f, W, H = PERIM[(k, 0)], 40, 40
+    assert all(tuple(f.heading[y * W]) == (0, 1) for y in range(H))               # left edge north
+    assert all(tuple(f.heading[y * W + W - 1]) == (0, -1) for y in range(H))      # right edge south
+    assert all(tuple(f.heading[(H - 1) * W + x]) == (1, 0) for x in range(1, W - 1))   # top edge east
+    assert all(tuple(f.heading[x]) == (-1, 0) for x in range(1, W - 1))           # bottom edge west
+
+
+@pytest.mark.parametrize("k", (1, 2, 4))
+def test_perimeter_loop_never_meets_head_on(k):
+    run = lambda p: simulate(PERIM[(k, 0)], 48, 2000, 300, 10, 0, slotting="abc", passing=p)
+    a, b = run(2), run(30)
+    assert a["swaps"] == b["swaps"] == 0 and a["throughput"] == b["throughput"]

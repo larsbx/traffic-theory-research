@@ -309,3 +309,41 @@ Picks per 1000 steps (bins), 64 robots, head-on passing cost 2:
 
 So bays are a fine-tuning knob, not a design lever. The open lever for robots that cannot pass is
 the loop's two-way ends by the outer ports.
+
+**A loop round the whole floor.** The cross-aisle loop leaves the ends of the cross aisles
+two-way beyond the outermost rows, and those ends hold ports. The *perimeter loop*
+(`oneway="perimeter"`) closes the circuit round the edge of the floor:
+
+- the top row becomes an eastbound aisle and the bottom bar runs west;
+- the left cross aisle runs north and the right one south, over their full height;
+- the bars between alternate.
+
+Every aisle unit is then one-way (a test checks this on all depths, with and without bays), so
+without bays no two robots can meet head-on. The sweep
+[`scripts/warehouse_perimeter.py`](../../scripts/warehouse_perimeter.py) records zero head-on
+meetings in every such run, and throughput identical at every passing cost. Data:
+[`data/2026-12-17-warehouse-perimeter.json`](data/2026-12-17-warehouse-perimeter.json).
+Picks per 1000 steps, 64 robots, head-on passing cost 30 (bins in brackets):
+
+| layout | two-way | cross-aisle loop | perimeter loop |
+|---|---|---|---|
+| comb 1×1 | 103 (988) | 636 (988) | 637 (988) |
+| comb 1×2 | 104 (1142) | 390 (1142) | **558** (1178) |
+| comb 1×3 | 89 (1253) | 180 (1253) | **458** (1254) |
+| comb 1×4 | 84 (1330) | 101 (1330) | **338** (1292) |
+| comb 1×4, long bays | 55 (1180) | 102 (1180) | **431** (1142) |
+
+- **The two-way ends were the whole problem.** The 1×1 comb has bars at both edges, so its old
+  loop had no two-way ends and nothing changes. On the deeper combs the perimeter gains 1.4× to
+  3.3×.
+- **Bins barely move.** The new top row replaces the ragged aisle fragments that the bounded
+  floor already left along its top edge: +36 bins on the 1×2 comb, −38 on the 1×4.
+- **Lane depth is now a clean trade-off** for robots that cannot pass: 988 → 1178 → 1254 → 1292
+  bins against 637 → 558 → 458 → 338 picks. With bays, robots can again meet head-on between a
+  bar and its bay (up to about 200 meetings per run on the 1×4 comb), but the bays still add 28%
+  there.
+- **Two-way aisles still win when passing is cheap:** at cost 2 they pick 962 on the 1×2 comb
+  against 558 round the perimeter.
+
+So, for robots that cannot pass each other, run one loop round the whole floor and choose the lane
+depth from the demand. For robots that can, keep the aisles two-way.

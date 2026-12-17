@@ -20,6 +20,11 @@ robots ever meet head-on in an aisle; the cross aisles are one-way only strictly
 westbound row and the top eastbound row, and two-way from those rows outwards, which keeps every aisle unit reachable
 from every other.
 
+With ``perimeter`` (comb only) the loop runs round the whole floor: the top row becomes an
+eastbound aisle, the bottom bar runs west, the left cross aisle runs north and the right one south
+over their full height, and the bars between alternate. Every aisle unit is then one-way, so two
+robots can meet head-on only between a bar and a bay beside it.
+
 With ``bays`` = m (comb only), every m columns each aisle row gets a *passing bay*: ``bay_len``
 (default 3) storage units directly above the bar become aisle, a short second lane beside it. A
 robot can pass a busy one at any bar unit strictly inside the bay. Each costs one
@@ -109,7 +114,7 @@ class Floor:
         return out
 
 
-def _finish(name, nbrs, tile, aisle_tile, pos, ports, step=1.0, row=None, side=None, loop=False) -> Floor:
+def _finish(name, nbrs, tile, aisle_tile, pos, ports, step=1.0, row=None, side=None, loop="") -> Floor:
     """Make undominated storage tiles aisle, then join the aisle tiles into one component (whole
     tiles become bridges), both at tile level."""
     ntiles = max(tile) + 1
@@ -129,7 +134,11 @@ def _finish(name, nbrs, tile, aisle_tile, pos, ports, step=1.0, row=None, side=N
         head = np.zeros((n, 2))
         rd = np.array([row(u) if aisle[u] else 0 for u in range(n)])
         head[:, 0] = rd
-        if loop:
+        if loop == "perimeter":
+            for u in range(n):
+                if aisle[u] and side(u):
+                    head[u] = (0, 1) if side(u) == "L" else (0, -1)
+        elif loop:
             ends = np.array([any(side(v) for v in nbrs[u]) for u in range(n)])   # rows meeting a cross aisle
             top_east = pos[(rd > 0) & ends][:, 1].max()
             bottom_west = pos[(rd < 0) & ends][:, 1].min()
@@ -162,6 +171,8 @@ def square_floor(pattern: str, k: int, W: int = 40, H: int = 40, ports: int = 4,
         if x < cross or (sides == 2 and x >= W - cross):
             return ("cross", x, y)                                        # cross aisle units
         if pattern == "comb":
+            if oneway == "perimeter" and y == H - 1:
+                return ("ring", x)                                        # the top edge of the loop
             r = y % (2 * k + 1)
             if r == 1 and bay(x):
                 return ("bay", x, y)
@@ -177,18 +188,22 @@ def square_floor(pattern: str, k: int, W: int = 40, H: int = 40, ports: int = 4,
         first[t] = kk
     def aisle_tile(t):
         kk = first[t]
-        return kk[0] in ("cross", "bar", "bay") or (kk[0] == "h" and kk[3] == 0) or (kk[0] == "v" and kk[3] == 0)
+        return kk[0] in ("cross", "bar", "bay", "ring") or (kk[0] == "h" and kk[3] == 0) or (kk[0] == "v" and kk[3] == 0)
     idx = lambda x, y: y * W + x
     nbrs = [[idx(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
              if 0 <= x + dx < W and 0 <= y + dy < H] for y in range(H) for x in range(W)]
     pos = np.array([(x + 0.5, y + 0.5) for y in range(H) for x in range(W)])
     row = side = None
-    if oneway:                     # "rows" or "loop": comb bar rows alternate east and west
-        assert pattern == "comb" and sides == 2 and oneway in ("rows", "loop")
-        row = lambda u: (0 if first[tile[u]][0] not in ("bar", "bay") else 1 if (u // W) // (2 * k + 1) % 2 == 0 else -1)
+    if oneway:                     # comb bar rows alternate east and west (the bottom one west round a perimeter)
+        assert pattern == "comb" and sides == 2 and oneway in ("rows", "loop", "perimeter")
+        flip = -1 if oneway == "perimeter" else 1
+        def row(u):
+            kind = first[tile[u]][0]
+            return (1 if kind == "ring" else 0 if kind not in ("bar", "bay")
+                    else flip * (1 if (u // W) // (2 * k + 1) % 2 == 0 else -1))
         side = lambda u: "L" if u % W < cross else "R" if u % W >= W - cross else None
     return _finish(f"{pattern} 1×{k}", nbrs, tile, aisle_tile, pos, _port_units(idx, W, H, ports, sides),
-                   row=row, side=side, loop=oneway == "loop")
+                   row=row, side=side, loop=oneway if oneway in ("loop", "perimeter") else "")
 
 
 def hex_floor(W: int = 38, H: int = 43, ports: int = 4, sides: int = 1, cross: int = 1,
@@ -212,7 +227,7 @@ def hex_floor(W: int = 38, H: int = 43, ports: int = 4, sides: int = 1, cross: i
         row = lambda u: 0 if side(u) or (u // W) % 3 else (1 if (u // W) // 3 % 2 == 0 else -1)
         lr = lambda u: "L" if u % W < cross else "R" if u % W >= W - cross else None
     return _finish("hexagons", nbrs, tile, lambda u: side(u) or (u // W) % 3 == 0, pos,
-                   _port_units(idx, W, H, ports, sides), s, row, lr, oneway == "loop")
+                   _port_units(idx, W, H, ports, sides), s, row, lr, "loop" if oneway == "loop" else "")
 
 
 def _bfs(f: Floor, goal: int) -> np.ndarray:
