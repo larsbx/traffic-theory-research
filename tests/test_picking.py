@@ -409,3 +409,13 @@ def test_rack_levels_multiply_bins_and_climb_linearly_without_digging():
 
 def test_stack_slots_climb_depth_squared():
     assert all(c == d * d for _, _, d, c in STACKS[4].slots())
+
+
+def test_search_budget_is_inert_when_large_and_reports_search_size():
+    from warehouse.picking import simulate_reserved
+    f = hex_stack_grid(12, 10, stack=4, ports=4, lanes="open")
+    run = lambda **kw: simulate_reserved(f, 8, 400, 100, 10, 0, slotting="abc", lift=2, **kw)
+    stats = {}
+    free = run(stats=stats)
+    assert run(budget=stats["max_popped"])["throughput"] == free["throughput"]
+    assert run(budget=1)["throughput"] == 0                      # no trip can be booked in one pop

@@ -509,11 +509,13 @@ def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handli
 
 def simulate_reserved(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handling: int = 1,
                       seed: int = 0, record: int = 0, slotting: str = "random", abc=ABC,
-                      lift: float = 0) -> dict:
+                      lift: float = 0, budget: int | None = None, stats: dict | None = None) -> dict:
     """Robots under a reservation controller. Each robot, idle at a port, books a whole trip in a
     space-time table: earliest route to its bin (A* over cell and tick), the bin's cell for the dig,
     and a route back to the nearest reachable port, never using a cell-tick or a swap already
-    booked. A robot that cannot book now tries again next tick. Same returns as ``simulate``."""
+    booked. A robot that cannot book now tries again next tick; with ``budget``, a search that pops
+    more than ``budget`` states also gives up until next tick. ``stats``, if given, receives the most
+    states any successful search popped. Same returns as ``simulate``."""
     rng = np.random.default_rng(seed)
     draw = _tasks(f, handling, slotting, abc, lift, rng)
     maps: dict[int, np.ndarray] = {}
@@ -539,7 +541,11 @@ def simulate_reserved(f: Floor, robots: int, ticks: int = 3000, warmup: int = 50
             if (c, t, ph) in seen or t > limit:
                 continue
             seen.add((c, t, ph))
+            if budget is not None and len(seen) > budget:
+                return None
             if ph and c in ports and t > t0:
+                if stats is not None:
+                    stats["max_popped"] = max(stats.get("max_popped", 0), len(seen))
                 return _unroll(back, (c, t, ph), t0)
             nxt = []
             if not ph and c == goal and all(free(i, c, c, t + j) for j in range(1, dwell + 1)):
