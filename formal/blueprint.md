@@ -896,16 +896,16 @@ terms of the gap weights.
   finish 2·10⁴ big-number steps in ten minutes. The certificates therefore stay exact Python
   arithmetic (`scripts/thin_certificates.py`, `scripts/thin_exact.py`).
 - **The W×2 orientation.** Gap independence, the renewal identities and Theorem P are stated for
-  full north columns (the 2×W torus). B10.9 transfers them to W×2 without mirroring.
+  full north columns (the 2×W torus). B10.9 transfers them to W×2 exactly (`jamProb_two_transpose`).
 
 ---
 
 ## Next obligations (B10.9–B11)
 
-Recorded 17 December 2026. They are ordered by value for effort; the suggested order is B10.9,
-B11.1, B11.2, B10.6′, B11.3, then the rest.
+Recorded 17 December 2026. They are ordered by value for effort. B10.9 is done; the suggested order
+continues with B11.1, B11.2, B10.6′, B11.3, then the rest.
 
-### B10.9 · The W×2 orientation, by transfer (in progress)
+### B10.9 · The W×2 orientation, by transfer: completed
 
 **Claim.** For every `W ≥ 1`, `q` of the torus of width 2 and height `W` equals `q` of the 2×W
 torus: `jamProb (w := 2) (h := W) = jamProb (w := W) (h := 2)` at every `p`. At fixed car count
@@ -925,6 +925,19 @@ W×2, and no lemma needs mirroring.
   `P(EJ ∘ H_N) = P(EJ)`. This step fails from height 3: the north half-step is then rule 184,
   which is not injective.
 - **B10.9d · Corollaries.** Theorem P and Theorem A's bounds for W×2.
+
+**Lean.**
+- **Kernel (`BML/TransposeJam.lean`, every positive size):**
+  - `transpose_torusStep`, `jam_transpose_iff`: transposition, with `transposeConfig`.
+  - `north_checkpoint_iterate`: the north half-step conjugates the two round orders.
+  - `eventuallyJammed_iff_transpose`: `s` jams iff `H_N (transposeConfig s)` jams.
+  - `halfStep_north_two_involutive`: on two rows, `H_N` is an involution.
+- **Mathlib layer (`BMLProb/Transpose.lean`):**
+  - `prob_transpose`, `prob_northHalf`: both maps preserve the iid weight.
+  - `jamProb_two_transpose`: `q` of width 2 and height `W` equals `q` of 2×W.
+  - `thin_jamProb_tendsto_zero'`, `thin_decay'`: Theorem P and its rate on W×2.
+- **Test:** `tests/test_thin.py::test_transposed_tables_agree_iff_a_side_is_at_most_two` checks
+  the data claim.
 
 ### B10.6′ · Theorem M by one asymptotic inequality
 

@@ -7,3 +7,4 @@ import BMLProb.Renewal
 import BMLProb.ThinExact
 import BMLProb.TheoremP
 import BMLProb.GapRenewal
+import BMLProb.Transpose

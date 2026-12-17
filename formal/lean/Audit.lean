@@ -108,6 +108,8 @@ elab "audit_bml" : command => do
     ``BML.step_agreeAt, ``BML.iterate_isolate_agree, ``BML.eventuallyJammed_iff_cover,
     ``BML.eventuallyJammed_iff_of_simulation, ``BML.isolate_gap_iff_gapJams,
     ``BML.exists_gap, ``BML.eventuallyJammed_iff_gaps,
+    ``BML.transpose_torusStep, ``BML.jam_transpose_iff, ``BML.north_checkpoint_iterate,
+    ``BML.eventuallyJammed_iff_transpose, ``BML.halfStep_north_two_involutive,
     ``BML.two_row_gap_condition,
     ``BML.eventuallyJammed_gapCondition_of_few_east,
     ``BML.Gated.no_genuine_unjamming_of_check, ``BML.Gated.no_genuine_unjamming_small,

@@ -35,6 +35,9 @@ and products over ℚ. The kernel package does not depend on it.
 - `BMLProb/TheoremP.lean`: Theorem P (B10.7). `q_W(p) ≤ (p(2−p))^W + W·z^{−W}` for every `W` with an
   explicit rational `z > 1` (`thin_decay`), and `q_W(p) → 0` for every `p < 1`
   (`thin_jamProb_tendsto_zero`).
+- `BMLProb/Transpose.lean`: the W×2 orientation (B10.9). Transposition and, on two rows, the
+  north half-step preserve the iid weight. So `q` of width 2 and height `W` equals `q` of 2×W
+  (`jamProb_two_transpose`), and Theorem P holds on W×2 (`thin_jamProb_tendsto_zero'`).
 - `ProbAudit.lean`: checks that the listed theorems exist and use only `propext`,
   `Quot.sound` and `Classical.choice`.
 

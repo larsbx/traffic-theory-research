@@ -337,6 +337,12 @@ show that thin geometries remove the high-density jammed phase that [AHM] proves
     - Theorem A in full: L_W ≤ q ≤ U_W, with Γ_W in closed form as the renewal sum.
     - The renewal identity for P(plug ∧ jam), the reduction behind Theorem S (§4.1).
     - The sandwich of §4.1.
+    - The W×2 orientation exactly: q has the same value on the torus of width 2 and height W
+      as on 2×W, at every p and every car count. Transposition reverses the order of the
+      two phases, one north half-step conjugates the two orders, and on two rows that
+      half-step is a weight-preserving involution (`jamProb_two_transpose`). This fails from
+      height 3, where the half-step is rule 184 and not injective; the tables differ from
+      3×4 on.
     - Theorem P (§5), with the cruder explicit rate q_W(p) ≤ (p(2−p))^W + W z^{−W},
       z = (1 + aε)/(1 + aε(1−a)), ε = p(1−p).
 - **What is not kernel-checked.**

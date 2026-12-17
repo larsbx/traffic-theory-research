@@ -937,7 +937,8 @@ fraction is *not* monotone in general: exactly, b₇ < b₆ on 2×11, 2×12 and 
 increasing (exact certificate). This settles nothing asymptotically.
 
 **Theorem M (thin-torus non-monotonicity).** For every W ≥ 24, q(p) is *not* monotone on the
-2×W and W×2 tori. The argument has two parts:
+2×W and W×2 tori. The two orientations have the same q at every density, kernel-checked
+(`jamProb_two_transpose`). The argument has two parts:
 - **Structure.** A jam with fewer than W long-axis cars needs a plug, a short line of two short-axis cars.
   Plugs never form or dissolve. Every lone short-axis car must be caught by a queue, so each gap
   between plugs needs at least as many long-axis cars as its farthest lone car's distance.
