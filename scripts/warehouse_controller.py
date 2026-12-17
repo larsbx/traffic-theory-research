@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Lift time and a reservation controller, simulated (not proved). The hexagonal stack grid with
-stacks of 1 to 16 bins and lift λ = 0, 1, 2 steps per bin height, under local rules (detours and the
+stacks of 1, 4 and 16 bins and lift λ = 0 or 2 steps per bin height, under local rules (detours and the
 15-tick escape) or the reservation controller; and the aisle floors (no lift: bins at floor level)
 under the same controller. ABC slotting, 10 steps per bin moved, 8 ports.
 Writes docs/research/data/2026-12-17-warehouse-controller.json."""
@@ -17,8 +17,8 @@ sys.path.insert(0, str(ROOT))
 from warehouse.picking import hex_floor, hex_stack_grid, simulate, simulate_reserved, square_floor  # noqa: E402
 
 OUT = ROOT / "docs/research/data/2026-12-17-warehouse-controller.json"
-STACKS, LIFTS, FLEETS, TICKS, SEEDS = (1, 2, 4, 8, 16), (0, 1, 2), (32, 64), 8000, (0, 1)
-AISLES = [("comb", k, mode) for k in (1, 2, 3, 4) for mode in ("", "perimeter")] + [("hex", 0, ""), ("hex", 0, "perimeter")]
+STACKS, LIFTS, FLEETS, TICKS, SEEDS = (1, 4, 16), (0, 2), (32, 64), 3000, (0,)
+AISLES = [("comb", k, mode) for k in (1, 2, 4) for mode in ("", "perimeter")] + [("hex", 0, ""), ("hex", 0, "perimeter")]
 
 
 def floor(job):
@@ -45,10 +45,12 @@ def run(job):
 def main():
     jobs = [(("stack", h, ""), lam, c, n) for h in STACKS for lam in LIFTS for c in ("local", "reserved") for n in FLEETS]
     jobs += [(a, 0, "reserved", n) for a in AISLES for n in FLEETS]
-    with Pool(4) as pool:
-        rows = pool.map(run, sorted(jobs, key=lambda j: -j[3]), chunksize=1)
-    OUT.write_text(json.dumps(rows, indent=1) + "\n")
-    print(len(rows), "rows")
+    rows = []
+    with Pool(4) as pool:  # written after every job, so a stopped sweep keeps what it finished
+        for row in pool.imap_unordered(run, sorted(jobs, key=lambda j: -j[3]), chunksize=1):
+            rows.append(row)
+            OUT.write_text(json.dumps(sorted(rows, key=lambda r: (r["kind"], r["depth"], r["traffic"], r["lift"], r["control"], r["robots"])), indent=1) + "\n")
+            print(len(rows), row["floor"], row["lift"], row["control"], row["robots"], row["throughput"], flush=True)
 
 
 if __name__ == "__main__":

@@ -24,6 +24,8 @@ Status:
   - the two constants.
 - **Computed:** the exact basketweave values for k ≥ 5 come from the W6 linear program solved in
   floating point. They are not certified.
+- **Simulated:** every pick rate in §6–§8, on one 40 × 40 footprint. These are measurements of
+  one robot model, not theorems.
 - **Not done:** nothing here is in Lean. Neither constant is claimed to be sharp. No novelty is
   claimed.
 
@@ -413,3 +415,62 @@ bin up the stack takes time that grows with H, and the bins dug out have to be p
 not consider. The earlier note found that the smallest gridlock on these lanes is a loop of 3
 robots, so a real system needs a reservation controller; here a robot blocked for 15 steps simply
 takes any free legal move, which was enough to avoid gridlock in every run.
+
+## 8. Lift time and a reservation controller
+
+Section 7 left out two things that favour the stack grid: lift time and a controller that rules out
+gridlock. [`scripts/warehouse_controller.py`](../../scripts/warehouse_controller.py) adds both.
+Data: [`data/2026-12-17-warehouse-controller.json`](data/2026-12-17-warehouse-controller.json),
+3000 ticks, one seed. These are simulations, not proofs.
+
+- **Lift.** A bin at depth d in a stack costs dig_time(d) = 2h(d − 1) + 2λd² ticks: moving the d − 1
+  bins above it out and back, plus lifting it and lowering it again at λ ticks per unit of height
+  squared. λ = 0 is the model of §7.
+- **Reservation controller** (`simulate_reserved`). An idle robot at a port books its whole trip
+  before it starts: the earliest route to its bin by A* over (cell, tick), the dig at the bin, and
+  a route back to the nearest port. A booked cell-tick, or a swap with a booked move, is never
+  used. A robot that cannot book waits a tick and tries again. Ports are not booked.
+  Reservations make head-on meetings impossible, so the passing cost no longer matters. Tests
+  check that no two robots share a cell at a tick, that every move is a legal step, and that no
+  swaps happen.
+
+Picks per 1000 ticks, 64 robots (32 robots in brackets), h = 10, ABC slotting, 8 ports:
+
+| floor | bins | local rules, λ = 0 | reserved, λ = 0 | local, λ = 2 | reserved, λ = 2 |
+|---|---|---|---|---|---|
+| stack grid, H = 1 | 1626 | 1507 (761) | 1636 (823) | 1325 (691) | 1450 (735) |
+| stack grid, H = 4 | 6504 | 1190 (619) | 1276 (647) | 1047 (540) | 1088 (561) |
+| stack grid, H = 16 | 26016 | 644 (337) | 659 (334) | 354 (179) | not yet run |
+
+Aisle floors under the reservation controller (no lift: bins sit at floor level):
+
+| floor | two-way: bins, picks | perimeter loop: bins, picks |
+|---|---|---|
+| comb 1×1 | 988, 990 (654) | 988, 647 (326) |
+| comb 1×2 | 1142, 810 (573) | 1178, 550 (289) |
+| comb 1×4 | 1330, 486 (401) | 1292, 317 (233) |
+| hexagon aisle rows | 1008, 1058 (665) | 1008, 627 (320) |
+
+- **Two-way aisles win under reservations, on every floor.** With head-on meetings planned away,
+  two-way aisles keep their shorter routes: 990 against 647 on single-depth rows, 1058 against 627
+  on hexagon aisle rows. So the one-way rule of §6 is a remedy for robots that decide locally and
+  pay heavily to pass, not a property of the floor. Under local rules with passing cost 30, the
+  same two-way floor picks 103.
+- **The controller adds 3–9% on the stack grid** over local rules with detours, except at H = 16
+  without lift, where both pick about 650. Local rules never gridlocked in these runs either (the
+  last quarter of each run holds a quarter of its picks), so the controller's value here is a
+  guarantee, not throughput.
+- **Lift moves the comparison.** With λ = 2:
+  - 1-bin stacks still pick 1.4 times as fast as the best aisle floor under the same controller
+    (1450 against 1058), with 1.6 times the bins;
+  - 4-bin stacks match it (1088 against 1058) with 6.5 times the bins;
+  - 16-bin stacks under local rules fall to 354, a third of it, with 26 times the bins (the
+    reserved run is still pending).
+
+  So stack height is a storage–throughput dial, like lane depth, and lift time sets its slope.
+
+**What the comparison still leaves out.** The aisle floors are one level high; racked several
+levels, they would need the same lift term and store more. Dug-out bins are returned to their
+stack rather than put away elsewhere. One seed per point. The controller books trips one robot
+at a time in order of readiness; it is not claimed optimal, and that it never stalls is observed,
+not proved.
