@@ -17,9 +17,9 @@ from warehouse.picking import hex_floor, simulate, square_floor  # noqa: E402
 
 OUT = ROOT / "docs/research/data/2026-12-17-warehouse-ports.json"
 LAYOUTS = [("comb", k) for k in (1, 2, 3, 4)] + [("hex", 0)]
-CONFIGS = [  # (ports, sides, cross-aisle width, one-way rows)
-    (4, 1, 1, False), (8, 1, 1, False), (16, 1, 1, False), (4, 1, 2, False),
-    (4, 2, 1, False), (8, 2, 1, False), (4, 2, 1, True), (8, 2, 1, True)]
+CONFIGS = [  # (ports, sides, cross-aisle width, one-way mode: "", "rows" or "loop")
+    (4, 1, 1, ""), (8, 1, 1, ""), (16, 1, 1, ""), (4, 1, 2, ""),
+    (4, 2, 1, ""), (8, 2, 1, ""), (4, 2, 1, "rows"), (8, 2, 1, "rows")]
 FLEETS, SLOTTING, HANDLING, TICKS, SEEDS = (16, 32, 48, 64), ("abc", "balanced"), 10, 10000, (0, 1)
 
 

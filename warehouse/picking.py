@@ -14,12 +14,16 @@ rest to C. ``balanced`` does the same per port: each bin belongs to its nearest 
 ports are dealt bins in turn, so every port gets the same share of A items. A pick draws a class by its pick share, then a bin of that class uniformly.
 
 With ``oneway``, the aisle rows between two cross aisles alternate east and west (robots may
-not step along a row against its heading); the cross aisles stay two-way.
+not step along a row against its heading); the cross aisles stay two-way. With ``loop`` the cross
+aisles are one-way too, left northbound and right southbound, so traffic circulates and no two
+robots ever meet head-on in an aisle; the cross aisles are one-way only strictly between the bottom
+westbound row and the top eastbound row, and two-way from those rows outwards, which keeps every aisle unit reachable
+from every other.
 
 A robot: leaves a port, drives to the aisle unit at the face of the chosen bin, picks (1 tick
 plus digging), drives to the nearest port, drops (1 tick), repeats. Each tick a robot moves to a
 neighbouring unit one step closer to its goal if that unit is free; two robots facing each other
-swap at a cost of 2 ticks each (passing); a robot blocked for 15 ticks takes any free neighbour.
+swap at a cost of ``passing`` ticks each (default 2); a robot blocked for 15 ticks takes any free neighbour.
 Ports hold any number of robots. Time is in units of one square step; hexagon steps are longer
 (centre distance √(2/√3) ≈ 1.075 at area 1), which ``Floor.step`` scales.
 """
@@ -45,7 +49,7 @@ class Floor:
     pos: np.ndarray                        # unit centres, for drawing
     ports: tuple[int, ...]
     step: float = 1.0                      # length of one move
-    heading: np.ndarray | None = None      # per unit: +1 one-way east, −1 one-way west, 0 two-way
+    heading: np.ndarray | None = None      # per unit: allowed direction (n×2), zero for two-way
 
     @property
     def n(self) -> int:
@@ -56,10 +60,10 @@ class Floor:
         the heading of a one-way row it leaves along or enters along."""
         if not self.aisle[v]:
             return False
-        if self.heading is None or abs(self.pos[v][1] - self.pos[u][1]) > 1e-9:
+        if self.heading is None:
             return True
-        dx = self.pos[v][0] - self.pos[u][0]
-        return dx * self.heading[u] >= 0 and dx * self.heading[v] >= 0
+        d = self.pos[v] - self.pos[u]
+        return d @ self.heading[u] >= -1e-9 and d @ self.heading[v] >= -1e-9
 
     @cached_property
     def succ(self) -> tuple[tuple[int, ...], ...]:
@@ -98,7 +102,7 @@ class Floor:
         return out
 
 
-def _finish(name, nbrs, tile, aisle_tile, pos, ports, step=1.0, heading=None) -> Floor:
+def _finish(name, nbrs, tile, aisle_tile, pos, ports, step=1.0, row=None, side=None, loop=False) -> Floor:
     """Make undominated storage tiles aisle, then join the aisle tiles into one component (whole
     tiles become bridges), both at tile level."""
     ntiles = max(tile) + 1
@@ -112,7 +116,18 @@ def _finish(name, nbrs, tile, aisle_tile, pos, ports, step=1.0, heading=None) ->
     a |= np.array([not a[t] and not any(a[s] for s in tn[t]) for t in range(ntiles)])
     a = bridged(tf, a)
     aisle = a[list(tile)]
-    head = None if heading is None else np.array([heading(u) if aisle[u] else 0 for u in range(len(tile))])
+    head = None
+    if row is not None:            # one-way rows (row(u) = ±1), and with ``loop`` one-way cross aisles
+        n = len(tile)
+        head = np.zeros((n, 2))
+        rd = np.array([row(u) if aisle[u] else 0 for u in range(n)])
+        head[:, 0] = rd
+        if loop:
+            top_east = pos[rd > 0][:, 1].max()
+            bottom_west = pos[rd < 0][:, 1].min()
+            for u in range(n):
+                if aisle[u] and side(u) and bottom_west + 1e-9 < pos[u][1] < top_east - 1e-9:
+                    head[u] = (0, 1) if side(u) == "L" else (0, -1)
     return Floor(name, tuple(tuple(v) for v in nbrs), tuple(tile), aisle, pos, tuple(ports), step, head)
 
 
@@ -124,7 +139,7 @@ def _port_units(idx, W: int, H: int, ports: int, sides: int) -> list[int]:
 
 
 def square_floor(pattern: str, k: int, W: int = 40, H: int = 40, ports: int = 4, sides: int = 1,
-                 cross: int = 1, oneway: bool = False) -> Floor:
+                 cross: int = 1, oneway: str = "") -> Floor:
     """``comb`` (k = 1 is aisle rows with two storage rows on unit squares) or ``basketweave``, with a
     cross aisle ``cross`` units wide on the left (and on the right if ``sides`` = 2) holding the
     ports."""
@@ -150,16 +165,17 @@ def square_floor(pattern: str, k: int, W: int = 40, H: int = 40, ports: int = 4,
     nbrs = [[idx(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
              if 0 <= x + dx < W and 0 <= y + dy < H] for y in range(H) for x in range(W)]
     pos = np.array([(x + 0.5, y + 0.5) for y in range(H) for x in range(W)])
-    heading = None
-    if oneway:                     # comb bar rows alternate east and west; needs both cross aisles
-        assert pattern == "comb" and sides == 2
-        heading = lambda u: (0 if first[tile[u]][0] != "bar" else 1 if (u // W) // (2 * k + 1) % 2 == 0 else -1)
+    row = side = None
+    if oneway:                     # "rows" or "loop": comb bar rows alternate east and west
+        assert pattern == "comb" and sides == 2 and oneway in ("rows", "loop")
+        row = lambda u: (0 if first[tile[u]][0] != "bar" else 1 if (u // W) // (2 * k + 1) % 2 == 0 else -1)
+        side = lambda u: "L" if u % W < cross else "R" if u % W >= W - cross else None
     return _finish(f"{pattern} 1×{k}", nbrs, tile, aisle_tile, pos, _port_units(idx, W, H, ports, sides),
-                   heading=heading)
+                   row=row, side=side, loop=oneway == "loop")
 
 
 def hex_floor(W: int = 38, H: int = 43, ports: int = 4, sides: int = 1, cross: int = 1,
-              oneway: bool = False) -> Floor:
+              oneway: str = "") -> Floor:
     """Hexagons of area 1 in offset rows; every third row aisle, first column (and last, if
     ``sides`` = 2) a cross aisle."""
     s = sqrt(2 / sqrt(3))                                              # centre spacing at area 1
@@ -173,12 +189,13 @@ def hex_floor(W: int = 38, H: int = 43, ports: int = 4, sides: int = 1, cross: i
     tile = list(range(W * H))
     pos = np.array([((q + 0.5 * (r % 2) + 0.5) * s, (r * sqrt(3) / 2 + 0.5) * s) for r in range(H) for q in range(W)])
     side = lambda u: u % W < cross or (sides == 2 and u % W >= W - cross)
-    heading = None
-    if oneway:                     # aisle rows alternate east and west; needs both cross aisles
-        assert sides == 2
-        heading = lambda u: 0 if side(u) or (u // W) % 3 else (1 if (u // W) // 3 % 2 == 0 else -1)
+    row = lr = None
+    if oneway:                     # "rows" or "loop": aisle rows alternate east and west
+        assert sides == 2 and oneway in ("rows", "loop")
+        row = lambda u: 0 if side(u) or (u // W) % 3 else (1 if (u // W) // 3 % 2 == 0 else -1)
+        lr = lambda u: "L" if u % W < cross else "R" if u % W >= W - cross else None
     return _finish("hexagons", nbrs, tile, lambda u: side(u) or (u // W) % 3 == 0, pos,
-                   _port_units(idx, W, H, ports, sides), s, heading)
+                   _port_units(idx, W, H, ports, sides), s, row, lr, oneway == "loop")
 
 
 def _bfs(f: Floor, goal: int) -> np.ndarray:
@@ -217,7 +234,7 @@ def slot(f: Floor, bins: list[tuple[int, int, int]], policy: str, handling: int,
 
 
 def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handling: int = 1,
-             seed: int = 0, record: int = 0, slotting: str = "random", abc=ABC) -> dict:
+             seed: int = 0, record: int = 0, slotting: str = "random", abc=ABC, passing: int = 2) -> dict:
     """Returns picks per 1000 time units, mean cycle time, and (if ``record``) the first
     ``record`` ticks of robot positions."""
     rng = np.random.default_rng(seed)
@@ -272,7 +289,7 @@ def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handli
                     pos[i], pos[j] = b, a
                     if a not in port_set: occ[a] = j
                     if b not in port_set: occ[b] = i
-                    timer[i] = timer[j] = 2
+                    timer[i] = timer[j] = passing
                     moved |= {i, j}
                     continue
                 wait[i] += 1

@@ -1,5 +1,7 @@
 from collections import Counter
 
+import numpy as np
+
 import pytest
 
 from warehouse.picking import _bfs, hex_floor, simulate, square_floor
@@ -91,23 +93,43 @@ def test_cross_aisle_width():
     assert len(f.bins()) < len(square_floor("comb", 2, 20, 20).bins())
 
 
-@pytest.mark.parametrize("make", [lambda: square_floor("comb", 2, 20, 21, ports=4, sides=2, oneway=True),
-                                  lambda: hex_floor(16, 18, ports=4, sides=2, oneway=True)])
-def test_one_way_rows_alternate_and_every_aisle_unit_still_reaches_every_port(make):
-    f = make()
-    heads = {int(round(f.pos[u][1] * 100)): int(f.heading[u]) for u in range(f.n) if f.heading[u]}
-    assert sorted(set(heads.values())) == [-1, 1]
+ONE_WAY = {f"{kind} {mode}": make for mode in ("rows", "loop") for kind, make in (
+    ("comb", lambda m=mode: square_floor("comb", 2, 20, 21, ports=4, sides=2, oneway=m)),
+    ("hex", lambda m=mode: hex_floor(16, 18, ports=4, sides=2, oneway=m)))}
+
+
+def _reach_from(f, s):
+    seen, stack = {s}, [s]
+    while stack:
+        for v in f.succ[stack.pop()]:
+            if v not in seen:
+                seen.add(v)
+                stack.append(v)
+    return seen
+
+
+@pytest.mark.parametrize("name", ONE_WAY)
+def test_one_way_aisles_are_strongly_connected_and_rows_alternate(name):
+    f = ONE_WAY[name]()
+    assert {int(np.sign(h[0])) for h in f.heading if h[0]} == {-1, 1}
+    aisle = set(np.flatnonzero(f.aisle))
     for p in f.ports:
+        assert _reach_from(f, p) >= aisle                      # ports reach every aisle unit
         d = _bfs(f, p)
-        assert all(d[u] < 1 << 29 for u in range(f.n) if f.aisle[u])
-    for u in range(f.n):                         # no step along a row against its heading
+        assert all(d[u] < 1 << 29 for u in aisle)              # and every aisle unit reaches the ports
+    for u in aisle:                                            # no step against a heading
         for v in f.succ[u]:
-            if f.heading[u] and abs(f.pos[u][1] - f.pos[v][1]) < 1e-9:
-                assert (f.pos[v][0] - f.pos[u][0]) * f.heading[u] > 0
+            assert (f.pos[v] - f.pos[u]) @ f.heading[u] >= -1e-9
 
 
-def test_one_way_robots_respect_headings():
-    f = square_floor("comb", 2, 20, 21, ports=4, sides=2, oneway=True)
+def test_the_loop_makes_cross_aisles_one_way():
+    f = ONE_WAY["comb loop"]()
+    assert any(tuple(h) == (0, 1) for h in f.heading) and any(tuple(h) == (0, -1) for h in f.heading)
+
+
+@pytest.mark.parametrize("name", ONE_WAY)
+def test_one_way_robots_respect_headings(name):
+    f = ONE_WAY[name]()
     frames = simulate(f, 10, ticks=400, warmup=0, record=400)["frames"]
     for a, b in zip(frames, frames[1:]):
         for u, v in zip(a, b):
