@@ -13,6 +13,9 @@ trip from the nearest port plus digging) and gives the cheapest bins to class A,
 rest to C. ``balanced`` does the same per port: each bin belongs to its nearest port, and the
 ports are dealt bins in turn, so every port gets the same share of A items. A pick draws a class by its pick share, then a bin of that class uniformly.
 
+With ``oneway``, the aisle rows between two cross aisles alternate east and west (robots may
+not step along a row against its heading); the cross aisles stay two-way.
+
 A robot: leaves a port, drives to the aisle unit at the face of the chosen bin, picks (1 tick
 plus digging), drives to the nearest port, drops (1 tick), repeats. Each tick a robot moves to a
 neighbouring unit one step closer to its goal if that unit is free; two robots facing each other
@@ -24,6 +27,7 @@ from __future__ import annotations
 
 from collections import deque
 from dataclasses import dataclass
+from functools import cached_property
 from math import sqrt
 from types import SimpleNamespace
 
@@ -41,10 +45,34 @@ class Floor:
     pos: np.ndarray                        # unit centres, for drawing
     ports: tuple[int, ...]
     step: float = 1.0                      # length of one move
+    heading: np.ndarray | None = None      # per unit: +1 one-way east, −1 one-way west, 0 two-way
 
     @property
     def n(self) -> int:
         return len(self.nbrs)
+
+    def can(self, u: int, v: int) -> bool:
+        """A robot may step from aisle unit u to v: v is aisle, and the step does not run against
+        the heading of a one-way row it leaves along or enters along."""
+        if not self.aisle[v]:
+            return False
+        if self.heading is None or abs(self.pos[v][1] - self.pos[u][1]) > 1e-9:
+            return True
+        dx = self.pos[v][0] - self.pos[u][0]
+        return dx * self.heading[u] >= 0 and dx * self.heading[v] >= 0
+
+    @cached_property
+    def succ(self) -> tuple[tuple[int, ...], ...]:
+        return tuple(tuple(v for v in self.nbrs[u] if self.can(u, v)) for u in range(self.n))
+
+    @cached_property
+    def pred(self) -> tuple[tuple[int, ...], ...]:
+        out = [[] for _ in range(self.n)]
+        for u, vs in enumerate(self.succ):
+            if self.aisle[u]:
+                for v in vs:
+                    out[v].append(u)
+        return tuple(map(tuple, out))
 
     def bins(self) -> list[tuple[int, int, int]]:
         """(bin unit, access aisle unit, depth) for every storage unit."""
@@ -70,7 +98,7 @@ class Floor:
         return out
 
 
-def _finish(name, nbrs, tile, aisle_tile, pos, ports, step=1.0) -> Floor:
+def _finish(name, nbrs, tile, aisle_tile, pos, ports, step=1.0, heading=None) -> Floor:
     """Make undominated storage tiles aisle, then join the aisle tiles into one component (whole
     tiles become bridges), both at tile level."""
     ntiles = max(tile) + 1
@@ -83,8 +111,9 @@ def _finish(name, nbrs, tile, aisle_tile, pos, ports, step=1.0) -> Floor:
     a = np.array([aisle_tile(t) for t in range(ntiles)])
     a |= np.array([not a[t] and not any(a[s] for s in tn[t]) for t in range(ntiles)])
     a = bridged(tf, a)
-    return Floor(name, tuple(tuple(v) for v in nbrs), tuple(tile), a[list(tile)], pos,
-                 tuple(ports), step)
+    aisle = a[list(tile)]
+    head = None if heading is None else np.array([heading(u) if aisle[u] else 0 for u in range(len(tile))])
+    return Floor(name, tuple(tuple(v) for v in nbrs), tuple(tile), aisle, pos, tuple(ports), step, head)
 
 
 def _port_units(idx, W: int, H: int, ports: int, sides: int) -> list[int]:
@@ -95,7 +124,7 @@ def _port_units(idx, W: int, H: int, ports: int, sides: int) -> list[int]:
 
 
 def square_floor(pattern: str, k: int, W: int = 40, H: int = 40, ports: int = 4, sides: int = 1,
-                 cross: int = 1) -> Floor:
+                 cross: int = 1, oneway: bool = False) -> Floor:
     """``comb`` (k = 1 is aisle rows with two storage rows on unit squares) or ``basketweave``, with a
     cross aisle ``cross`` units wide on the left (and on the right if ``sides`` = 2) holding the
     ports."""
@@ -121,10 +150,16 @@ def square_floor(pattern: str, k: int, W: int = 40, H: int = 40, ports: int = 4,
     nbrs = [[idx(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
              if 0 <= x + dx < W and 0 <= y + dy < H] for y in range(H) for x in range(W)]
     pos = np.array([(x + 0.5, y + 0.5) for y in range(H) for x in range(W)])
-    return _finish(f"{pattern} 1×{k}", nbrs, tile, aisle_tile, pos, _port_units(idx, W, H, ports, sides))
+    heading = None
+    if oneway:                     # comb bar rows alternate east and west; needs both cross aisles
+        assert pattern == "comb" and sides == 2
+        heading = lambda u: (0 if first[tile[u]][0] != "bar" else 1 if (u // W) // (2 * k + 1) % 2 == 0 else -1)
+    return _finish(f"{pattern} 1×{k}", nbrs, tile, aisle_tile, pos, _port_units(idx, W, H, ports, sides),
+                   heading=heading)
 
 
-def hex_floor(W: int = 38, H: int = 43, ports: int = 4, sides: int = 1, cross: int = 1) -> Floor:
+def hex_floor(W: int = 38, H: int = 43, ports: int = 4, sides: int = 1, cross: int = 1,
+              oneway: bool = False) -> Floor:
     """Hexagons of area 1 in offset rows; every third row aisle, first column (and last, if
     ``sides`` = 2) a cross aisle."""
     s = sqrt(2 / sqrt(3))                                              # centre spacing at area 1
@@ -138,8 +173,12 @@ def hex_floor(W: int = 38, H: int = 43, ports: int = 4, sides: int = 1, cross: i
     tile = list(range(W * H))
     pos = np.array([((q + 0.5 * (r % 2) + 0.5) * s, (r * sqrt(3) / 2 + 0.5) * s) for r in range(H) for q in range(W)])
     side = lambda u: u % W < cross or (sides == 2 and u % W >= W - cross)
+    heading = None
+    if oneway:                     # aisle rows alternate east and west; needs both cross aisles
+        assert sides == 2
+        heading = lambda u: 0 if side(u) or (u // W) % 3 else (1 if (u // W) // 3 % 2 == 0 else -1)
     return _finish("hexagons", nbrs, tile, lambda u: side(u) or (u // W) % 3 == 0, pos,
-                   _port_units(idx, W, H, ports, sides), s)
+                   _port_units(idx, W, H, ports, sides), s, heading)
 
 
 def _bfs(f: Floor, goal: int) -> np.ndarray:
@@ -148,8 +187,8 @@ def _bfs(f: Floor, goal: int) -> np.ndarray:
     queue = deque([goal])
     while queue:
         u = queue.popleft()
-        for v in f.nbrs[u]:
-            if f.aisle[v] and dist[v] > dist[u] + 1:
+        for v in f.pred[u]:
+            if dist[v] > dist[u] + 1:
                 dist[v] = dist[u] + 1
                 queue.append(v)
     return dist
@@ -204,9 +243,10 @@ def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handli
 
     def preferred(i):
         dg = dist(goal[i])
-        return [v for v in f.nbrs[pos[i]] if f.aisle[v] and dg[v] == dg[pos[i]] - 1]
+        return [v for v in f.succ[pos[i]] if dg[v] == dg[pos[i]] - 1]
 
     for t in range(ticks):
+        moved = set()                                   # one move per robot per tick
         for i in rng.permutation(robots):
             if timer[i] > 0:
                 timer[i] -= 1
@@ -225,7 +265,7 @@ def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handli
             options = preferred(i)
             free = [v for v in options if v in port_set or v not in occ]
             if not free:
-                j = next((occ[v] for v in options if v in occ and timer[occ[v]] == 0
+                j = next((occ[v] for v in options if v in occ and timer[occ[v]] == 0 and occ[v] not in moved
                           and pos[i] in preferred(occ[v])), None)
                 if j is not None:                       # head-on: pass at a cost
                     a, b = pos[i], pos[j]
@@ -233,16 +273,18 @@ def simulate(f: Floor, robots: int, ticks: int = 3000, warmup: int = 500, handli
                     if a not in port_set: occ[a] = j
                     if b not in port_set: occ[b] = i
                     timer[i] = timer[j] = 2
+                    moved |= {i, j}
                     continue
                 wait[i] += 1
                 if wait[i] < 15:
                     continue
-                free = [v for v in f.nbrs[pos[i]] if f.aisle[v] and (v in port_set or v not in occ)]
+                free = [v for v in f.succ[pos[i]] if v in port_set or v not in occ]
                 if not free:
                     continue
             v = free[rng.integers(len(free))]
             occ.pop(pos[i], None)
             pos[i], wait[i] = v, 0
+            moved.add(i)
             if v not in port_set:
                 occ[v] = i
         if t < record:

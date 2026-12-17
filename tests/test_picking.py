@@ -89,3 +89,26 @@ def test_cross_aisle_width():
     f = square_floor("comb", 2, 20, 20, cross=2)
     assert all(f.aisle[y * 20 + x] for y in range(20) for x in (0, 1))
     assert len(f.bins()) < len(square_floor("comb", 2, 20, 20).bins())
+
+
+@pytest.mark.parametrize("make", [lambda: square_floor("comb", 2, 20, 21, ports=4, sides=2, oneway=True),
+                                  lambda: hex_floor(16, 18, ports=4, sides=2, oneway=True)])
+def test_one_way_rows_alternate_and_every_aisle_unit_still_reaches_every_port(make):
+    f = make()
+    heads = {int(round(f.pos[u][1] * 100)): int(f.heading[u]) for u in range(f.n) if f.heading[u]}
+    assert sorted(set(heads.values())) == [-1, 1]
+    for p in f.ports:
+        d = _bfs(f, p)
+        assert all(d[u] < 1 << 29 for u in range(f.n) if f.aisle[u])
+    for u in range(f.n):                         # no step along a row against its heading
+        for v in f.succ[u]:
+            if f.heading[u] and abs(f.pos[u][1] - f.pos[v][1]) < 1e-9:
+                assert (f.pos[v][0] - f.pos[u][0]) * f.heading[u] > 0
+
+
+def test_one_way_robots_respect_headings():
+    f = square_floor("comb", 2, 20, 21, ports=4, sides=2, oneway=True)
+    frames = simulate(f, 10, ticks=400, warmup=0, record=400)["frames"]
+    for a, b in zip(frames, frames[1:]):
+        for u, v in zip(a, b):
+            assert u == v or v in f.succ[u]               # stay, or one legal step
