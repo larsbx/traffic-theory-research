@@ -394,9 +394,98 @@ def slot(f: Floor, bins: list[tuple[int, ...]], policy: str, handling: int, rng,
     return out
 
 
+SPARE = 0.05   # share of slots left empty under dynamic slotting
+
+
+class IndexedStore:
+    """Dynamic slotting: the index knows where every bin is, and bins move.
+
+    Bins start where ABC slotting puts them, then ``SPARE`` of the slots are emptied, spread evenly
+    over the floor (on a stack grid, by taking top bins). On each pick:
+
+    - stack grid: the bins above the target are set once onto neighbouring stacks with room, h
+      ticks each (2h if no neighbour has room, as when they are put back); the climb is λd², half
+      the static 2λd², since nothing is restored;
+    - racks: the bin's slot costs what it does under static slotting;
+    - the picked bin then goes back to the top of the stack with room nearest a port (racks: the
+      cheapest free slot). The return trip is not simulated, as under static slotting, where the
+      bin returns to its own slot unseen.
+    """
+
+    def __init__(self, f: Floor, handling: int, abc, lift: float, rng):
+        self.f, self.h, self.lift, self.rng = f, handling, lift, rng
+        slots = f.slots()
+        cls = slot(f, slots, "abc", handling, rng, abc, lift)
+        self.home = np.min([_bfs(f, p) for p in f.ports], axis=0)
+        spare = round(SPARE * len(slots))
+        if f.stack:
+            self.stacks = {c: [] for c in range(f.n) if c not in f.ports}
+            for b in sorted(range(len(slots)), key=lambda b: -slots[b][2]):      # bottom first
+                self.stacks[slots[b][1]].append(b)
+            cells = sorted(self.stacks)
+            gone, i = set(), 0
+            while len(gone) < spare:                                             # even stride
+                c = cells[(i * 7919) % len(cells)]
+                if self.stacks[c]:
+                    gone.add(self.stacks[c].pop())
+                i += 1
+            self.where = {b: c for c, st in self.stacks.items() for b in st}
+        else:
+            self.cost = np.array([2 * self.home[a] * f.step + dig_time(d, handling, lift, c) for _, a, d, c in slots])
+            stride = np.arange(spare) * len(slots) // max(spare, 1)
+            gone = set(stride.tolist()) if spare else set()
+            self.where = {b: b for b in range(len(slots)) if b not in gone}      # bin -> slot
+            self.free = [(self.cost[s], s) for s in gone]
+            heapq.heapify(self.free)
+            self.slots = slots
+        self.members = [[b for b in np.flatnonzero(cls == k) if b not in gone] for k in range(len(abc))]
+        self.share = np.array([p for _, p in abc])
+
+    @property
+    def bins(self) -> int:
+        return len(self.where)
+
+    def draw(self):
+        m = self.members[self.rng.choice(len(self.share), p=self.share)]
+        b = m[self.rng.integers(len(m))]
+        return self._stack_pick(b) if self.f.stack else self._rack_pick(b)
+
+    def _rack_pick(self, b):
+        s = self.where[b]
+        _, acc, d, c = self.slots[s]
+        t = heapq.heapreplace(self.free, (self.cost[s], s))[1]                  # cheapest free slot
+        self.where[b] = t
+        return acc, 1 + round(dig_time(d, self.h, self.lift, c))
+
+    def _stack_pick(self, b):
+        f, H = self.f, self.f.stack
+        c = self.where[b]
+        st = self.stacks[c]
+        i = st.index(b)
+        d = len(st) - i                                                          # 1 = top
+        cost, kept = self.lift * d * d, []
+        for x in reversed(st[i + 1:]):                                           # top first
+            room = [v for v in f.nbrs[c] if v in self.stacks and len(self.stacks[v]) < H]
+            if room:
+                v = min(room)
+                self.stacks[v].append(x)
+                self.where[x] = v
+                cost += self.h
+            else:
+                kept.append(x)
+                cost += 2 * self.h
+        self.stacks[c] = st[:i] + kept[::-1]
+        r = min((v for v, w in self.stacks.items() if len(w) < H), key=lambda v: (self.home[v], v))
+        self.stacks[r].append(b)
+        self.where[b] = r
+        return c, 1 + round(cost)
+
+
 def _tasks(f: Floor, handling: int, slotting: str, abc, lift: float, rng):
     """A draw() of the next pick, (access unit, ticks spent there), by class share, then uniformly in
-    the class."""
+    the class. ``slotting="dynamic"`` uses an ``IndexedStore``."""
+    if slotting == "dynamic":
+        return IndexedStore(f, handling, abc, lift, rng).draw
     bins = f.slots()
     cls = slot(f, bins, slotting, handling, rng, abc, lift)
     members = [np.flatnonzero(cls == c) for c in range(len(abc))]

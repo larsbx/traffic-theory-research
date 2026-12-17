@@ -419,3 +419,48 @@ def test_search_budget_is_inert_when_large_and_reports_search_size():
     free = run(stats=stats)
     assert run(budget=stats["max_popped"])["throughput"] == free["throughput"]
     assert run(budget=1)["throughput"] == 0                      # no trip can be booked in one pop
+
+
+def _store(f, lift=2):
+    from warehouse.picking import IndexedStore, ABC
+    return IndexedStore(f, 10, ABC, lift, np.random.default_rng(0))
+
+
+def test_indexed_store_keeps_every_bin_and_stack_heights():
+    from warehouse.picking import SPARE
+    f = hex_stack_grid(12, 10, stack=4, ports=4, lanes="open")
+    st = _store(f)
+    n = st.bins
+    assert n == len(f.slots()) - round(SPARE * len(f.slots()))
+    for _ in range(300):
+        st.draw()
+        assert sorted(b for w in st.stacks.values() for b in w) == sorted(st.where)
+        assert all(len(w) <= 4 for w in st.stacks.values()) and st.bins == n
+        assert all(b in st.stacks[c] for b, c in st.where.items())
+
+
+def test_indexed_store_returns_the_picked_bin_on_top_near_a_port_and_digs_once():
+    from warehouse.picking import dig_time
+    f = hex_stack_grid(12, 10, stack=4, ports=4, lanes="open")
+    st = _store(f)
+    rng = np.random.default_rng(1)
+    for _ in range(50):
+        b = int(rng.choice(sorted(st.where)))
+        c = st.where[b]
+        d = len(st.stacks[c]) - st.stacks[c].index(b)
+        st.members = [[b]] + [[b]] * 2                       # force this bin
+        acc, ticks = st.draw()
+        r = st.where[b]
+        assert acc == c and st.stacks[r][-1] == b
+        assert st.home[r] == min(st.home[v] for v, w in st.stacks.items() if len(w) < 4 or v == r)
+        assert ticks <= 1 + dig_time(d, 10, 2)                 # never dearer than static
+
+
+def test_indexed_racks_move_picked_bins_to_the_cheapest_free_slot():
+    from dataclasses import replace
+    st = _store(replace(square_floor("comb", 1, ports=4), levels=3))
+    n, spare = st.bins, len(st.free)
+    for _ in range(300):
+        st.draw()
+        used = set(st.where.values())
+        assert len(used) == n and not used & {s for _, s in st.free} and len(st.free) == spare
