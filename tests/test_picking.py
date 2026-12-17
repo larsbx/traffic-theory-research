@@ -64,3 +64,28 @@ def test_abc_slotting_beats_random_slotting():
     f = square_floor("comb", 3, 30, 30)
     kw = dict(robots=4, ticks=6000, warmup=500, handling=10, seed=1)
     assert simulate(f, slotting="abc", **kw)["throughput"] > 1.2 * simulate(f, slotting="random", **kw)["throughput"]
+
+
+def test_two_sided_floors_put_ports_on_both_cross_aisles():
+    f = square_floor("comb", 2, 20, 20, ports=8, sides=2)
+    xs = sorted({int(f.pos[p][0]) for p in f.ports})
+    assert len(f.ports) == 8 and xs == [0, 19] and all(f.aisle[p] for p in f.ports)
+    h = hex_floor(16, 18, ports=6, sides=2)
+    assert len(h.ports) == 6 and all(h.aisle[p] for p in h.ports)
+
+
+def test_balanced_slotting_gives_every_port_the_same_number_of_a_items():
+    import numpy as np
+    from warehouse.picking import slot
+    f = square_floor("comb", 2, 30, 30, ports=6, sides=2)
+    bins = f.bins()
+    each = np.array([_bfs(f, p) for p in f.ports])
+    home = np.array([each[:, a].argmin() for _, a, _ in bins])
+    a = np.bincount(home[slot(f, bins, "balanced", 10, np.random.default_rng(0)) == 0], minlength=6)
+    assert a.max() - a.min() <= 1
+
+
+def test_cross_aisle_width():
+    f = square_floor("comb", 2, 20, 20, cross=2)
+    assert all(f.aisle[y * 20 + x] for y in range(20) for x in (0, 1))
+    assert len(f.bins()) < len(square_floor("comb", 2, 20, 20).bins())

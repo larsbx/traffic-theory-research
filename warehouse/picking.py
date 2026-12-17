@@ -4,13 +4,14 @@ A floor is a set of *units* of area 1 (unit squares, or hexagons of area 1) grou
 Aisle tiles carry robots, one robot per unit; storage tiles hold one bin per unit. A bin in a storage
 tile is reached through a *face* unit of its tile (a unit touching an aisle unit); a bin at depth d
 (1 + distance inside the tile to the nearest face) costs 2·handling·(d − 1) extra ticks, for moving
-the bins in front of it out and back. The first column is a cross aisle holding the ports.
+the bins in front of it out and back. The first column (and, on two-sided floors, the last) is a cross aisle holding the ports.
 
 Demand follows an ABC curve: each bin holds one SKU, and ``ABC`` gives each class its share of
 the SKUs and of the picks (by default 20% of SKUs draw 80% of picks, 30% draw 15%, 50% draw 5%).
 *Slotting* assigns SKUs to bins. ``random`` shuffles them; ``abc`` ranks bins by access cost (round
 trip from the nearest port plus digging) and gives the cheapest bins to class A, the next to B, the
-rest to C. A pick draws a class by its pick share, then a bin of that class uniformly.
+rest to C. ``balanced`` does the same per port: each bin belongs to its nearest port, and the
+ports are dealt bins in turn, so every port gets the same share of A items. A pick draws a class by its pick share, then a bin of that class uniformly.
 
 A robot: leaves a port, drives to the aisle unit at the face of the chosen bin, picks (1 tick
 plus digging), drives to the nearest port, drops (1 tick), repeats. Each tick a robot moves to a
@@ -86,11 +87,21 @@ def _finish(name, nbrs, tile, aisle_tile, pos, ports, step=1.0) -> Floor:
                  tuple(ports), step)
 
 
-def square_floor(pattern: str, k: int, W: int = 40, H: int = 40, ports: int = 4) -> Floor:
-    """``comb`` (k = 1 is aisle rows with two storage rows on unit squares) or ``basketweave``."""
+def _port_units(idx, W: int, H: int, ports: int, sides: int) -> list[int]:
+    """``ports`` units spread evenly down the cross aisle(s): column 0, and column W − 1 if two sides."""
+    cols = (0, W - 1)[:sides]
+    per = [ports // sides + (i < ports % sides) for i in range(sides)]
+    return [idx(c, round((i + 0.5) * H / n)) for c, n in zip(cols, per) for i in range(n)]
+
+
+def square_floor(pattern: str, k: int, W: int = 40, H: int = 40, ports: int = 4, sides: int = 1,
+                 cross: int = 1) -> Floor:
+    """``comb`` (k = 1 is aisle rows with two storage rows on unit squares) or ``basketweave``, with a
+    cross aisle ``cross`` units wide on the left (and on the right if ``sides`` = 2) holding the
+    ports."""
     def key(x, y):
-        if x == 0:
-            return ("cross", y)                                        # cross aisle units
+        if x < cross or (sides == 2 and x >= W - cross):
+            return ("cross", x, y)                                        # cross aisle units
         if pattern == "comb":
             r = y % (2 * k + 1)
             return ("bar", x // k, y // (2 * k + 1)) if r == 0 else ("brick", x, y // (2 * k + 1), (r - 1) // k)
@@ -110,12 +121,12 @@ def square_floor(pattern: str, k: int, W: int = 40, H: int = 40, ports: int = 4)
     nbrs = [[idx(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
              if 0 <= x + dx < W and 0 <= y + dy < H] for y in range(H) for x in range(W)]
     pos = np.array([(x + 0.5, y + 0.5) for y in range(H) for x in range(W)])
-    port_units = [idx(0, round((i + 0.5) * H / ports)) for i in range(ports)]
-    return _finish(f"{pattern} 1×{k}", nbrs, tile, aisle_tile, pos, port_units)
+    return _finish(f"{pattern} 1×{k}", nbrs, tile, aisle_tile, pos, _port_units(idx, W, H, ports, sides))
 
 
-def hex_floor(W: int = 38, H: int = 43, ports: int = 4) -> Floor:
-    """Hexagons of area 1 in offset rows; every third row aisle, first column a cross aisle."""
+def hex_floor(W: int = 38, H: int = 43, ports: int = 4, sides: int = 1, cross: int = 1) -> Floor:
+    """Hexagons of area 1 in offset rows; every third row aisle, first column (and last, if
+    ``sides`` = 2) a cross aisle."""
     s = sqrt(2 / sqrt(3))                                              # centre spacing at area 1
     idx = lambda q, r: r * W + q
     nbrs = []
@@ -126,8 +137,9 @@ def hex_floor(W: int = 38, H: int = 43, ports: int = 4) -> Floor:
             nbrs.append([idx(a, b) for a, b in cand if 0 <= a < W and 0 <= b < H])
     tile = list(range(W * H))
     pos = np.array([((q + 0.5 * (r % 2) + 0.5) * s, (r * sqrt(3) / 2 + 0.5) * s) for r in range(H) for q in range(W)])
-    port_units = [idx(0, round((i + 0.5) * H / ports)) for i in range(ports)]
-    return _finish("hexagons", nbrs, tile, lambda u: u % W == 0 or (u // W) % 3 == 0, pos, port_units, s)
+    side = lambda u: u % W < cross or (sides == 2 and u % W >= W - cross)
+    return _finish("hexagons", nbrs, tile, lambda u: side(u) or (u // W) % 3 == 0, pos,
+                   _port_units(idx, W, H, ports, sides), s)
 
 
 def _bfs(f: Floor, goal: int) -> np.ndarray:
@@ -153,10 +165,15 @@ def slot(f: Floor, bins: list[tuple[int, int, int]], policy: str, handling: int,
     labels = np.repeat(np.arange(len(abc)), counts)
     if policy == "random":
         return rng.permutation(labels)
-    port = np.min([_bfs(f, p) for p in f.ports], axis=0)
-    cost = np.array([2 * port[a] * f.step + 2 * handling * (d - 1) for _, a, d in bins])
+    each = np.array([_bfs(f, p) for p in f.ports])
+    cost = np.array([2 * each[:, a].min() * f.step + 2 * handling * (d - 1) for _, a, d in bins])
+    order = np.argsort(cost, kind="stable")
+    if policy == "balanced":       # equal shares of every class per port: deal each port's bins in turn
+        home = np.array([each[:, a].argmin() for _, a, _ in bins])
+        queues = [[b for b in order if home[b] == q] for q in range(len(f.ports))]
+        order = [q[i] for i in range(max(map(len, queues))) for q in queues if i < len(q)]
     out = np.empty(len(bins), int)
-    out[np.argsort(cost, kind="stable")] = labels
+    out[np.asarray(order)] = labels
     return out
 
 
