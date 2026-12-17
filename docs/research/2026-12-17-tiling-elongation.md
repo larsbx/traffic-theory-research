@@ -212,3 +212,26 @@ plus digging. That also puts fast movers at the front of deep lanes.
 
 The comb is no longer only the extremal tiling of Theorem E: it is the family to choose from, and
 its depth k is set by the digging cost and the fleet.
+
+**Ports and cross aisles.** Under ABC slotting the fleet stopped scaling, so
+[`scripts/warehouse_ports.py`](../../scripts/warehouse_ports.py) tests where the limit sits. It
+varies the port count (4, 8 or 16), the cross-aisle width, and a second cross aisle on the far
+side, on five layouts with 16 to 64 robots. Data:
+[`data/2026-12-17-warehouse-ports.json`](data/2026-12-17-warehouse-ports.json).
+
+- **The limit was the dead-end rows.** Each aisle row is one unit wide and open at one end only,
+  so every robot enters and leaves through the same single lane. A second cross aisle makes the
+  rows through-aisles. At 64 robots:
+  - the 1×4 comb goes from 389 to 663 picks per 1000 steps (+70%);
+  - rows of squares go from 569 to 1048 (+84%, with 8 ports).
+
+  It costs about 2.5% of the bins.
+- **More ports on one side help less.** On rows of squares at 64 robots, 16 ports give +26%. On
+  the combs the gain is smaller and not monotone.
+- **Small fleets prefer more ports on one side.** At 16 robots, 16 ports on one side beat ports
+  split between two sides. The crossover lies between 16 and 32 robots.
+- **Balancing A items across ports does nothing.** It stays within about 5% of plain ABC, because
+  ranking bins by distance to the nearest port already spreads them.
+- **A wider single cross aisle helps hexagons but not squares.**
+- **Deep lanes become feasible.** With 64 robots and a demand of 600, no layout keeps up with 4
+  ports on one side. With 8 ports on two sides, the 1×4 comb does (663 picks, 1330 bins).

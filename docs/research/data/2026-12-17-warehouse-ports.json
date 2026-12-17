@@ -1,0 +1,2402 @@
+[
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1014,
+  "throughput": 395.9
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1014,
+  "throughput": 382.9
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1014,
+  "throughput": 562.8
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1014,
+  "throughput": 564.7
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1014,
+  "throughput": 570.8
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1014,
+  "throughput": 577.5
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1014,
+  "throughput": 569.3
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1014,
+  "throughput": 565.7
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1014,
+  "throughput": 407.6
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1014,
+  "throughput": 398.3
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1014,
+  "throughput": 615.4
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1014,
+  "throughput": 617.3
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1014,
+  "throughput": 661.8
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1014,
+  "throughput": 669.3
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1014,
+  "throughput": 665.6
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1014,
+  "throughput": 652.2
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1014,
+  "throughput": 432.8
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1014,
+  "throughput": 423.1
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1014,
+  "throughput": 681.2
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1014,
+  "throughput": 674.7
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1014,
+  "throughput": 721.1
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1014,
+  "throughput": 724.2
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1014,
+  "throughput": 717.1
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1014,
+  "throughput": 722.2
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 988,
+  "throughput": 387.5
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 988,
+  "throughput": 388.2
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 988,
+  "throughput": 635.3
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 988,
+  "throughput": 627.9
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 988,
+  "throughput": 716.7
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 988,
+  "throughput": 718.8
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 988,
+  "throughput": 689.3
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 988,
+  "throughput": 670.7
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 988,
+  "throughput": 342.9
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 988,
+  "throughput": 345.3
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 988,
+  "throughput": 620.2
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 988,
+  "throughput": 621.8
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 988,
+  "throughput": 820.1
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 988,
+  "throughput": 818.5
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 988,
+  "throughput": 920.0
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 988,
+  "throughput": 939.3
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 988,
+  "throughput": 354.6
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 988,
+  "throughput": 353.6
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 988,
+  "throughput": 652.4
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 988,
+  "throughput": 651.6
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 988,
+  "throughput": 884.1
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 988,
+  "throughput": 881.9
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 988,
+  "throughput": 1048.1
+ },
+ {
+  "floor": "comb 1\u00d71",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 988,
+  "throughput": 1038.6
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1170,
+  "throughput": 330.1
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1170,
+  "throughput": 323.8
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1170,
+  "throughput": 512.4
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1170,
+  "throughput": 505.7
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1170,
+  "throughput": 588.2
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1170,
+  "throughput": 589.5
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1170,
+  "throughput": 595.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1170,
+  "throughput": 600.8
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1170,
+  "throughput": 326.8
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1170,
+  "throughput": 329.8
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1170,
+  "throughput": 491.4
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1170,
+  "throughput": 485.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1170,
+  "throughput": 542.7
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1170,
+  "throughput": 525.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1170,
+  "throughput": 558.6
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1170,
+  "throughput": 536.1
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1170,
+  "throughput": 353.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1170,
+  "throughput": 341.6
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1170,
+  "throughput": 538.2
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1170,
+  "throughput": 541.6
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1170,
+  "throughput": 620.2
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1170,
+  "throughput": 626.5
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1170,
+  "throughput": 645.6
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1170,
+  "throughput": 651.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1140,
+  "throughput": 325.4
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1140,
+  "throughput": 317.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1140,
+  "throughput": 519.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1140,
+  "throughput": 505.0
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1140,
+  "throughput": 605.6
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1140,
+  "throughput": 601.7
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1140,
+  "throughput": 629.1
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1140,
+  "throughput": 615.8
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1142,
+  "throughput": 318.1
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1142,
+  "throughput": 318.4
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1142,
+  "throughput": 570.2
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1142,
+  "throughput": 571.4
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1142,
+  "throughput": 760.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1142,
+  "throughput": 753.7
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1142,
+  "throughput": 889.3
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1142,
+  "throughput": 879.3
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1142,
+  "throughput": 333.4
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1142,
+  "throughput": 329.8
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1142,
+  "throughput": 598.3
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1142,
+  "throughput": 590.6
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1142,
+  "throughput": 818.1
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1142,
+  "throughput": 808.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1142,
+  "throughput": 987.9
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1142,
+  "throughput": 970.9
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1287,
+  "throughput": 271.0
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1287,
+  "throughput": 272.7
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1287,
+  "throughput": 412.8
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1287,
+  "throughput": 403.2
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1287,
+  "throughput": 457.8
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1287,
+  "throughput": 442.4
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1287,
+  "throughput": 484.9
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1287,
+  "throughput": 471.4
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1287,
+  "throughput": 288.4
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1287,
+  "throughput": 279.9
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1287,
+  "throughput": 432.1
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1287,
+  "throughput": 443.1
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1287,
+  "throughput": 482.8
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1287,
+  "throughput": 508.4
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1287,
+  "throughput": 508.7
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1287,
+  "throughput": 535.8
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1287,
+  "throughput": 293.3
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1287,
+  "throughput": 288.8
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1287,
+  "throughput": 463.5
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1287,
+  "throughput": 470.2
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1287,
+  "throughput": 534.7
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1287,
+  "throughput": 549.2
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1287,
+  "throughput": 552.9
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1287,
+  "throughput": 591.9
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1252,
+  "throughput": 273.6
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1252,
+  "throughput": 270.9
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1252,
+  "throughput": 419.4
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1252,
+  "throughput": 414.4
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1252,
+  "throughput": 498.6
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1252,
+  "throughput": 462.2
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1252,
+  "throughput": 507.0
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1252,
+  "throughput": 472.9
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1253,
+  "throughput": 288.2
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1253,
+  "throughput": 284.8
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1253,
+  "throughput": 494.7
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1253,
+  "throughput": 497.2
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1253,
+  "throughput": 638.3
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1253,
+  "throughput": 628.9
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1253,
+  "throughput": 701.6
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1253,
+  "throughput": 724.9
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1253,
+  "throughput": 304.2
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1253,
+  "throughput": 298.0
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1253,
+  "throughput": 542.6
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1253,
+  "throughput": 521.3
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1253,
+  "throughput": 708.5
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1253,
+  "throughput": 674.7
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1253,
+  "throughput": 847.4
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1253,
+  "throughput": 796.3
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1365,
+  "throughput": 234.1
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1365,
+  "throughput": 229.4
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1365,
+  "throughput": 343.2
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1365,
+  "throughput": 334.1
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1365,
+  "throughput": 366.1
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1365,
+  "throughput": 370.7
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1365,
+  "throughput": 389.0
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1365,
+  "throughput": 378.7
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1365,
+  "throughput": 240.3
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1365,
+  "throughput": 236.8
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1365,
+  "throughput": 365.8
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1365,
+  "throughput": 359.7
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1365,
+  "throughput": 399.9
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1365,
+  "throughput": 409.6
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1365,
+  "throughput": 427.2
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1365,
+  "throughput": 458.3
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1365,
+  "throughput": 248.9
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1365,
+  "throughput": 246.3
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1365,
+  "throughput": 367.6
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1365,
+  "throughput": 371.4
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1365,
+  "throughput": 421.3
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1365,
+  "throughput": 417.9
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1365,
+  "throughput": 443.7
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1365,
+  "throughput": 456.9
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1330,
+  "throughput": 234.8
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1330,
+  "throughput": 227.4
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1330,
+  "throughput": 348.2
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1330,
+  "throughput": 339.1
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1330,
+  "throughput": 410.1
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1330,
+  "throughput": 377.6
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1330,
+  "throughput": 429.4
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1330,
+  "throughput": 387.7
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1330,
+  "throughput": 256.7
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1330,
+  "throughput": 257.9
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1330,
+  "throughput": 422.9
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1330,
+  "throughput": 424.0
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1330,
+  "throughput": 523.9
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1330,
+  "throughput": 525.9
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1330,
+  "throughput": 596.8
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1330,
+  "throughput": 592.8
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1330,
+  "throughput": 267.3
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1330,
+  "throughput": 268.1
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1330,
+  "throughput": 447.1
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1330,
+  "throughput": 446.7
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1330,
+  "throughput": 586.2
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1330,
+  "throughput": 570.8
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1330,
+  "throughput": 662.7
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1330,
+  "throughput": 650.4
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1036,
+  "throughput": 380.1
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1036,
+  "throughput": 376.6
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1036,
+  "throughput": 555.0
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1036,
+  "throughput": 559.4
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1036,
+  "throughput": 565.8
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1036,
+  "throughput": 578.1
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1036,
+  "throughput": 561.8
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1036,
+  "throughput": 575.0
+ },
+ {
+  "floor": "hexagons",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1036,
+  "throughput": 395.7
+ },
+ {
+  "floor": "hexagons",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1036,
+  "throughput": 396.4
+ },
+ {
+  "floor": "hexagons",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1036,
+  "throughput": 580.2
+ },
+ {
+  "floor": "hexagons",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1036,
+  "throughput": 581.8
+ },
+ {
+  "floor": "hexagons",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1036,
+  "throughput": 606.5
+ },
+ {
+  "floor": "hexagons",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1036,
+  "throughput": 616.4
+ },
+ {
+  "floor": "hexagons",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1036,
+  "throughput": 593.6
+ },
+ {
+  "floor": "hexagons",
+  "ports": 8,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1036,
+  "throughput": 611.0
+ },
+ {
+  "floor": "hexagons",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1036,
+  "throughput": 420.9
+ },
+ {
+  "floor": "hexagons",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1036,
+  "throughput": 416.1
+ },
+ {
+  "floor": "hexagons",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1036,
+  "throughput": 665.5
+ },
+ {
+  "floor": "hexagons",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1036,
+  "throughput": 657.9
+ },
+ {
+  "floor": "hexagons",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1036,
+  "throughput": 676.0
+ },
+ {
+  "floor": "hexagons",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1036,
+  "throughput": 677.1
+ },
+ {
+  "floor": "hexagons",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1036,
+  "throughput": 674.7
+ },
+ {
+  "floor": "hexagons",
+  "ports": 16,
+  "sides": 1,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1036,
+  "throughput": 671.9
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1008,
+  "throughput": 420.3
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1008,
+  "throughput": 420.1
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1008,
+  "throughput": 731.8
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1008,
+  "throughput": 742.4
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1008,
+  "throughput": 847.0
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1008,
+  "throughput": 871.1
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1008,
+  "throughput": 757.6
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 1,
+  "cross": 2,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1008,
+  "throughput": 835.3
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1008,
+  "throughput": 329.8
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1008,
+  "throughput": 331.5
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1008,
+  "throughput": 598.1
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1008,
+  "throughput": 599.8
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1008,
+  "throughput": 784.3
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1008,
+  "throughput": 795.0
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1008,
+  "throughput": 874.7
+ },
+ {
+  "floor": "hexagons",
+  "ports": 4,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1008,
+  "throughput": 893.0
+ },
+ {
+  "floor": "hexagons",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "abc",
+  "bins": 1008,
+  "throughput": 342.3
+ },
+ {
+  "floor": "hexagons",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 16,
+  "slotting": "balanced",
+  "bins": 1008,
+  "throughput": 337.2
+ },
+ {
+  "floor": "hexagons",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "abc",
+  "bins": 1008,
+  "throughput": 629.9
+ },
+ {
+  "floor": "hexagons",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 32,
+  "slotting": "balanced",
+  "bins": 1008,
+  "throughput": 623.5
+ },
+ {
+  "floor": "hexagons",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "abc",
+  "bins": 1008,
+  "throughput": 851.7
+ },
+ {
+  "floor": "hexagons",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 48,
+  "slotting": "balanced",
+  "bins": 1008,
+  "throughput": 851.7
+ },
+ {
+  "floor": "hexagons",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "abc",
+  "bins": 1008,
+  "throughput": 975.3
+ },
+ {
+  "floor": "hexagons",
+  "ports": 8,
+  "sides": 2,
+  "cross": 1,
+  "robots": 64,
+  "slotting": "balanced",
+  "bins": 1008,
+  "throughput": 1005.4
+ }
+]
