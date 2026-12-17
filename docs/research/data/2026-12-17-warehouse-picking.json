@@ -1,0 +1,802 @@
+[
+ {
+  "floor": "comb 1\u00d71",
+  "units": 1600,
+  "bins": 1014,
+  "mean_depth": 1.0,
+  "runs": [
+   {
+    "robots": 1,
+    "handling": 1,
+    "throughput": 16.23,
+    "cycle": 61.6
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "throughput": 16.23,
+    "cycle": 61.6
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "throughput": 34.55,
+    "cycle": 58.0
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "throughput": 34.55,
+    "cycle": 58.0
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "throughput": 67.09,
+    "cycle": 59.6
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "throughput": 67.09,
+    "cycle": 59.6
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "throughput": 131.0,
+    "cycle": 61.1
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "throughput": 131.0,
+    "cycle": 61.1
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "throughput": 247.86,
+    "cycle": 64.5
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "throughput": 247.86,
+    "cycle": 64.5
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "throughput": 446.55,
+    "cycle": 71.7
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "throughput": 446.55,
+    "cycle": 71.7
+   }
+  ]
+ },
+ {
+  "floor": "comb 1\u00d72",
+  "units": 1600,
+  "bins": 1170,
+  "mean_depth": 1.455,
+  "runs": [
+   {
+    "robots": 1,
+    "handling": 1,
+    "throughput": 16.59,
+    "cycle": 60.2
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "throughput": 14.68,
+    "cycle": 68.1
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "throughput": 33.23,
+    "cycle": 60.1
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "throughput": 29.55,
+    "cycle": 67.7
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "throughput": 64.82,
+    "cycle": 61.7
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "throughput": 57.09,
+    "cycle": 70.1
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "throughput": 127.05,
+    "cycle": 63.0
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "throughput": 111.68,
+    "cycle": 71.7
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "throughput": 244.27,
+    "cycle": 65.5
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "throughput": 207.91,
+    "cycle": 77.0
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "throughput": 429.05,
+    "cycle": 74.6
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "throughput": 366.45,
+    "cycle": 87.4
+   }
+  ]
+ },
+ {
+  "floor": "comb 1\u00d73",
+  "units": 1600,
+  "bins": 1287,
+  "mean_depth": 1.915,
+  "runs": [
+   {
+    "robots": 1,
+    "handling": 1,
+    "throughput": 16.27,
+    "cycle": 61.7
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "throughput": 12.77,
+    "cycle": 78.5
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "throughput": 32.55,
+    "cycle": 61.5
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "throughput": 25.5,
+    "cycle": 78.4
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "throughput": 64.64,
+    "cycle": 62.0
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "throughput": 49.23,
+    "cycle": 81.3
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "throughput": 124.55,
+    "cycle": 64.3
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "throughput": 93.14,
+    "cycle": 85.9
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "throughput": 233.95,
+    "cycle": 68.4
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "throughput": 170.41,
+    "cycle": 93.9
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "throughput": 407.0,
+    "cycle": 78.6
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "throughput": 278.82,
+    "cycle": 114.9
+   }
+  ]
+ },
+ {
+  "floor": "comb 1\u00d74",
+  "units": 1600,
+  "bins": 1365,
+  "mean_depth": 2.42,
+  "runs": [
+   {
+    "robots": 1,
+    "handling": 1,
+    "throughput": 16.0,
+    "cycle": 62.5
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "throughput": 11.45,
+    "cycle": 87.7
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "throughput": 32.45,
+    "cycle": 61.7
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "throughput": 22.27,
+    "cycle": 89.6
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "throughput": 62.45,
+    "cycle": 64.0
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "throughput": 42.77,
+    "cycle": 93.5
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "throughput": 118.45,
+    "cycle": 67.6
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "throughput": 76.55,
+    "cycle": 104.4
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "throughput": 221.77,
+    "cycle": 72.1
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "throughput": 134.55,
+    "cycle": 119.3
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "throughput": 378.14,
+    "cycle": 84.7
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "throughput": 208.36,
+    "cycle": 153.8
+   }
+  ]
+ },
+ {
+  "floor": "comb 1\u00d75",
+  "units": 1600,
+  "bins": 1361,
+  "mean_depth": 2.781,
+  "runs": [
+   {
+    "robots": 1,
+    "handling": 1,
+    "throughput": 15.41,
+    "cycle": 65.1
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "throughput": 10.0,
+    "cycle": 99.9
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "throughput": 30.64,
+    "cycle": 65.5
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "throughput": 20.32,
+    "cycle": 98.3
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "throughput": 60.55,
+    "cycle": 66.1
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "throughput": 38.91,
+    "cycle": 102.8
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "throughput": 116.64,
+    "cycle": 68.6
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "throughput": 67.23,
+    "cycle": 119.2
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "throughput": 211.0,
+    "cycle": 75.8
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "throughput": 113.41,
+    "cycle": 141.1
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "throughput": 354.36,
+    "cycle": 90.3
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "throughput": 167.59,
+    "cycle": 191.4
+   }
+  ]
+ },
+ {
+  "floor": "comb 1\u00d76",
+  "units": 1600,
+  "bins": 1404,
+  "mean_depth": 3.436,
+  "runs": [
+   {
+    "robots": 1,
+    "handling": 1,
+    "throughput": 15.59,
+    "cycle": 64.2
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "throughput": 9.32,
+    "cycle": 107.0
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "throughput": 30.27,
+    "cycle": 66.0
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "throughput": 18.41,
+    "cycle": 109.1
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "throughput": 60.32,
+    "cycle": 66.3
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "throughput": 32.32,
+    "cycle": 123.5
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "throughput": 114.32,
+    "cycle": 70.0
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "throughput": 58.41,
+    "cycle": 136.8
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "throughput": 209.82,
+    "cycle": 76.2
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "throughput": 90.5,
+    "cycle": 176.4
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "throughput": 347.86,
+    "cycle": 92.1
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "throughput": 133.73,
+    "cycle": 239.7
+   }
+  ]
+ },
+ {
+  "floor": "basketweave 1\u00d72",
+  "units": 1600,
+  "bins": 772,
+  "mean_depth": 1.0,
+  "runs": [
+   {
+    "robots": 1,
+    "handling": 1,
+    "throughput": 11.86,
+    "cycle": 83.8
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "throughput": 11.86,
+    "cycle": 83.8
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "throughput": 24.23,
+    "cycle": 82.3
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "throughput": 24.23,
+    "cycle": 82.3
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "throughput": 46.82,
+    "cycle": 85.2
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "throughput": 46.82,
+    "cycle": 85.2
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "throughput": 94.0,
+    "cycle": 85.1
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "throughput": 94.0,
+    "cycle": 85.1
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "throughput": 179.36,
+    "cycle": 89.2
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "throughput": 179.36,
+    "cycle": 89.2
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "throughput": 306.14,
+    "cycle": 104.6
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "throughput": 306.14,
+    "cycle": 104.6
+   }
+  ]
+ },
+ {
+  "floor": "basketweave 1\u00d73",
+  "units": 1600,
+  "bins": 1008,
+  "mean_depth": 1.155,
+  "runs": [
+   {
+    "robots": 1,
+    "handling": 1,
+    "throughput": 6.45,
+    "cycle": 154.1
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "throughput": 6.55,
+    "cycle": 155.0
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "throughput": 11.09,
+    "cycle": 180.2
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "throughput": 11.14,
+    "cycle": 178.3
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "throughput": 22.45,
+    "cycle": 178.8
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "throughput": 23.77,
+    "cycle": 169.4
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "throughput": 42.55,
+    "cycle": 188.5
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "throughput": 43.14,
+    "cycle": 184.9
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "throughput": 85.32,
+    "cycle": 187.3
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "throughput": 86.86,
+    "cycle": 184.1
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "throughput": 157.91,
+    "cycle": 202.9
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "throughput": 152.45,
+    "cycle": 209.9
+   }
+  ]
+ },
+ {
+  "floor": "basketweave 1\u00d74",
+  "units": 1600,
+  "bins": 1086,
+  "mean_depth": 1.564,
+  "runs": [
+   {
+    "robots": 1,
+    "handling": 1,
+    "throughput": 10.95,
+    "cycle": 91.2
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "throughput": 9.64,
+    "cycle": 104.6
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "throughput": 22.45,
+    "cycle": 89.0
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "throughput": 19.82,
+    "cycle": 100.9
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "throughput": 43.95,
+    "cycle": 91.2
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "throughput": 40.5,
+    "cycle": 98.8
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "throughput": 84.73,
+    "cycle": 94.3
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "throughput": 75.86,
+    "cycle": 105.5
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "throughput": 161.27,
+    "cycle": 99.3
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "throughput": 144.18,
+    "cycle": 110.7
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "throughput": 292.18,
+    "cycle": 109.6
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "throughput": 254.14,
+    "cycle": 125.9
+   }
+  ]
+ },
+ {
+  "floor": "hexagons",
+  "units": 1634,
+  "bins": 1036,
+  "mean_depth": 1.0,
+  "runs": [
+   {
+    "robots": 1,
+    "handling": 1,
+    "throughput": 16.75,
+    "cycle": 59.7
+   },
+   {
+    "robots": 1,
+    "handling": 10,
+    "throughput": 16.75,
+    "cycle": 59.7
+   },
+   {
+    "robots": 2,
+    "handling": 1,
+    "throughput": 32.78,
+    "cycle": 61.0
+   },
+   {
+    "robots": 2,
+    "handling": 10,
+    "throughput": 32.78,
+    "cycle": 61.0
+   },
+   {
+    "robots": 4,
+    "handling": 1,
+    "throughput": 65.73,
+    "cycle": 60.8
+   },
+   {
+    "robots": 4,
+    "handling": 10,
+    "throughput": 65.73,
+    "cycle": 60.8
+   },
+   {
+    "robots": 8,
+    "handling": 1,
+    "throughput": 126.1,
+    "cycle": 63.4
+   },
+   {
+    "robots": 8,
+    "handling": 10,
+    "throughput": 126.1,
+    "cycle": 63.4
+   },
+   {
+    "robots": 16,
+    "handling": 1,
+    "throughput": 244.33,
+    "cycle": 65.5
+   },
+   {
+    "robots": 16,
+    "handling": 10,
+    "throughput": 244.33,
+    "cycle": 65.5
+   },
+   {
+    "robots": 32,
+    "handling": 1,
+    "throughput": 436.62,
+    "cycle": 73.3
+   },
+   {
+    "robots": 32,
+    "handling": 10,
+    "throughput": 436.62,
+    "cycle": 73.3
+   }
+  ]
+ }
+]

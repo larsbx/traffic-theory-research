@@ -173,3 +173,26 @@ Closing the gap needs a global argument, or a tiling that packs end-fans with li
 - **The earlier tables still stand as computations.** "None of the 11 floors stores more than 2/3"
   remains true of those 11. The conjecture that 2/3 holds for every tiling by congruent cells
   is false.
+
+## 6. Simulation: what lane depth costs
+
+[`scripts/warehouse_picking.py`](../../scripts/warehouse_picking.py) runs robots picking random bins
+on ten layouts of one 40 × 40 floor ([`warehouse/picking.py`](../../warehouse/picking.py), data in
+[`data/2026-12-17-warehouse-picking.json`](data/2026-12-17-warehouse-picking.json)). These are
+simulations, not proofs. Robots occupy one aisle unit each and pass head-on at a cost. A bin at
+depth d costs 2h(d − 1) extra steps of digging, where h is the time to move one bin.
+
+- **The fleet, not congestion, sets throughput.** Picks grow nearly in proportion to robots up to
+  32 on every layout.
+- **Digging cost decides the depth.**
+  - At h = 1, the 1×6 comb stores 38% more than single-depth rows and loses 22% of throughput at
+    32 robots.
+  - At h = 10 it loses 70%.
+  - The densest layout that meets a given demand moves to shallower combs as h grows or the fleet
+    shrinks.
+- **Hexagons tie with squares in aisle rows.** They store 1036 bins against 1014 and pick within
+  4%.
+- **Every basketweave is dominated.** Its aisles are diagonal staircases joined through bridges.
+
+The comb is no longer only the extremal tiling of Theorem E: it is the family to choose from, and
+its depth k is set by the digging cost and the fleet.
