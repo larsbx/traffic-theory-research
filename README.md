@@ -153,8 +153,9 @@ connections to tiling and dynamical-systems theory.
   attain it), and hexagons travel shortest; with mixed cells 4.6.12 stores ≥ 0.696, detour 1.03.
 - [Elongation, not polygon shape, sets the aisle share](docs/research/2026-12-17-tiling-elongation.md)
   (2026-12-17): the 2/3 conjecture for congruent cells is false. Theorem E: with convex tiles of
-  area A and diameter ≤ D, every accessible layout has aisle share ≥ 1/(Δ − 1) > A/(2πD²), and
-  1×k bricks in a basketweave reach 1/k ≈ A/D². Prose proofs; constructions checked exactly.
+  area A and diameter ≤ D, c = (aisle share)·D²/A ≥ 4/(7π + 2) ≈ 0.171 (and ≥ 1/(2 + π) for thin
+  tiles), via W5, Steiner and per ≤ 2D + 4A/D; a comb of 1×4 bricks has c = 17/36, settled
+  exactly by W5. Prose proofs; constructions checked exactly.
 - [Traffic nets](docs/research/2026-11-24-traffic-nets.md) (2026-11-24): one executable Lean
   object, with routes, entry gates and a merge order, of which BML and the signal/roundabout
   grids are instances. Lean proves for every net that a state is stuck iff no tick of one gate

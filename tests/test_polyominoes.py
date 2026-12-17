@@ -1,5 +1,6 @@
 from math import pi, sqrt
 
+import numpy as np
 import pytest
 
 from warehouse.layout import charge_bound, is_accessible
@@ -55,3 +56,41 @@ def test_w6_settles_the_long_basketweaves_at_one_minus_one_over_k(k):
 def test_the_hexagon_constant():
     """Aisle share × D²/A: 1/3 · 4 / (3√3/2) for the regular hexagon of side 1."""
     assert (1 / 3) * 4 / (3 * sqrt(3) / 2) == pytest.approx(8 / (9 * sqrt(3)))
+
+
+@pytest.mark.parametrize("k", KS)
+@pytest.mark.parametrize("n", (4, 6))
+def test_the_comb_bars_are_an_accessible_layout_with_aisle_share_one_over_2k_plus_1(k, n):
+    from warehouse.polyominoes import comb_layout
+    f, aisle = comb_layout(k, n)
+    assert is_accessible(f, aisle) and f.winds(aisle, 0)
+    assert aisle.sum() == n * n + 2 * (n - 1)                  # one bar per period, 2-brick bridges
+
+
+@pytest.mark.parametrize("k", KS)
+def test_w5_settles_the_comb_exactly(k):
+    """κ = 2k + 1 (2k bricks and the far bar), so W5 gives 1 − 1/(2k + 1), which the layout
+    attains."""
+    from warehouse.polyominoes import comb
+    f = comb(k).torus(4)
+    assert charge_bound(f, f.area) == pytest.approx(1 - 1 / (2 * k + 1))
+
+
+def test_perimeter_lemma_per_le_2d_plus_4a_over_d():
+    """per ≤ 2D + 4A/D for convex sets: rectangles 1×k, the regular hexagon, the unit disk."""
+    shapes = [(2 * (k + 1), sqrt(k * k + 1), k) for k in range(1, 50)]
+    shapes += [(6.0, 2.0, 3 * sqrt(3) / 2), (pi, 1.0, pi / 4)]
+    assert all(per <= 2 * d + 4 * a / d + 1e-12 and per <= pi * d + 1e-12 for per, d, a in shapes)
+
+
+def test_lower_constant_is_4_over_7pi_plus_2_at_the_crossover():
+    """c ≥ 1/f(x), f(x) = min(π, 2 + 4x) + π − x on 0 < x ≤ π/4; max f at x = (π − 2)/4."""
+    xs = np.linspace(1e-6, pi / 4, 100001)
+    f = np.minimum(pi, 2 + 4 * xs) + pi - xs
+    assert 1 / f.max() == pytest.approx(4 / (7 * pi + 2), rel=1e-6)
+    assert xs[f.argmax()] == pytest.approx((pi - 2) / 4, abs=1e-4)
+
+
+def test_best_comb_constant_is_17_over_36():
+    c = {k: (k * k + 1) / (k * (2 * k + 1)) for k in range(1, 200)}
+    assert min(c, key=c.get) == 4 and c[4] == pytest.approx(17 / 36)

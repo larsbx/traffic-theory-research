@@ -48,24 +48,40 @@ def polyomino_tiling(name: str, period: tuple[int, int], tiles: list[list[tuple[
 
 
 def bridged(f, aisle: np.ndarray) -> np.ndarray:
-    """Join the components of ``aisle`` by turning single storage cells that touch two of them
-    into aisle, one per merge (so components − 1 cells), until connected or stuck."""
+    """Join the components of ``aisle`` one at a time: grow a breadth-first search from one
+    component through storage cells and turn the interior of the first path that reaches another
+    component into aisle."""
     aisle = aisle.copy()
     while True:
-        comp = -np.ones(f.n, int)
-        for c0 in np.flatnonzero(aisle):
-            if comp[c0] < 0:
-                stack, comp[c0] = [c0], c0
-                while stack:
-                    for d in f.nbrs[stack.pop()]:
-                        if aisle[d] and comp[d] < 0:
-                            comp[d] = c0
-                            stack.append(d)
-        bridge = next((c for c in np.flatnonzero(~aisle)
-                       if len({comp[d] for d in f.nbrs[c] if aisle[d]}) >= 2), None)
-        if bridge is None:
+        start = int(np.flatnonzero(aisle)[0])
+        comp, stack = {start}, [start]
+        while stack:
+            for d in f.nbrs[stack.pop()]:
+                if aisle[d] and d not in comp:
+                    comp.add(d)
+                    stack.append(d)
+        if len(comp) == aisle.sum():
             return aisle
-        aisle[bridge] = True
+        parent, frontier, hit = {c: None for c in comp}, list(comp), None
+        while frontier and hit is None:
+            nxt = []
+            for c in frontier:
+                for d in f.nbrs[c]:
+                    if d not in parent:
+                        parent[d] = c
+                        if aisle[d]:
+                            hit = d
+                            break
+                        nxt.append(d)
+                if hit is not None:
+                    break
+            frontier = nxt
+        if hit is None:
+            return aisle
+        c = parent[hit]
+        while c not in comp:
+            aisle[c] = True
+            c = parent[c]
 
 
 def basketweave(k: int) -> PeriodicGraph:
@@ -79,7 +95,7 @@ def basketweave(k: int) -> PeriodicGraph:
 
 
 def basketweave_layout(k: int, n: int):
-    """The layout of Theorem E's sharpness half on the n×n torus of the 1×k basketweave: the first
+    """The basketweave layout of the 2026-12-17 note on the n×n torus of the 1×k basketweave: the first
     brick of every block is aisle (bottom brick of a horizontal block, left brick of a vertical
     one). Each such brick touches every brick of a neighbouring block, so this dominates; it forms
     n disjoint diagonal lines, joined by n − 1 single bridge bricks. Aisle share
@@ -87,3 +103,19 @@ def basketweave_layout(k: int, n: int):
     g = basketweave(k)
     f = g.torus(n)
     return f, bridged(f, np.array([(c % g.k) % k == 0 for c in range(f.n)]))
+
+
+def comb(k: int) -> PeriodicGraph:
+    """Rows of horizontal 1×k bars, each followed by two rows of vertical 1×k bricks."""
+    bar = [[(i, 0) for i in range(k)]]
+    bricks = [[(i, y0 + j) for j in range(k)] for y0 in (1, k + 1) for i in range(k)]
+    return polyomino_tiling(f"comb 1×{k}", (k, 2 * k + 1), bar + bricks)
+
+
+def comb_layout(k: int, n: int):
+    """The bars are aisle: each touches the k bricks above it and the k below, and every brick
+    touches exactly one bar. Bar rows are joined by n − 1 bridges of two bricks each. Aisle share
+    (n² + 2(n − 1)) / ((2k + 1) n²) → 1/(2k + 1)."""
+    g = comb(k)
+    f = g.torus(n)
+    return f, bridged(f, np.array([c % g.k == 0 for c in range(f.n)]))

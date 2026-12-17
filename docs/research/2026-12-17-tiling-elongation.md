@@ -2,30 +2,34 @@
 
 **Research note — 17 December 2026.** The [tilings note](2026-12-01-warehouse-tilings.md) asked
 whether 2/3 is the most any tiling by congruent cells can store. **It is not.** Congruent 1×k
-bricks in a basketweave store 1 − 1/k of the floor. This note replaces the 19-tiling league table
-with one theorem:
+bricks in a basketweave store 1 − 1/k of the floor. This note replaces
+the 19-tiling league table with one theorem about c = (aisle share)·D²/A, for tilings by convex
+tiles of equal area A and diameter at most D:
 
-- the aisle share of any tiling by convex tiles of equal area A and diameter at most D is at least
-  A/(2πD²);
-- the basketweave shows that order A/D² is attained.
+- every accessible layout has c ≥ 4/(7π + 2) ≈ 0.171, and c ≥ 1/(2 + π) ≈ 0.194 in the limit of
+  thin tiles;
+- the comb of 1×4 bricks has c = 17/36 ≈ 0.472. That is below the regular hexagon's 0.513 and the
+  basketweave's 1 + 1/k².
 
 What matters is how elongated the cells are. Whether a cell is a square, a hexagon or a pentagon
 only changes the constant.
 
 Status:
-- **Proved:** Theorem E, both halves. The proofs are on paper, below.
+- **Proved:** Theorem E, both halves, and the exact storage share of the comb. The proofs are
+  on paper, below.
 - **Checked:** `tests/test_polyominoes.py` checks the following:
-  - the layouts in the construction, exactly;
-  - the degree bound;
-  - W5 on the basketweave.
+  - the comb and basketweave layouts, exactly;
+  - W5 on both tilings;
+  - the perimeter lemma on test shapes;
+  - the two constants.
 - **Computed:** the exact basketweave values for k ≥ 5 come from the W6 linear program solved in
   floating point. They are not certified.
-- **Not done:** nothing here is in Lean. The constant 1/(2π) is not claimed to be sharp. No
-  novelty is claimed.
+- **Not done:** nothing here is in Lean. Neither constant is claimed to be sharp. No novelty is
+  claimed.
 
 Code:
 - [`warehouse/polyominoes.py`](../../warehouse/polyominoes.py): periodic tilings by unions of unit
-  squares, which need not meet edge to edge, plus the basketweave and its layout.
+  squares, which need not meet edge to edge, plus the basketweave, the comb and their layouts.
 
 ## 1. Setting
 
@@ -41,106 +45,127 @@ Code:
 
 ## 2. Theorem E
 
-**Theorem E.** Let Δ be the largest number of neighbours of any tile.
+Write x = A/D² for the fatness of the tiles. Every convex set has x ≤ π/4, the disk's value.
 
-1. **Lower bound.** Every accessible layout has
-   aisle share ≥ 1/(Δ − 1) > A/(2πD²).
-2. **Sharpness.** For every k ≥ 2, the basketweave of 1×k bricks has an accessible layout with
-   aisle share exactly 1/k. Its tiles have area A = k and diameter D = √(k² + 1), so
-   1/k = (1 + 1/k²)·A/D².
+**Theorem E.**
 
-So the infimum of (aisle share)·D²/A over all such tilings and layouts lies between 1/(2π) ≈ 0.159
-and 1.
+1. **Lower bound.** Every accessible layout has aisle share at least
+
+   x / (min(π, 2 + 4x) + π − x).
+
+   So c ≥ 1/(2 + π + 3x) → 1/(2 + π) ≈ 0.194 for thin tiles, and c ≥ 4/(7π + 2) ≈ 0.171 for all
+   tiles. The worst case is x = (π − 2)/4.
+2. **Constructions.** The comb of 1×k bricks has storage share exactly 2k/(2k + 1), so
+   c = (k² + 1)/(k(2k + 1)). That is smallest at k = 4, where c = 17/36 ≈ 0.472, and it tends to
+   1/2. The basketweave of the first version of this note gives 1/k, so c = 1 + 1/k².
+
+So the infimum of c lies in [0.171, 0.472], and its thin-tile limit lies in [0.194, 1/2]. The
+first version of this note had [0.159, 1].
 
 ### Proof of the lower bound
 
-*Step 1 (W5).* Take adjacent tiles u and v. The set N(v) ∖ N[u] contains at most Δ − 1 tiles,
-because u itself is removed. With unit weights, ρ ≥ 1/(Δ − 1) in Theorem W5 of the tilings note.
-So the storage share is at most 1 − 1/(Δ − 1).
+*Step 1 (W5).* With equal areas, Theorem W5 of the tilings note bounds the storage share by
+1 − 1/κ, where κ is the largest size of N(v) ∖ N[u] over adjacent tiles u and v. So the aisle
+share is at least 1/κ.
 
-*Step 2 (packing).* Let w be a neighbour of v. Then w touches v and has diameter at most D, so w
-lies inside v ⊕ B_D, the set of points within distance D of v.
+*Step 2 (packing).* Every tile adjacent to v touches v and has diameter at most D, so it lies in
+v ⊕ B_D, the set of points within distance D of v.
 
-- The Δ neighbours and v itself have disjoint interiors, and each has area A.
+- The κ tiles of N(v) ∖ N[u], together with u and v, have disjoint interiors and area A each.
 - By Steiner's formula, area(v ⊕ B_D) = A + per(v)·D + πD².
-- By Cauchy's formula, a convex set of diameter D has perimeter per(v) ≤ πD.
 
-Hence (Δ + 1)·A ≤ A + 2πD², so Δ ≤ 2πD²/A. With Step 1, the aisle share is at least
-1/(Δ − 1) > A/(2πD²). ∎
+Hence (κ + 2)·A ≤ A + per(v)·D + πD².
 
-Only the areas and diameters enter the proof, so tiles of equal area need not be congruent.
+*Step 3 (perimeter).* Two bounds on per(v):
+
+- **Cauchy:** per(v) ≤ πD.
+- **Lemma:** per(v) ≤ 2D + 4A/D.
+  - Let PQ be a diameter of v, and let h₁ and h₂ be the largest distances of v from the line PQ,
+    one on each side.
+  - The projection of v onto the line PQ is the segment PQ. So v lies in a D × (h₁ + h₂)
+    rectangle, and per(v) ≤ 2D + 2(h₁ + h₂), because perimeter is monotone under inclusion of
+    convex sets.
+  - v contains the two triangles on PQ with apexes at those farthest points, of total area
+    D(h₁ + h₂)/2 ≤ A.
+  - So h₁ + h₂ ≤ 2A/D.
+
+Combining, κ ≤ (min(π, 2 + 4x) + π)/x − 1, and aisle share ≥ 1/κ is the claim.
+
+*The constant.* Put f(x) = min(π, 2 + 4x) + π − x.
+- Below x = (π − 2)/4, f(x) = 2 + π + 3x, which increases.
+- Above that point, f(x) = 2π − x, which decreases.
+
+So f is largest at x = (π − 2)/4, where f = (7π + 2)/4. ∎
+
+Only areas and diameters enter the proof, so tiles of equal area need not be congruent.
 Without equal areas, the bound fails. A row of 1×k bricks alternating with a row of unit squares
 stores almost every tile, but only half the area.
 
-### Proof of sharpness
+### The comb
 
-**The tiling.** Divide the plane into k×k blocks coloured as a checkerboard.
-- Fill each white block with k horizontal 1×k bricks.
-- Fill each black block with k vertical 1×k bricks.
+**The tiling.** Rows of horizontal 1×k bars, each followed by two rows of vertical 1×k bricks.
+The period is k × (2k + 1): one bar and 2k bricks.
 
-The bottom brick of a horizontal block runs along the whole top side of the vertical block below
-it, so it touches the end of every one of that block's k bricks. Likewise, the left brick of a
-vertical block touches the ends of all k bricks of the horizontal block to its left.
+**The layout.** The bars are aisle.
+- *Domination.* Each bar runs along the ends of the k bricks above it and the k below it, and
+  every brick touches exactly one bar.
+- *Connectivity.* Each row of bars is connected end to end. Consecutive rows are joined by a
+  bridge of two bricks; in the plane, one bridge per pair of rows is enough. On an n × n torus,
+  `comb_layout(k, n)` uses n − 1 bridges and has n² + 2(n − 1) aisle tiles.
 
-**The layout.** Make aisle the bottom brick of every horizontal block and the left brick of every
-vertical block. That is one brick in k.
+So the aisle share is 1/(2k + 1).
 
-- *Domination.*
-  - Every brick of a horizontal block touches the left brick of the vertical block to its right.
-  - Every brick of a vertical block touches the bottom brick of the horizontal block above it.
-- *Connectivity.* The chosen bricks form disjoint infinite diagonal lines. Each line steps from a
-  block to the block on its right, then down, and so on. Some single storage brick touches two
-  neighbouring lines, so one bridge brick per pair of neighbouring lines connects everything. In
-  the plane these bridges have density zero.
+**Exactness.** Take a bar v and an adjacent bar u. Then N(v) ∖ N[u] holds v's 2k bricks and the
+bar beyond v, so κ = 2k + 1. W5 gives storage ≤ 1 − 1/(2k + 1), which the layout attains. This
+uses no linear program. ∎
 
-So the aisle share is 1/k. `basketweave_layout(k, n)` builds the same layout on an n×n torus with
-n − 1 bridges and 4n² + n − 1 aisle bricks. The tests check that it is accessible and winds
-around the torus for k = 2, …, 7. ∎
+### The basketweave
 
-## 3. The basketweave in numbers
+The basketweave fills k×k blocks with parallel bricks, alternating horizontal and vertical like a
+checkerboard. Aisle is the bottom brick of every horizontal block and the left brick of every
+vertical block.
 
-| k | Δ | storage achieved (1 − 1/k) | W5 (1 − 1/(k + 1)) | W6 (computed) |
-|---|---|---|---|---|
-| 2 | 5 | 1/2 | 2/3 | 2/3 |
-| 3 | 6 | 2/3 | 3/4 | 3/4 |
-| 4 | 7 | 3/4 | 4/5 | 4/5 |
-| 5 | 8 | 4/5 | 5/6 | **4/5** |
-| 6 | 9 | 5/6 | 6/7 | **5/6** |
-| 7 | 10 | 6/7 | 7/8 | **6/7** |
+- Each chosen brick touches every brick of a neighbouring block, so the aisle share is 1/k.
+- The chosen bricks form diagonal lines, joined by single bridge bricks.
+- For k ≥ 5, the floating-point linear program W6 gives exactly 1 − 1/k.
+- The comb beats it because a comb bar serves bricks on both of its long sides, while a
+  basketweave brick serves one.
 
-- **k ≥ 5:** the linear program meets the construction, so the storage share is exactly 1 − 1/k,
-  up to the floating-point caveat above.
-- **k = 4:** storage is at least 3/4, which already beats every tiling in the earlier note.
-- **k ≤ 4:** the remaining gaps are open.
+## 3. Why the gap is still a factor of 2.4
 
-## 4. The constant
+The lower bound allows a thin hub every tile it could touch:
+- the bricks along both long sides, an area of 2D², which the comb uses;
+- fans of wedges at both ends, an area of πD², which no construction uses.
 
-Put c = (aisle share)·D²/A. It is invariant under scaling, and Theorem E says c > 1/(2π) for every
-accessible layout of every tiling. Known values:
+Wedges of area A and length D at a short end have angle 2A/D², so πD²/(2A) of them fit at each
+end. Locally, then, the bound is attained.
+
+The loss is global. The region around a thin hub that its neighbours can fill is a stadium (a
+rectangle with half-disk caps). Stadiums do not tile the plane, while the comb's rectangles do.
+Closing the gap needs a global argument, or a tiling that packs end-fans with little waste.
+
+## 4. Known values of c
 
 | tiling | aisle share | D²/A | c |
 |---|---|---|---|
+| comb 1×4 | 1/9 | 17/4 | **17/36 ≈ 0.472** |
+| comb 1×k, k → ∞ | 1/(2k + 1) | k + 1/k | → 1/2 |
 | regular hexagons | 1/3 | 8/(3√3) | 8/(9√3) ≈ 0.513 |
 | squares | 1/3 | 2 | 2/3 ≈ 0.667 |
-| 1×k basketweave | 1/k | k + 1/k | 1 + 1/k² → 1 |
-
-Round cells waste the least aisle per unit of D²/A, but elongated cells store more. The two
-measures pull in opposite directions.
+| basketweave 1×k | 1/k | k + 1/k | 1 + 1/k² |
 
 **Open questions.**
-- What is inf c? It lies between 1/(2π) and 8/(9√3).
-- Is the regular hexagon optimal?
-- The 1/(2π) comes from two loose steps:
-  - Step 1 ignores common neighbours, which in the hexagon cut Δ − 1 = 5 to 3;
-  - Step 2 ignores that neighbours cannot fill the whole D-neighbourhood.
+- What is inf c? It lies in [0.171, 0.472].
+- Does the optimum sit at a finite elongation? The comb's best is k = 4, not the limit k → ∞.
+- Can end-fans of wedges beat the comb?
 
 ## 5. What this means for a warehouse
 
 - **Elongation controls the aisle share.** A 1×k brick reached from its end is a storage lane of
   depth k. Theorem E is the familiar trade-off of lane depth against aisle space, now with a
   proof:
-  - the aisle share falls like 1/k;
-  - no polygon shape does better than order A/D².
+  - the aisle share falls like 1/(2k + 1) for the comb;
+  - no tile shape does better than order A/D².
 - **Storage share alone cannot rank floors.** Taken alone, it says to make lanes as deep as
   possible. A real ranking needs an access cost: how many units must be moved to reach one at
   depth i, plus the space left empty in partly filled lanes (honeycombing). Neither the earlier
