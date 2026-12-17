@@ -13,7 +13,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from warehouse.picking import simulate, square_floor  # noqa: E402
+from warehouse.picking import hex_floor, simulate, square_floor  # noqa: E402
 
 OUT = ROOT / "docs/research/data/2026-12-17-warehouse-bays.json"
 DEPTHS, MODES = (2, 3, 4), ("", "rows", "loop")
@@ -24,7 +24,8 @@ TICKS, SEEDS = 8000, (0, 1)
 
 def run(job):
     k, mode, (m, L), passing, robots = job
-    f = square_floor("comb", k, ports=8, sides=2, oneway=mode, bays=m, bay_len=L or 3)
+    kw = dict(ports=8, sides=2, oneway=mode)                 # depth k = 0 stands for the hexagon floor
+    f = hex_floor(**kw) if k == 0 else square_floor("comb", k, bays=m, bay_len=L or 3, **kw)
     rs = [simulate(f, robots, TICKS, 1000, 10, s, slotting="abc", passing=passing, detour=bool(m))
           for s in SEEDS]
     mean = lambda key: sum(r[key] for r in rs) / len(rs)

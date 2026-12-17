@@ -20,8 +20,8 @@ robots ever meet head-on in an aisle; the cross aisles are one-way only strictly
 westbound row and the top eastbound row, and two-way from those rows outwards, which keeps every aisle unit reachable
 from every other.
 
-With ``perimeter`` (comb only) the loop runs round the whole floor: the top row becomes an
-eastbound aisle, the bottom bar runs west, the left cross aisle runs north and the right one south
+With ``perimeter`` the loop runs round the whole floor: the top row becomes an
+eastbound aisle, the bottom aisle row runs west, the left cross aisle runs north and the right one south
 over their full height, and the bars between alternate. Every aisle unit is then one-way, so two
 robots can meet head-on only between a bar and a bay beside it.
 
@@ -222,12 +222,21 @@ def hex_floor(W: int = 38, H: int = 43, ports: int = 4, sides: int = 1, cross: i
     pos = np.array([((q + 0.5 * (r % 2) + 0.5) * s, (r * sqrt(3) / 2 + 0.5) * s) for r in range(H) for q in range(W)])
     side = lambda u: u % W < cross or (sides == 2 and u % W >= W - cross)
     row = lr = None
-    if oneway:                     # "rows" or "loop": aisle rows alternate east and west
-        assert sides == 2 and oneway in ("rows", "loop")
-        row = lambda u: 0 if side(u) or (u // W) % 3 else (1 if (u // W) // 3 % 2 == 0 else -1)
+    perim = oneway == "perimeter"
+    aisle_row = lambda r: r % 3 == 0 or (perim and r == H - 1)       # round a perimeter the top row is aisle too
+    if oneway:                     # aisle rows alternate east and west (round a perimeter: bottom west, top east)
+        assert sides == 2 and oneway in ("rows", "loop", "perimeter")
+        def row(u):
+            r = u // W
+            if side(u) or not aisle_row(r):
+                return 0
+            if perim and r == H - 1:
+                return 1
+            return (-1 if perim else 1) * (1 if r // 3 % 2 == 0 else -1)
         lr = lambda u: "L" if u % W < cross else "R" if u % W >= W - cross else None
-    return _finish("hexagons", nbrs, tile, lambda u: side(u) or (u // W) % 3 == 0, pos,
-                   _port_units(idx, W, H, ports, sides), s, row, lr, "loop" if oneway == "loop" else "")
+    return _finish("hexagons", nbrs, tile, lambda u: side(u) or aisle_row(u // W), pos,
+                   _port_units(idx, W, H, ports, sides), s, row, lr,
+                   oneway if oneway in ("loop", "perimeter") else "")
 
 
 def _bfs(f: Floor, goal: int) -> np.ndarray:

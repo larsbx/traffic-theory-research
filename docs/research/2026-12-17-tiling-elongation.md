@@ -347,3 +347,20 @@ Picks per 1000 steps, 64 robots, head-on passing cost 30 (bins in brackets):
 
 So, for robots that cannot pass each other, run one loop round the whole floor and choose the lane
 depth from the demand. For robots that can, keep the aisles two-way.
+
+**The perimeter loop on hexagons.** `hex_floor(oneway="perimeter")` runs the same circuit: bottom
+aisle row west, top row east (made aisle if it is not an aisle row already), cross aisles one-way
+over their full height. On hexagons every link between neighbouring aisle cells, diagonal ones
+included, is then one-way; the tests check this at heights 43 and 41. It gains almost nothing
+there:
+
+| hexagon floor, 64 robots, passing cost 30 | two-way | cross-aisle loop | perimeter loop |
+|---|---|---|---|
+| 43 rows (1008 bins) | 87 | 623 | 623 |
+| 42 rows (973; 972 round the perimeter) | 95 | 601 | 610 |
+| 41 rows (972; 936 round the perimeter) | 82 | 621 | 613 |
+
+Hexagon cells are single-depth, so no robot blocks an aisle for long, and the old loop's two-way
+ends saw at most a few dozen head-on meetings per run. As with single-depth rows of squares, the
+perimeter is a guarantee (no head-on meetings at all) rather than a gain. It matters where lanes
+are deep.

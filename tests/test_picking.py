@@ -243,3 +243,28 @@ def test_perimeter_loop_never_meets_head_on(k):
     run = lambda p: simulate(PERIM[(k, 0)], 48, 2000, 300, 10, 0, slotting="abc", passing=p)
     a, b = run(2), run(30)
     assert a["swaps"] == b["swaps"] == 0 and a["throughput"] == b["throughput"]
+
+
+HEX_PERIM = {H: hex_floor(38, H, ports=8, sides=2, oneway="perimeter") for H in (43, 41)}   # 41: top row not an aisle row
+
+
+@pytest.mark.parametrize("H", HEX_PERIM)
+def test_hex_perimeter_loop_is_strongly_connected_and_has_no_two_way_unit(H):
+    f = HEX_PERIM[H]
+    aisle = set(np.flatnonzero(f.aisle))
+    assert _reach_from(f, f.ports[0]) >= aisle and all(_bfs(f, f.ports[0])[u] < 1 << 29 for u in aisle)
+    assert all(np.any(f.heading[u]) for u in aisle)
+
+
+@pytest.mark.parametrize("H", HEX_PERIM)
+def test_hex_perimeter_loop_circulates_round_the_edge(H):
+    f, W = HEX_PERIM[H], 38
+    assert all(tuple(f.heading[r * W]) == (0, 1) and tuple(f.heading[r * W + W - 1]) == (0, -1) for r in range(H))
+    assert all(tuple(f.heading[(H - 1) * W + q]) == (1, 0) for q in range(1, W - 1))
+    assert all(tuple(f.heading[q]) == (-1, 0) for q in range(1, W - 1))
+
+
+def test_hex_perimeter_loop_never_meets_head_on():
+    run = lambda p: simulate(HEX_PERIM[43], 48, 2000, 300, 10, 0, slotting="abc", passing=p)
+    a, b = run(2), run(30)
+    assert a["swaps"] == b["swaps"] == 0 and a["throughput"] == b["throughput"]
