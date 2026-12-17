@@ -366,3 +366,32 @@ def test_reservations_work_on_two_way_aisle_floors_too():
 def test_reserved_simulation_is_deterministic():
     run = lambda: simulate_reserved(DENSE, 10, 800, 100, 10, 3, slotting="abc")["throughput"]
     assert run() == run() > 0
+
+
+from warehouse.picking import square_stack_grid  # noqa: E402
+
+GRIDS = {"hex": hex_stack_grid(20, 17, stack=2, ports=4),
+         "square": square_stack_grid(20, 17, stack=2, ports=4)}
+
+
+@pytest.mark.parametrize("kind", sorted(GRIDS))
+def test_both_stack_grids_are_one_way_strongly_connected_and_full(kind):
+    f = GRIDS[kind]
+    cells = set(range(f.n))
+    for p in f.ports:
+        assert _reach_from(f, p) == cells
+    assert not any(u in f.succ[v] for u in cells for v in f.succ[u])
+    assert len(f.bins()) == (f.n - len(f.ports)) * 2
+
+
+def test_square_stack_grid_lanes_point_four_ways():
+    f = GRIDS["square"]
+    dirs = {tuple(np.round(f.pos[v] - f.pos[u], 6)) for u in range(f.n) if u not in f.ring_cells
+            for v in f.succ[u] if v not in f.ring_cells}
+    assert len(dirs) == 4
+
+
+@pytest.mark.parametrize("make", [hex_stack_grid, square_stack_grid])
+def test_open_lanes_are_two_way_everywhere(make):
+    f = make(12, 10, stack=1, ports=4, lanes="open")
+    assert all(u in f.succ[v] for u in range(f.n) for v in f.succ[u])

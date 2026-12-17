@@ -265,7 +265,56 @@ def hex_floor(W: int = 38, H: int = 43, ports: int = 4, sides: int = 1, cross: i
                    oneway if oneway in ("loop", "perimeter") else "")
 
 
-def hex_stack_grid(W: int = 38, H: int = 43, stack: int = 4, ports: int = 8) -> Floor:
+def _stack_floor(name, W, H, pos, step, links, ring, stack, ports, lanes, idx) -> Floor:
+    """A stack grid from its side links. ``lanes="oneway"``: the given one-way lines plus a one-way
+    ring road; ``lanes="open"``: every link two-way (for a reservation controller, which books moves
+    so robots never meet head-on)."""
+    on_ring = {idx(*c) for c in ring}
+    arcs = [set() for _ in range(W * H)]
+    if lanes == "open":
+        for u, v in links:
+            arcs[u].add(v)
+            arcs[v].add(u)
+    else:
+        for a, b in zip(ring, ring[1:] + ring[:1]):                  # the ring road, anticlockwise
+            arcs[idx(*a)].add(idx(*b))
+        for u, v in links:
+            if not (u in on_ring and v in on_ring):
+                arcs[u].add(v)
+    back = [set() for _ in range(W * H)]
+    for u, vs in enumerate(arcs):
+        for v in vs:
+            back[v].add(u)
+    nbrs = tuple(tuple(sorted(arcs[u] | back[u])) for u in range(W * H))
+    return Floor(name, nbrs, tuple(range(W * H)), np.ones(W * H, bool), pos,
+                 tuple(_port_units(idx, W, H, ports, 2)), step, None, tuple(tuple(sorted(a)) for a in arcs),
+                 stack, frozenset(on_ring))
+
+
+def _ring(W: int, H: int) -> list[tuple[int, int]]:
+    return ([(x, 0) for x in range(W)] + [(W - 1, r) for r in range(1, H)]
+            + [(x, H - 1) for x in range(W - 2, -1, -1)] + [(0, r) for r in range(H - 2, 0, -1)])
+
+
+def square_stack_grid(W: int = 40, H: int = 40, stack: int = 4, ports: int = 8, lanes: str = "oneway") -> Floor:
+    """Square cells of area 1, every one a stack of ``stack`` bins, robots on top. One-way lanes:
+    rows and columns alternate direction, with a one-way ring road; ports on the left and right
+    edges."""
+    idx = lambda x, y: y * W + x
+    pos = np.array([(x + 0.5, y + 0.5) for y in range(H) for x in range(W)])
+    links = []
+    for y in range(H):
+        for x in range(W):
+            sx = 1 if y % 2 == 0 else -1                             # row direction
+            sy = 1 if x % 2 == 0 else -1                             # column direction
+            for nx, ny in ((x + sx, y), (x, y + sy)):
+                if 0 <= nx < W and 0 <= ny < H:
+                    links.append((idx(x, y), idx(nx, ny)))
+    return _stack_floor(f"square stack grid ×{stack}" + (" (open)" if lanes == "open" else ""), W, H, pos, 1.0,
+                        links, _ring(W, H), stack, ports, lanes, idx)
+
+
+def hex_stack_grid(W: int = 38, H: int = 43, stack: int = 4, ports: int = 8, lanes: str = "oneway") -> Floor:
     """Hexagonal cells of area 1 in offset rows, every one a stack of ``stack`` bins, robots on top:
     alternating one-way lines along three axes and a one-way ring road; ports on the left and right
     edges of the ring."""
@@ -275,29 +324,17 @@ def hex_stack_grid(W: int = 38, H: int = 43, stack: int = 4, ports: int = 8) -> 
     pos = np.array([((q + 0.5 * (r % 2) + 0.5) * s, (r * sqrt(3) / 2 + 0.5) * s) for r in range(H) for q in range(W)])
     axial = lambda x, r: (x - (r - (r & 1)) // 2, r)
     offset = lambda a, r: (a + (r - (r & 1)) // 2, r)
-    ring = ([(x, 0) for x in range(W)] + [(W - 1, r) for r in range(1, H)]
-            + [(x, H - 1) for x in range(W - 2, -1, -1)] + [(0, r) for r in range(H - 2, 0, -1)])
-    on_ring = {idx(*c) for c in ring}
-    arcs = [set() for _ in range(W * H)]
-    for a, b in zip(ring, ring[1:] + ring[:1]):                      # the ring road, anticlockwise
-        arcs[idx(*a)].add(idx(*b))
+    links = []
     for r in range(H):
         for x in range(W):
             a, _ = axial(x, r)
             for dq, dr, line in ((1, 0, r), (0, 1, a), (-1, 1, a + r)):   # axes at 0°, 60°, 120°
                 sign = 1 if line % 2 == 0 else -1
                 nx, nr = offset(a + sign * dq, r + sign * dr)
-                u, v = idx(x, r), idx(nx, nr) if inside(nx, nr) else None
-                if v is not None and not (u in on_ring and v in on_ring):
-                    arcs[u].add(v)
-    back = [set() for _ in range(W * H)]
-    for u, vs in enumerate(arcs):
-        for v in vs:
-            back[v].add(u)
-    nbrs = tuple(tuple(sorted(arcs[u] | back[u])) for u in range(W * H))
-    return Floor(f"hex stack grid ×{stack}", nbrs, tuple(range(W * H)), np.ones(W * H, bool), pos,
-                 tuple(_port_units(idx, W, H, ports, 2)), s, None, tuple(tuple(sorted(a)) for a in arcs),
-                 stack, frozenset(on_ring))
+                if inside(nx, nr):
+                    links.append((idx(x, r), idx(nx, nr)))
+    return _stack_floor(f"hex stack grid ×{stack}" + (" (open)" if lanes == "open" else ""), W, H, pos, s,
+                        links, _ring(W, H), stack, ports, lanes, idx)
 
 
 def _bfs(f: Floor, goal: int) -> np.ndarray:
