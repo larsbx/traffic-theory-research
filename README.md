@@ -161,6 +161,8 @@ connections to tiling and dynamical-systems theory.
   single-depth racks of the same height, same fleet and lift speed. Simulated: stack grids store
   1.65× the bins and pick faster up to 8 high, where picks tie; hexagons pick 3–9% faster than
   squares; puzzle storage beats one-level racks on bins but loses to the stack grid on both counts.
+  With dynamic slotting through the bin index, stack grids gain 7–38% and lead racks up to 8 high;
+  at 16 high racks pick faster (641 against 509) with 64% of the bins.
 - [Traffic nets](docs/research/2026-11-24-traffic-nets.md) (2026-11-24): one executable Lean
   object, with routes, entry gates and a merge order, of which BML and the signal/roundabout
   grids are instances. Lean proves for every net that a state is stuck iff no tick of one gate

@@ -185,6 +185,34 @@
   "job": [
    "hexagonal",
    16,
+   "abc",
+   1
+  ],
+  "design": "hexagonal",
+  "height": 16,
+  "slotting": "static",
+  "seed": 1,
+  "bins": 26016,
+  "throughput": 355.0
+ },
+ {
+  "job": [
+   "hexagonal",
+   16,
+   "abc",
+   2
+  ],
+  "design": "hexagonal",
+  "height": 16,
+  "slotting": "static",
+  "seed": 2,
+  "bins": 26016,
+  "throughput": 376.0
+ },
+ {
+  "job": [
+   "hexagonal",
+   16,
    "dynamic",
    0
   ],
@@ -208,6 +236,20 @@
   "seed": 1,
   "bins": 24715,
   "throughput": 495.5
+ },
+ {
+  "job": [
+   "hexagonal",
+   16,
+   "dynamic",
+   2
+  ],
+  "design": "hexagonal",
+  "height": 16,
+  "slotting": "dynamic",
+  "seed": 2,
+  "bins": 24715,
+  "throughput": 524.9
  },
  {
   "job": [

@@ -109,8 +109,7 @@ Findings:
 - **The lead shrinks with height.** At 8 high the picks tie (722 against 718, inside the seed
   spread). Digging grows with depth, d² for the lift and 2h(d − 1) for the bins above, while a rack
   bin is never buried. On this evidence the stack grid stays ahead on picks up to about 8 high at
-  λ = 2, with 1.65 times the bins; above that racks should pick faster. That crossover is
-  extrapolated, not simulated.
+  λ = 2, with 1.65 times the bins. At 16 high racks pick faster: 641 against 370 (§8).
 - **Hexagonal against square:** hexagons pick 6% faster at heights 1 and 4 and 3% at 8 (λ = 2),
   and 5–9% at λ = 0. W2 predicts open-floor paths 13% shorter over hexagons (1.10 against 1.27
   times the straight line); the gain shrinks as digging takes a larger share of each trip. The
@@ -168,11 +167,60 @@ What the comparison leaves out, and which way each omission cuts:
 - §7 and §8 of the elongation note compared the hexagonal stack grid with hexagon aisle rows, one
   level high. This note replaces those comparisons with racks of the same height.
 
+## 8. Using the index: dynamic slotting, and stacks 16 high
+
+Every bin's location is known in all the models above: a robot drives straight to the bin it needs.
+But §3–§6 use the index only to find bins, not to move them: slotting is static, so every bin goes
+back to its own slot and every dug-out bin is put back where it was. A stack grid can do better,
+because the index lets bins move freely and still be found.
+
+**Dynamic slotting** (`IndexedStore` in `warehouse/picking.py`):
+- 5% of slots are left empty, spread evenly over the floor, for both racks and stack grids;
+- **stack grid:** the bins above the target are set once onto neighbouring stacks with room, h each
+  (2h if no neighbour has room); the climb is λd², half the static 2λd², since nothing is restored;
+- **after a pick** the bin goes back to the top of the stack with room nearest a port (racks: the
+  cheapest free slot). Popular bins therefore collect on top of stacks near the ports by themselves.
+- The return trip is not simulated, as under static slotting.
+
+The search budget of the reservation controller is 50 000 states here:
+without one, 16-high grids do not finish. At 4 and 8 high it changes picks by less than the spread
+between seeds (8 high, seed 0: 732 with it, 727 without).
+
+λ = 2, 64 robots, means of three seeds (squares: seed 0 only):
+
+| height | racks static | racks dynamic | hex grid static | hex grid dynamic | square grid dynamic |
+|---|---|---|---|---|---|
+| 4 | 3952 / 805 | 3754 / 777 | 6504 / 1128 | 6179 / 1211 | 6050 / 1126 |
+| 8 | 7904 / 718 | 7509 / 713 | 13008 / 725 | 12358 / 842 | 12099 / 828 |
+| 16 | 15808 / 641 | 15018 / 633 | 26016 / 370 | 24715 / 509 | 24198 / 512 |
+
+Entries are bins / picks per 1000 ticks.
+
+Findings:
+- **Dynamic slotting helps stack grids and not racks.** The hexagonal grid gains 7%, 16% and
+  38% at heights 4, 8 and 16. Racks lose 1–3%: their static ABC slotting already puts every
+  fast mover in a cheap slot, and no rack bin is ever buried, so there is nothing to gain and 5% of
+  slots are given up.
+- **16 high, racks pick faster.** Racks 16 levels high pick 641 against 509 for the dynamic
+  hexagonal grid, which holds 1.56 times the bins of statically slotted racks. The stack grid's
+  pick lead ends between 8 and 16 high; with static slotting it ends at about 8.
+- **Hexagons no longer lead at 16 high:** the dynamic square grid picks 512 against 509. Digging,
+  not driving, dominates a pick from a 16-high stack, so the shorter routes over hexagons (W2) stop
+  mattering.
+- **At 8 high the dynamic grid leads racks** by 17% on picks (842 against 718) with 1.56 times the
+  bins of statically slotted racks, the better rack policy.
+
+What this adds to the omissions in §6: real stack grids keep some stacks part-empty for the same
+reason the model keeps 5% headroom, and they return bins near the ports in the same way; this
+model is closer to them than the static one. The return trips themselves are still not simulated
+for any design.
+
 ## Reproduce
 
 ```
-python scripts/warehouse_challengers.py      # resumes; writes the data file below
+python scripts/warehouse_challengers.py      # §3–§6; resumes
+python scripts/warehouse_indexed.py          # §8; resumes
 ```
 
-Data: `docs/research/data/2026-12-17-warehouse-challengers.json`, one row per run, keyed by its
-job: design, parameters, fleet and seed.
+Data: `docs/research/data/2026-12-17-warehouse-challengers.json` and
+`docs/research/data/2026-12-17-warehouse-indexed.json`, one row per run, keyed by its job.
