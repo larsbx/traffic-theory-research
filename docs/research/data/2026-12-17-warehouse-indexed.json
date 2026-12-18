@@ -1,0 +1,548 @@
+[
+ {
+  "job": [
+   "hexagonal",
+   4,
+   "abc",
+   0
+  ],
+  "design": "hexagonal",
+  "height": 4,
+  "slotting": "static",
+  "seed": 0,
+  "bins": 6504,
+  "throughput": 1128.4
+ },
+ {
+  "job": [
+   "hexagonal",
+   4,
+   "abc",
+   1
+  ],
+  "design": "hexagonal",
+  "height": 4,
+  "slotting": "static",
+  "seed": 1,
+  "bins": 6504,
+  "throughput": 1130.2
+ },
+ {
+  "job": [
+   "hexagonal",
+   4,
+   "abc",
+   2
+  ],
+  "design": "hexagonal",
+  "height": 4,
+  "slotting": "static",
+  "seed": 2,
+  "bins": 6504,
+  "throughput": 1125.6
+ },
+ {
+  "job": [
+   "hexagonal",
+   4,
+   "dynamic",
+   0
+  ],
+  "design": "hexagonal",
+  "height": 4,
+  "slotting": "dynamic",
+  "seed": 0,
+  "bins": 6179,
+  "throughput": 1211.2
+ },
+ {
+  "job": [
+   "hexagonal",
+   4,
+   "dynamic",
+   1
+  ],
+  "design": "hexagonal",
+  "height": 4,
+  "slotting": "dynamic",
+  "seed": 1,
+  "bins": 6179,
+  "throughput": 1214.0
+ },
+ {
+  "job": [
+   "hexagonal",
+   4,
+   "dynamic",
+   2
+  ],
+  "design": "hexagonal",
+  "height": 4,
+  "slotting": "dynamic",
+  "seed": 2,
+  "bins": 6179,
+  "throughput": 1207.9
+ },
+ {
+  "job": [
+   "hexagonal",
+   8,
+   "abc",
+   0
+  ],
+  "design": "hexagonal",
+  "height": 8,
+  "slotting": "static",
+  "seed": 0,
+  "bins": 13008,
+  "throughput": 731.5
+ },
+ {
+  "job": [
+   "hexagonal",
+   8,
+   "abc",
+   1
+  ],
+  "design": "hexagonal",
+  "height": 8,
+  "slotting": "static",
+  "seed": 1,
+  "bins": 13008,
+  "throughput": 682.6
+ },
+ {
+  "job": [
+   "hexagonal",
+   8,
+   "abc",
+   2
+  ],
+  "design": "hexagonal",
+  "height": 8,
+  "slotting": "static",
+  "seed": 2,
+  "bins": 13008,
+  "throughput": 760.3
+ },
+ {
+  "job": [
+   "hexagonal",
+   8,
+   "dynamic",
+   0
+  ],
+  "design": "hexagonal",
+  "height": 8,
+  "slotting": "dynamic",
+  "seed": 0,
+  "bins": 12358,
+  "throughput": 838.9
+ },
+ {
+  "job": [
+   "hexagonal",
+   8,
+   "dynamic",
+   1
+  ],
+  "design": "hexagonal",
+  "height": 8,
+  "slotting": "dynamic",
+  "seed": 1,
+  "bins": 12358,
+  "throughput": 831.5
+ },
+ {
+  "job": [
+   "hexagonal",
+   8,
+   "dynamic",
+   2
+  ],
+  "design": "hexagonal",
+  "height": 8,
+  "slotting": "dynamic",
+  "seed": 2,
+  "bins": 12358,
+  "throughput": 855.7
+ },
+ {
+  "job": [
+   "hexagonal",
+   16,
+   "abc",
+   0
+  ],
+  "design": "hexagonal",
+  "height": 16,
+  "slotting": "static",
+  "seed": 0,
+  "bins": 26016,
+  "throughput": 379.7
+ },
+ {
+  "job": [
+   "hexagonal",
+   16,
+   "dynamic",
+   0
+  ],
+  "design": "hexagonal",
+  "height": 16,
+  "slotting": "dynamic",
+  "seed": 0,
+  "bins": 24715,
+  "throughput": 507.2
+ },
+ {
+  "job": [
+   "hexagonal",
+   16,
+   "dynamic",
+   1
+  ],
+  "design": "hexagonal",
+  "height": 16,
+  "slotting": "dynamic",
+  "seed": 1,
+  "bins": 24715,
+  "throughput": 495.5
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   "abc",
+   0
+  ],
+  "design": "racks",
+  "height": 4,
+  "slotting": "static",
+  "seed": 0,
+  "bins": 3952,
+  "throughput": 811.5
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   "abc",
+   1
+  ],
+  "design": "racks",
+  "height": 4,
+  "slotting": "static",
+  "seed": 1,
+  "bins": 3952,
+  "throughput": 796.5
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   "abc",
+   2
+  ],
+  "design": "racks",
+  "height": 4,
+  "slotting": "static",
+  "seed": 2,
+  "bins": 3952,
+  "throughput": 807.0
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   "dynamic",
+   0
+  ],
+  "design": "racks",
+  "height": 4,
+  "slotting": "dynamic",
+  "seed": 0,
+  "bins": 3754,
+  "throughput": 770.0
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   "dynamic",
+   1
+  ],
+  "design": "racks",
+  "height": 4,
+  "slotting": "dynamic",
+  "seed": 1,
+  "bins": 3754,
+  "throughput": 789.0
+ },
+ {
+  "job": [
+   "racks",
+   4,
+   "dynamic",
+   2
+  ],
+  "design": "racks",
+  "height": 4,
+  "slotting": "dynamic",
+  "seed": 2,
+  "bins": 3754,
+  "throughput": 773.0
+ },
+ {
+  "job": [
+   "racks",
+   8,
+   "abc",
+   0
+  ],
+  "design": "racks",
+  "height": 8,
+  "slotting": "static",
+  "seed": 0,
+  "bins": 7904,
+  "throughput": 716.0
+ },
+ {
+  "job": [
+   "racks",
+   8,
+   "abc",
+   1
+  ],
+  "design": "racks",
+  "height": 8,
+  "slotting": "static",
+  "seed": 1,
+  "bins": 7904,
+  "throughput": 722.0
+ },
+ {
+  "job": [
+   "racks",
+   8,
+   "abc",
+   2
+  ],
+  "design": "racks",
+  "height": 8,
+  "slotting": "static",
+  "seed": 2,
+  "bins": 7904,
+  "throughput": 717.0
+ },
+ {
+  "job": [
+   "racks",
+   8,
+   "dynamic",
+   0
+  ],
+  "design": "racks",
+  "height": 8,
+  "slotting": "dynamic",
+  "seed": 0,
+  "bins": 7509,
+  "throughput": 703.5
+ },
+ {
+  "job": [
+   "racks",
+   8,
+   "dynamic",
+   1
+  ],
+  "design": "racks",
+  "height": 8,
+  "slotting": "dynamic",
+  "seed": 1,
+  "bins": 7509,
+  "throughput": 715.5
+ },
+ {
+  "job": [
+   "racks",
+   8,
+   "dynamic",
+   2
+  ],
+  "design": "racks",
+  "height": 8,
+  "slotting": "dynamic",
+  "seed": 2,
+  "bins": 7509,
+  "throughput": 720.0
+ },
+ {
+  "job": [
+   "racks",
+   16,
+   "abc",
+   0
+  ],
+  "design": "racks",
+  "height": 16,
+  "slotting": "static",
+  "seed": 0,
+  "bins": 15808,
+  "throughput": 649.5
+ },
+ {
+  "job": [
+   "racks",
+   16,
+   "abc",
+   1
+  ],
+  "design": "racks",
+  "height": 16,
+  "slotting": "static",
+  "seed": 1,
+  "bins": 15808,
+  "throughput": 649.0
+ },
+ {
+  "job": [
+   "racks",
+   16,
+   "abc",
+   2
+  ],
+  "design": "racks",
+  "height": 16,
+  "slotting": "static",
+  "seed": 2,
+  "bins": 15808,
+  "throughput": 625.0
+ },
+ {
+  "job": [
+   "racks",
+   16,
+   "dynamic",
+   0
+  ],
+  "design": "racks",
+  "height": 16,
+  "slotting": "dynamic",
+  "seed": 0,
+  "bins": 15018,
+  "throughput": 636.0
+ },
+ {
+  "job": [
+   "racks",
+   16,
+   "dynamic",
+   1
+  ],
+  "design": "racks",
+  "height": 16,
+  "slotting": "dynamic",
+  "seed": 1,
+  "bins": 15018,
+  "throughput": 631.0
+ },
+ {
+  "job": [
+   "racks",
+   16,
+   "dynamic",
+   2
+  ],
+  "design": "racks",
+  "height": 16,
+  "slotting": "dynamic",
+  "seed": 2,
+  "bins": 15018,
+  "throughput": 633.0
+ },
+ {
+  "job": [
+   "square",
+   4,
+   "abc",
+   0
+  ],
+  "design": "square",
+  "height": 4,
+  "slotting": "static",
+  "seed": 0,
+  "bins": 6368,
+  "throughput": 1086.5
+ },
+ {
+  "job": [
+   "square",
+   4,
+   "dynamic",
+   0
+  ],
+  "design": "square",
+  "height": 4,
+  "slotting": "dynamic",
+  "seed": 0,
+  "bins": 6050,
+  "throughput": 1126.0
+ },
+ {
+  "job": [
+   "square",
+   8,
+   "abc",
+   0
+  ],
+  "design": "square",
+  "height": 8,
+  "slotting": "static",
+  "seed": 0,
+  "bins": 12736,
+  "throughput": 703.0
+ },
+ {
+  "job": [
+   "square",
+   8,
+   "dynamic",
+   0
+  ],
+  "design": "square",
+  "height": 8,
+  "slotting": "dynamic",
+  "seed": 0,
+  "bins": 12099,
+  "throughput": 828.0
+ },
+ {
+  "job": [
+   "square",
+   16,
+   "abc",
+   0
+  ],
+  "design": "square",
+  "height": 16,
+  "slotting": "static",
+  "seed": 0,
+  "bins": 25472,
+  "throughput": 350.0
+ },
+ {
+  "job": [
+   "square",
+   16,
+   "dynamic",
+   0
+  ],
+  "design": "square",
+  "height": 16,
+  "slotting": "dynamic",
+  "seed": 0,
+  "bins": 24198,
+  "throughput": 512.5
+ }
+]
