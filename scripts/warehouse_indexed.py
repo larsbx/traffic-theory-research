@@ -17,12 +17,11 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from warehouse.picking import SPARE, hex_stack_grid, simulate_reserved, square_floor, square_stack_grid  # noqa: E402
+from warehouse.picking import SPARE, simulate_reserved, square_floor, square_stack_grid  # noqa: E402
 
 OUT = ROOT / "docs/research/data/2026-12-17-warehouse-indexed.json"
-HEIGHTS, SEEDS, ROBOTS, LIFT, HANDLING, BUDGET = (4, 8, 16), (0, 1, 2), 64, 2, 10, 50_000
+HEIGHTS, SEEDS, ROBOTS, LIFT, HANDLING, BUDGET = (4, 8, 12, 16), (0, 1, 2), 64, 2, 10, 50_000
 DESIGNS = {"racks": lambda h: replace(square_floor("comb", 1, ports=8, sides=2), levels=h),
-           "hexagonal": lambda h: hex_stack_grid(stack=h, lanes="open"),
            "square": lambda h: square_stack_grid(stack=h, lanes="open")}
 
 
