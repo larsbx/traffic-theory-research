@@ -4,7 +4,7 @@
 Dynamic slotting (``IndexedStore``) uses the bin index: picked bins return to the top of the stack
 with room nearest a port (racks: the cheapest free slot) and dug-out bins stay on neighbouring
 stacks; 5% of slots are left empty. Static slotting puts every bin back where it was. Same footprint,
-64 robots, reservation controller with a search budget of 50 000 states, λ = 2, h = 10, ABC demand.
+64 robots, three seeds, reservation controller with a search budget of 50 000 states, λ = 2, h = 10, ABC demand.
 Writes docs/research/data/2026-12-17-warehouse-indexed.json, resuming from finished jobs."""
 from __future__ import annotations
 
@@ -29,8 +29,6 @@ DESIGNS = {"racks": lambda h: replace(square_floor("comb", 1, ports=8, sides=2),
 def jobs():
     for seed in SEEDS:                                    # every configuration once before any repeat
         for design in DESIGNS:
-            if design == "square" and seed:               # squares trail hexagons throughout: seed 0 only
-                continue
             for h in HEIGHTS:
                 for slotting in ("abc", "dynamic"):
                     yield design, h, slotting, seed
@@ -49,7 +47,7 @@ def run(job):
 def main():
     rows = json.loads(OUT.read_text()) if OUT.exists() else []
     done = {tuple(r["job"]) for r in rows}
-    todo = [j for j in jobs() if j not in done]
+    todo = sorted((j for j in jobs() if j not in done), key=lambda j: (-j[1], j[2]))   # longest first
     with Pool(4) as pool:
         for row in pool.imap_unordered(run, todo, chunksize=1):
             rows.append(row)

@@ -521,6 +521,34 @@
   "job": [
    "square",
    4,
+   "abc",
+   1
+  ],
+  "design": "square",
+  "height": 4,
+  "slotting": "static",
+  "seed": 1,
+  "bins": 6368,
+  "throughput": 1064.0
+ },
+ {
+  "job": [
+   "square",
+   4,
+   "abc",
+   2
+  ],
+  "design": "square",
+  "height": 4,
+  "slotting": "static",
+  "seed": 2,
+  "bins": 6368,
+  "throughput": 1089.0
+ },
+ {
+  "job": [
+   "square",
+   4,
    "dynamic",
    0
   ],
@@ -530,6 +558,34 @@
   "seed": 0,
   "bins": 6050,
   "throughput": 1126.0
+ },
+ {
+  "job": [
+   "square",
+   4,
+   "dynamic",
+   1
+  ],
+  "design": "square",
+  "height": 4,
+  "slotting": "dynamic",
+  "seed": 1,
+  "bins": 6050,
+  "throughput": 1133.5
+ },
+ {
+  "job": [
+   "square",
+   4,
+   "dynamic",
+   2
+  ],
+  "design": "square",
+  "height": 4,
+  "slotting": "dynamic",
+  "seed": 2,
+  "bins": 6050,
+  "throughput": 1133.0
  },
  {
   "job": [
@@ -549,6 +605,34 @@
   "job": [
    "square",
    8,
+   "abc",
+   1
+  ],
+  "design": "square",
+  "height": 8,
+  "slotting": "static",
+  "seed": 1,
+  "bins": 12736,
+  "throughput": 679.0
+ },
+ {
+  "job": [
+   "square",
+   8,
+   "abc",
+   2
+  ],
+  "design": "square",
+  "height": 8,
+  "slotting": "static",
+  "seed": 2,
+  "bins": 12736,
+  "throughput": 716.5
+ },
+ {
+  "job": [
+   "square",
+   8,
    "dynamic",
    0
   ],
@@ -558,6 +642,34 @@
   "seed": 0,
   "bins": 12099,
   "throughput": 828.0
+ },
+ {
+  "job": [
+   "square",
+   8,
+   "dynamic",
+   1
+  ],
+  "design": "square",
+  "height": 8,
+  "slotting": "dynamic",
+  "seed": 1,
+  "bins": 12099,
+  "throughput": 812.0
+ },
+ {
+  "job": [
+   "square",
+   8,
+   "dynamic",
+   2
+  ],
+  "design": "square",
+  "height": 8,
+  "slotting": "dynamic",
+  "seed": 2,
+  "bins": 12099,
+  "throughput": 818.5
  },
  {
   "job": [
@@ -577,6 +689,34 @@
   "job": [
    "square",
    16,
+   "abc",
+   1
+  ],
+  "design": "square",
+  "height": 16,
+  "slotting": "static",
+  "seed": 1,
+  "bins": 25472,
+  "throughput": 372.5
+ },
+ {
+  "job": [
+   "square",
+   16,
+   "abc",
+   2
+  ],
+  "design": "square",
+  "height": 16,
+  "slotting": "static",
+  "seed": 2,
+  "bins": 25472,
+  "throughput": 351.0
+ },
+ {
+  "job": [
+   "square",
+   16,
    "dynamic",
    0
   ],
@@ -586,5 +726,33 @@
   "seed": 0,
   "bins": 24198,
   "throughput": 512.5
+ },
+ {
+  "job": [
+   "square",
+   16,
+   "dynamic",
+   1
+  ],
+  "design": "square",
+  "height": 16,
+  "slotting": "dynamic",
+  "seed": 1,
+  "bins": 24198,
+  "throughput": 513.0
+ },
+ {
+  "job": [
+   "square",
+   16,
+   "dynamic",
+   2
+  ],
+  "design": "square",
+  "height": 16,
+  "slotting": "dynamic",
+  "seed": 2,
+  "bins": 24198,
+  "throughput": 461.5
  }
 ]

@@ -156,13 +156,11 @@ connections to tiling and dynamical-systems theory.
   area A and diameter ≤ D, c = (aisle share)·D²/A ≥ 4/(7π + 2) ≈ 0.171 (and ≥ 1/(2 + π) for thin
   tiles), via W5, Steiner and per ≤ 2D + 4A/D; a comb of 1×4 bricks has c = 17/36, settled
   exactly by W5. Prose proofs; constructions checked exactly.
-- [Challengers to aisle racks, on one footprint](docs/research/2026-12-17-warehouse-challengers.md)
-  (2026-12-17): stack grids (robots on top, hexagonal or square) and puzzle storage against
-  single-depth racks of the same height, same fleet and lift speed. Simulated: stack grids store
-  1.65× the bins and pick faster up to 8 high, where picks tie; hexagons pick 3–9% faster than
-  squares; puzzle storage beats one-level racks on bins but loses to the stack grid on both counts.
-  With dynamic slotting through the bin index, stack grids gain 7–38% and lead racks up to 8 high;
-  at 16 high racks pick faster (641 against 509) with 64% of the bins.
+- [Racks against stack grids, on one footprint](docs/research/2026-12-17-warehouse-challengers.md)
+  (2026-12-17): single-depth racks against a square stack grid (robots on top), 1 to 16 high, same
+  footprint, fleet and lift speed; static and dynamic slotting. Simulated: the grid stores 1.61× the
+  bins; it picks faster up to 8 high with dynamic slotting (820 against 718), and racks pick faster
+  at 16 high (641 against 496).
 - [Traffic nets](docs/research/2026-11-24-traffic-nets.md) (2026-11-24): one executable Lean
   object, with routes, entry gates and a merge order, of which BML and the signal/roundabout
   grids are instances. Lean proves for every net that a state is stuck iff no tick of one gate
