@@ -134,5 +134,5 @@ python scripts/warehouse_robot_time.py       # §5
 
 Data: `docs/research/data/2026-12-17-warehouse-challengers.json` and
 `docs/research/data/2026-12-17-warehouse-indexed.json`, one row per run, keyed by its job; both
-resume from finished runs. §5: `docs/research/data/2026-12-18-warehouse-robot-time.json`, with one
-snapshot of every robot's cell and state at the first tick after warm-up.
+resume from finished runs. §5: `docs/research/data/2026-12-18-warehouse-robot-time.json`, with every
+robot's cell and state for the first 120 ticks after warm-up.
