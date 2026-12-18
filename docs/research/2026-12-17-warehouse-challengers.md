@@ -69,6 +69,7 @@ Bins / picks per 1000 ticks, λ = 2, 64 robots, means of three seeds:
 | 1 | 988 / 908 | 1592 / 1430 | — |
 | 4 | 3952 / 805 | 6368 / 1080 | 6050 / 1131 |
 | 8 | 7904 / 718 | 12736 / 700 | 12099 / 820 |
+| 12 | 11856 / 679 | 19104 / 504 | 18149 / 626 |
 | 16 | 15808 / 641 | 25472 / 358 | 24198 / 496 |
 
 Racks use static slotting: dynamic slotting changes their picks by 1–3%, down, because their fast
@@ -82,9 +83,11 @@ movers already sit in the cheapest slots and nothing is buried.
   routes are short and traffic spreads over the whole floor instead of one-cell aisles.
 - **Digging erodes the lead.** Each bin below the top costs 2h to move aside and back and a climb
   that grows as d². With static slotting the grid's lead falls from 57% at 1 high to 34% at 4 high, and at 8 high the two tie (700 against 718, inside the seed spread).
-- **Dynamic slotting.** Using the index to let bins move raises the stack grid's picks by 5%, 17% and 39% at
-  4, 8 and 16 high. The deeper the stacks, the more there is to gain: popular bins stop being buried. At 8 high the dynamic grid picks 14% faster than racks (820 against 718) with 1.53 times the bins.
-- **16 high.** Racks pick 29% faster (641 against 496 for the dynamic grid), and the grid holds 1.53 times their bins. Somewhere between 8 and 16 high the grid stops leading on picks; past that point it trades pick rate for storage.
+- **Dynamic slotting.** Using the index to let bins move raises the stack grid's picks by 5%, 17%, 24% and 39% at
+  4, 8, 12 and 16 high. The deeper the stacks, the more there is to gain: popular bins stop being buried. At 8 high the dynamic grid picks 14% faster than racks (820 against 718) with 1.53 times the bins.
+- **12 high.** Racks pick 8% faster (679 against 626 for the dynamic grid), in every seed (668–690 against 592–656). The grid holds 1.53 times their bins.
+- **16 high.** Racks pick 29% faster (641 against 496), and the grid holds 1.53 times their bins.
+- **Crossover.** The dynamic grid leads on picks at 8 high and trails at 12. Interpolating linearly between the two, the pick rates cross at about 10–11 high. Below that the grid wins on both storage and picks; above it, it trades pick rate for storage, and the price rises steeply with height (racks lose 6% from 8 to 12 high, the grid 24%).
 
 What the model leaves out, and which way each omission cuts:
 - **Return trips** for picked bins, for every design.
@@ -98,7 +101,7 @@ What the model leaves out, and which way each omission cuts:
 
 ```
 python scripts/warehouse_challengers.py      # §1 and height 1
-python scripts/warehouse_indexed.py          # heights 4, 8 and 16
+python scripts/warehouse_indexed.py          # heights 4, 8, 12 and 16
 ```
 
 Data: `docs/research/data/2026-12-17-warehouse-challengers.json` and

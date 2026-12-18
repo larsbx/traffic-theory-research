@@ -160,7 +160,7 @@ connections to tiling and dynamical-systems theory.
   (2026-12-17): single-depth racks against a square stack grid (robots on top), 1 to 16 high, same
   footprint, fleet and lift speed; static and dynamic slotting. Simulated: the grid stores 1.61× the
   bins; it picks faster up to 8 high with dynamic slotting (820 against 718), and racks pick faster
-  at 16 high (641 against 496).
+  from 12 high (679 against 626; 641 against 496 at 16), so the crossover is about 10–11 high.
 - [Traffic nets](docs/research/2026-11-24-traffic-nets.md) (2026-11-24): one executable Lean
   object, with routes, entry gates and a merge order, of which BML and the signal/roundabout
   grids are instances. Lean proves for every net that a state is stuck iff no tick of one gate

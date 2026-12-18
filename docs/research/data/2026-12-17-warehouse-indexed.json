@@ -422,6 +422,90 @@
  {
   "job": [
    "racks",
+   12,
+   "abc",
+   0
+  ],
+  "design": "racks",
+  "height": 12,
+  "slotting": "static",
+  "seed": 0,
+  "bins": 11856,
+  "throughput": 667.5
+ },
+ {
+  "job": [
+   "racks",
+   12,
+   "abc",
+   1
+  ],
+  "design": "racks",
+  "height": 12,
+  "slotting": "static",
+  "seed": 1,
+  "bins": 11856,
+  "throughput": 679.0
+ },
+ {
+  "job": [
+   "racks",
+   12,
+   "abc",
+   2
+  ],
+  "design": "racks",
+  "height": 12,
+  "slotting": "static",
+  "seed": 2,
+  "bins": 11856,
+  "throughput": 690.5
+ },
+ {
+  "job": [
+   "racks",
+   12,
+   "dynamic",
+   0
+  ],
+  "design": "racks",
+  "height": 12,
+  "slotting": "dynamic",
+  "seed": 0,
+  "bins": 11263,
+  "throughput": 657.5
+ },
+ {
+  "job": [
+   "racks",
+   12,
+   "dynamic",
+   1
+  ],
+  "design": "racks",
+  "height": 12,
+  "slotting": "dynamic",
+  "seed": 1,
+  "bins": 11263,
+  "throughput": 672.5
+ },
+ {
+  "job": [
+   "racks",
+   12,
+   "dynamic",
+   2
+  ],
+  "design": "racks",
+  "height": 12,
+  "slotting": "dynamic",
+  "seed": 2,
+  "bins": 11263,
+  "throughput": 668.5
+ },
+ {
+  "job": [
+   "racks",
    16,
    "abc",
    0
@@ -670,6 +754,90 @@
   "seed": 2,
   "bins": 12099,
   "throughput": 818.5
+ },
+ {
+  "job": [
+   "square",
+   12,
+   "abc",
+   0
+  ],
+  "design": "square",
+  "height": 12,
+  "slotting": "static",
+  "seed": 0,
+  "bins": 19104,
+  "throughput": 536.0
+ },
+ {
+  "job": [
+   "square",
+   12,
+   "abc",
+   1
+  ],
+  "design": "square",
+  "height": 12,
+  "slotting": "static",
+  "seed": 1,
+  "bins": 19104,
+  "throughput": 484.5
+ },
+ {
+  "job": [
+   "square",
+   12,
+   "abc",
+   2
+  ],
+  "design": "square",
+  "height": 12,
+  "slotting": "static",
+  "seed": 2,
+  "bins": 19104,
+  "throughput": 492.0
+ },
+ {
+  "job": [
+   "square",
+   12,
+   "dynamic",
+   0
+  ],
+  "design": "square",
+  "height": 12,
+  "slotting": "dynamic",
+  "seed": 0,
+  "bins": 18149,
+  "throughput": 631.0
+ },
+ {
+  "job": [
+   "square",
+   12,
+   "dynamic",
+   1
+  ],
+  "design": "square",
+  "height": 12,
+  "slotting": "dynamic",
+  "seed": 1,
+  "bins": 18149,
+  "throughput": 591.5
+ },
+ {
+  "job": [
+   "square",
+   12,
+   "dynamic",
+   2
+  ],
+  "design": "square",
+  "height": 12,
+  "slotting": "dynamic",
+  "seed": 2,
+  "bins": 18149,
+  "throughput": 656.0
  },
  {
   "job": [
