@@ -464,3 +464,30 @@ def test_indexed_racks_move_picked_bins_to_the_cheapest_free_slot():
         st.draw()
         used = set(st.where.values())
         assert len(used) == n and not used & {s for _, s in st.free} and len(st.free) == spare
+
+
+TIME = ("drive", "dig", "wait", "port")
+
+
+def _time(f, n=12, ticks=500, warmup=100, record=0, **kw):
+    s = {}
+    simulate_reserved(f, n, ticks, warmup, 10, 0, slotting="abc", lift=2, record=record, stats=s, **kw)
+    return s
+
+
+@pytest.mark.parametrize("stack", [1, 4])
+def test_robot_time_accounts_for_every_robot_tick(stack):
+    s = _time(square_stack_grid(20, 17, stack=stack, ports=4))
+    assert set(s["time"]) == set(TIME)
+    assert sum(s["time"].values()) == 12 * (500 - 100)
+
+
+def test_one_high_stacks_dig_only_to_lift():
+    t1 = _time(square_stack_grid(20, 17, stack=1, ports=4))["time"]
+    t4 = _time(square_stack_grid(20, 17, stack=4, ports=4))["time"]
+    assert t4["dig"] / sum(t4.values()) > t1["dig"] / sum(t1.values())
+
+
+def test_recorded_states_match_recorded_frames():
+    s = _time(square_stack_grid(20, 17, stack=2, ports=4), record=50)
+    assert len(s["states"]) == 50 and all(len(r) == 12 and set(r) <= set("rdwp") for r in s["states"])

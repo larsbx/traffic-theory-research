@@ -97,13 +97,42 @@ What the model leaves out, and which way each omission cuts:
   the racks storage.
 - **Costs** of the grid frame, the racks and the robots.
 
+## 5. Where robot time goes
+
+Why does the grid lose its lead between 8 and 12 high? The simulator now splits every robot-tick after
+warm-up into driving, at the bin (lifting, and for the grid also moving bins aside and back), waiting
+on a booked route, and at a port. Racks with static slotting against the grid with dynamic slotting,
+seed 0 of the sweep above (the pick rates reproduce that seed exactly):
+
+| height | racks: drive / at bin / wait / port | grid: drive / at bin / wait / port | picks, racks / grid |
+|---|---|---|---|
+| 4 | 74% / 12% / 9% / 6% | 74% / 22% / 2% / 2% | 812 / 1126 |
+| 8 | 72% / 14% / 11% / 4% | 55% / 40% / 3% / 2% | 716 / 828 |
+| 12 | 68% / 16% / 11% / 6% | 43% / 51% / 3% / 3% | 668 / 631 |
+| 16 | 69% / 18% / 11% / 3% | 35% / 59% / 3% / 3% | 650 / 512 |
+
+- **The grid's time at the bin grows with height; racks' barely does.** From 4 to 16 high it rises
+  from 22% to 59% for the grid and from 12% to 18% for racks. A rack bin costs only its climb; a
+  buried stack bin also costs every bin above it.
+- **Racks lose time to their aisles.** Rack robots spend 68–74% of their time driving at every
+  height and 9–11% waiting on a route in the one-cell aisles; grid robots wait 2–3%, because every
+  cell is road.
+- **The crossover.** Between 8 and 12 high, the grid's extra time at the bin outgrows what its shorter,
+  uncongested drives save. That is the mechanism behind the pick rates crossing at about 10–11 high.
+
+Compared at equal storage instead of equal height, the two are close: the grid at 12 high stores
+18 149 bins and picks 626 (three-seed mean), against 15 808 bins and 641 picks for racks 16 levels
+high, so 15% more bins at 2% fewer picks, with four fewer levels.
+
 ## Reproduce
 
 ```
 python scripts/warehouse_challengers.py      # §1 and height 1
 python scripts/warehouse_indexed.py          # heights 4, 8, 12 and 16
+python scripts/warehouse_robot_time.py       # §5
 ```
 
 Data: `docs/research/data/2026-12-17-warehouse-challengers.json` and
-`docs/research/data/2026-12-17-warehouse-indexed.json`, one row per run, keyed by its job. Both
-scripts resume from finished runs.
+`docs/research/data/2026-12-17-warehouse-indexed.json`, one row per run, keyed by its job; both
+resume from finished runs. §5: `docs/research/data/2026-12-18-warehouse-robot-time.json`, with one
+snapshot of every robot's cell and state at the first tick after warm-up.

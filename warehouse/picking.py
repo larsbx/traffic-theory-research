@@ -604,7 +604,9 @@ def simulate_reserved(f: Floor, robots: int, ticks: int = 3000, warmup: int = 50
     and a route back to the nearest reachable port, never using a cell-tick or a swap already
     booked. A robot that cannot book now tries again next tick; with ``budget``, a search that pops
     more than ``budget`` states also gives up until next tick. ``stats``, if given, receives the most
-    states any successful search popped. Same returns as ``simulate``."""
+    states any successful search popped, ``time`` the robot-ticks after warm-up spent driving,
+    digging (lifting and moving bins aside at the bin's cell), waiting on a route and at a port, and
+    ``states`` one letter per robot (r, d, w, p) for each recorded tick. Same returns as ``simulate``."""
     rng = np.random.default_rng(seed)
     draw = _tasks(f, handling, slotting, abc, lift, rng)
     maps: dict[int, np.ndarray] = {}
@@ -663,6 +665,8 @@ def simulate_reserved(f: Floor, robots: int, ticks: int = 3000, warmup: int = 50
     task = [None] * robots
     started, ready = [0] * robots, [i % 7 for i in range(robots)]
     picks, cycles, frames, late = 0, [], [], 0
+    digging = [0] * robots                                              # dig ticks left
+    time, states = dict.fromkeys(("drive", "dig", "wait", "port"), 0), []
     for t in range(ticks):
         for i in rng.permutation(robots):
             if route[i] or t < ready[i]:
@@ -676,8 +680,19 @@ def simulate_reserved(f: Floor, robots: int, ticks: int = 3000, warmup: int = 50
             for j, c in enumerate(cells, t + 1):
                 if c not in ports:
                     booked[(c, j)] = i
-            route[i] = cells
+            route[i], digging[i] = cells, d
+        now = []
         for i in range(robots):
+            if not route[i]:
+                state = "port"
+            elif route[i][0] != at[i]:
+                state = "drive"
+            elif at[i] == task[i][0] and digging[i]:
+                state, digging[i] = "dig", digging[i] - 1
+            else:
+                state = "wait"
+            time[state] += t >= warmup
+            now.append(state[0].replace("d", "r") if state == "drive" else state[0])
             if route[i]:
                 at[i] = route[i].pop(0)
                 if not route[i]:                                        # home: drop (1 tick) and start again
@@ -691,6 +706,9 @@ def simulate_reserved(f: Floor, robots: int, ticks: int = 3000, warmup: int = 50
                 del booked[key]
         if t < record:
             frames.append(list(at))
+            states.append("".join(now))
+    if stats is not None:
+        stats.update(time=time, states=states)
     span = (ticks - warmup) * f.step
     return {"throughput": 1000 * picks / span, "cycle": float(np.mean(cycles)) * f.step if cycles else None,
             "frames": frames, "late_picks": late}
