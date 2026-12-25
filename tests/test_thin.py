@@ -341,3 +341,20 @@ def test_jam_is_decided_at_the_state_count_horizon(shape):
         x = step(x)[0]
     fixed = (step(x)[0] == x).all(axis=(1, 2)) & (x != 0).any(axis=(1, 2))
     assert (fixed == np.asarray(jams(states), bool)).all()
+
+
+def test_transposed_tables_agree_iff_a_side_is_at_most_two():
+    """Blueprint B10.9: q (indeed every jam count) of a×b equals that of b×a when min(a, b) ≤ 2.
+    The north half-step is a weight-preserving bijection on columns of height ≤ 2, and rule 184
+    (height ≥ 3) is not injective; the tables already differ on 3×4."""
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1] / "data"
+    T = {}
+    for name in ("exhaustive.json", "exhaustive-17-22.json", "exhaustive-24-25.json"):
+        for r in json.loads((root / name).read_text()):
+            T[(r["w"], r["h"])] = {int(n): v["jam"] for n, v in r["table"].items()}
+    pairs = [(a, b) for (a, b) in T if a < b and (b, a) in T]
+    assert any(a == 2 for a, _ in pairs) and any(a >= 3 for a, _ in pairs)
+    for a, b in pairs:
+        assert (T[(a, b)] == T[(b, a)]) == (a <= 2), (a, b)
